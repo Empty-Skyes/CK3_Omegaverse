@@ -5,7 +5,7 @@
     name = "OMEGAVERSE DEBUG"
 
     is_shown = {
-        always = yes
+        debug_only = yes
     }
     
     auto_accept = yes
