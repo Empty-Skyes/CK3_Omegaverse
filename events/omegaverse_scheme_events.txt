@@ -1,0 +1,295 @@
+﻿namespace = omegaverse_scheme
+# ==========================================
+# EVENT INDEX
+#
+# 0001 - cycle scheme
+# ==========================================
+
+# ==========================================
+# CYCLE SCHEME
+# ==========================================
+omegaverse_scheme.0001 = {
+    type = character_event
+    hidden = yes
+
+    immediate = {
+        if = {
+            limit = {
+                exists = scope:scheme
+                exists = scope:target
+                exists = scope:owner
+            }
+
+            scope:scheme = {
+                remove_variable = omegaverse_scheme_success
+
+                random = {
+                    chance = scheme_success_chance
+
+                    set_variable = {
+                        name = omegaverse_scheme_success
+                        value = yes
+                    }
+                }
+            }
+
+            if = {
+                limit = {
+                    scope:scheme = {
+                        has_variable = omegaverse_scheme_success
+                    }
+
+                    scope:target = {
+                        omegaverse_can_induce_cycle_trigger = yes
+                    }
+                }
+
+                trigger_event = omegaverse_scheme.0002
+            }
+
+            else = {
+                trigger_event = omegaverse_scheme.0003
+            }
+        }
+    }
+}
+
+# ==========================================
+# SUCCESSFUL INDUCTION
+# ==========================================
+omegaverse_scheme.0002 = {
+    type = character_event
+
+    title = omegaverse_scheme.0002.t
+    desc = omegaverse_scheme.0002.d
+
+    theme = seduction
+
+    left_portrait = {
+        character = root
+    }
+
+    right_portrait = {
+        character = scope:target
+    }
+
+    immediate = {
+        scope:target = {
+            omegaverse_induce_cycle_effect = yes
+        }
+
+        scope:scheme = {
+            end_scheme = yes
+        }
+    }
+
+    # invite the target
+    option = {
+        name = omegaverse_scheme.0002.a
+
+        trigger = {
+            scope:target = {
+                is_alive = yes
+                age >= 18
+                is_incapable = no
+            }
+        }
+
+        scope:target = {
+            trigger_event = omegaverse_scheme.0004
+        }
+    }
+
+    # offer assistance
+    option = {
+        name = omegaverse_scheme.0002.b
+
+        scope:target = {
+            add_opinion = {
+                target = scope:owner
+                modifier = omegaverse_cycle_assistance_opinion
+            }
+
+            add_stress = -25
+        }
+    }
+
+    # leave lol
+    option = {
+        name = omegaverse_scheme.0002.c
+    }
+}
+
+# ==========================================
+# FAIL
+# ==========================================
+omegaverse_scheme.0003 = {
+    type = character_event
+
+    title = omegaverse_scheme.0003.t
+    desc = omegaverse_scheme.0003.d
+
+    theme = intrigue
+
+    left_portrait = {
+        character = root
+    }
+
+    right_portrait = {
+        character = scope:target
+    }
+
+    immediate = {
+        scope:scheme = {
+            end_scheme = yes
+        }
+    }
+
+    option = {
+        name = omegaverse_scheme.0003.a
+    }
+}
+
+# ==========================================
+# INVITATION
+# ==========================================
+omegaverse_scheme.0004 = {
+    type = character_event
+
+    title = omegaverse_scheme.0004.t
+    desc = omegaverse_scheme.0004.d
+
+    theme = seduction
+
+    left_portrait = {
+        character = root
+    }
+
+    right_portrait = {
+        character = scope:owner
+    }
+
+    # accept
+    option = {
+        name = omegaverse_scheme.0004.a
+
+        trigger = {
+            age >= 18
+            is_incapable = no
+            scope:owner = {
+                is_alive = yes
+                age >= 18
+                is_incapable = no
+            }
+        }
+
+        had_sex_with_effect = {
+            CHARACTER = scope:owner
+            PREGNANCY_CHANCE = 0
+        }
+
+        scope:owner = {
+            trigger_event = omegaverse_scheme.0005
+        }
+
+        ai_chance = {
+            base = 75
+
+            modifier = {
+                factor = 3
+                is_consort_of = scope:owner
+            }
+
+            modifier = {
+                factor = 3
+                has_relation_lover = scope:owner
+            }
+
+            modifier = {
+                factor = 4
+                has_relation_soulmate = scope:owner
+            }
+
+            modifier = {
+                factor = 2
+                has_trait = lustful
+            }
+
+            modifier = {
+                factor = 0.5
+                has_trait = chaste
+            }
+
+            modifier = {
+                factor = 0
+                has_trait = celibate
+            }
+
+            modifier = {
+                factor = 1
+                has_relation_rival = scope:owner
+            }
+        }
+    }
+
+    # decline
+    option = {
+        name = omegaverse_scheme.0004.b
+
+        scope:owner = {
+            trigger_event = omegaverse_scheme.0006
+        }
+
+        ai_chance = {
+            base = 10
+        }
+    }
+}
+
+# ==========================================
+# ACCEPT
+# ==========================================
+omegaverse_scheme.0005 = {
+    type = character_event
+
+    title = omegaverse_scheme.0005.t
+    desc = omegaverse_scheme.0005.d
+
+    theme = seduction
+
+    left_portrait = {
+        character = scope:owner
+    }
+
+    right_portrait = {
+        character = scope:target
+    }
+
+    option = {
+        name = omegaverse_scheme.0005.a
+    }
+}
+
+# ==========================================
+# DECLINE
+# ==========================================
+omegaverse_scheme.0006 = {
+    type = character_event
+
+    title = omegaverse_scheme.0006.t
+    desc = omegaverse_scheme.0006.d
+
+    theme = seduction
+
+    left_portrait = {
+        character = scope:owner
+    }
+
+    right_portrait = {
+        character = scope:target
+    }
+
+    option = {
+        name = omegaverse_scheme.0006.a
+    }
+}

@@ -1,5 +1,25 @@
 ﻿namespace = omegaverse_setup
 
+# ==========================================
+# EXISTING SAVE INITIALIZATION
+# ==========================================
+omegaverse_setup.0000 = {
+    type = character_event
+    hidden = yes
+
+    trigger = {
+        omegaverse_requires_migration_trigger = yes
+    }
+
+    immediate = {
+        omegaverse_initialize_save = yes
+    }
+}
+
+
+# ==========================================
+# FIRST TIME POPUP
+# ==========================================
 omegaverse_setup.0001 = {
     type = character_event
     title = omegaverse_setup.0001.t

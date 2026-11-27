@@ -8,23 +8,24 @@ This mod adds an Omegaverse-inspired secondary gender system to CK3, featuring g
 ---
 
 ## Features
+
 ### Secondary Genders
 Characters can be **Alpha**, **Beta**, or **Omega**, with an additional genetic subtype of **Dominant**, **Standard**, or **Recessive**.
-For Betas, anything other than Standard presents as **Unstable Beta**.
-All characters are assigned their secondary gender and genetic subtype when the game is initialized in the lobby.
-Children inherit their genetics from their biological parents, with probabilities determined by the combination of parental traits. When parental genetics aren't available, fallbacks are used.
+Dominant and Recessive Betas present as **Unstable Beta**.
+The mod assigns genetics to living characters after the lobby. Children born during play can inherit their genetics through both vanilla and custom births. The tables below cover startup and inheritance rolls.
 
 ### Hidden Genetics
-A child's secondary gender remains hidden until adolescence.
-At **age 10**, children begin receiving events and trait description updates that hint at their genetics.
-At **age 16**, their secondary gender is revealed according to their inherited genetics.
+A child's secondary gender starts out hidden. A hint updates the hidden trait description three months after their **10th birthday**, and the reveal is scheduled one month after their **16th birthday**. Players can see events for their own character or their children.
 
 ### Pregnancy & Birth
-Male pregnancy comes to medieval CK3! Custom pregnancy and birth mechanics allow combinations that vanilla CK3 doesn't normally support.
-Pregnancies can result in normal births, premature endings, illness, and other complications. Children are assigned biological parentage and dynastic relationships accordingly.
+The custom pregnancy system supports eligible male characters carrying a child and eligible female characters siring one. CK3 handles pregnancies with a female bearer and a male sire through its vanilla system.
+Custom pregnancy events cover birth, pregnancy loss, and complications. Custom births record the bearer and sire, roll for congenital traits such as intellect, beauty, and physique, and give the child the sire's house where available, falling back to the bearer's house.
 
 ### Cycles, Heats & Ruts
-Adult characters experience heats or ruts, with their current cycle reflected in their traits and descriptions. These cycles also affect fertility.
+Adult Alphas experience ruts and adult Omegas experience heats. Trait descriptions track the current stage, and the cycle affects fertility.
+
+### Character Window
+The **Parents** row displays the mod's recorded parents when available and falls back to CK3's standard parent display.
 
 ---
 
@@ -35,18 +36,32 @@ If you encounter any issues or have suggestions, please leave a comment!
 Thanks for checking out the mod, and I hope you enjoy it!!!
 
 ### Compatibility
-I haven't tested this mod with any DLCs yet, but I think it should be compatible.
-The mod uses its own systems rather than modifying vanilla events and mechanics wherever possible.
+Other mods that replace `gui/window_character.gui` may need a compatibility patch to show the Omegaverse Parents row.
+
+### Credits
+Thanks to **HolgerW** for the character window GUI changes that show either Omegaverse parents or vanilla parents!
 
 ---
 
 ## Roadmap
 - Functional bastard system
-- Full GUI Relationships
+- Expand relationship support in the character window
 - More Events
 - Waaaaay too many things...
 
 ---
+
+## Starting Character Genetics
+
+After the lobby, these rolls apply to living characters age 16 or older who have yet to receive a secondary gender or the hidden genetics trait. Pregnancy takes priority over existing parenthood. Characters under 16 go through the inheritance roll and start with hidden genetics.
+
+| Character at Game Start | Alpha | Beta | Omega |
+|---|---:|---:|---:|
+| Pregnant | 0% | 50% | 50% |
+| Male with children | 50% | 50% | 0% |
+| Female with children and not pregnant | 0% | 50% | 50% |
+| Childless and not pregnant (intended) | 13.6% | 72.7% | 13.6% |
+
 
 ## Secondary Gender Genetics (Alpha / Beta / Omega)
 | Parent Pair | Alpha | Beta | Omega |
@@ -55,7 +70,7 @@ The mod uses its own systems rather than modifying vanilla events and mechanics 
 | Alpha + Beta | 55% | 35% | 10% |
 | Beta + Omega | 10% | 35% | 55% |
 | Beta + Beta | 10% | 80% | 10% |
-| Fallback (no parents or plain) | 15% | 70% | 15% |
+| Fallback | 15% | 70% | 15% |
 
 ## Genetic Subtype Inheritance (Dominant / Standard / Recessive)
 | Parent Pair | Dominant | Standard | Recessive |
@@ -66,4 +81,4 @@ The mod uses its own systems rather than modifying vanilla events and mechanics 
 | Dominant + Standard | 45% | 50% | 5% |
 | Recessive + Standard | 5% | 50% | 45% |
 | Standard + Standard | 10% | 80% | 10% |
-| Fallback (no parental genetics) | 10% | 80% | 10% |
+| Fallback | 10% | 80% | 10% |

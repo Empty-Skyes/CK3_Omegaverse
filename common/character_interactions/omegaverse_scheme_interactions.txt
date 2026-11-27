@@ -1,0 +1,42 @@
+﻿omegaverse_induce_cycle_interaction = {
+    category = interaction_category_hostile
+    common_interaction = yes
+
+    icon = icon_scheme_seduce
+    scheme = omegaverse_induce_cycle
+
+    is_shown = {
+        scope:actor = {
+            is_adult = yes
+            age >= 18
+        }
+
+        scope:recipient = {
+            NOT = { this = scope:actor }
+            age >= 18
+            omegaverse_has_cycle_gender_trigger = yes
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        scope:recipient = {
+            omegaverse_can_induce_cycle_trigger = yes
+        }
+    }
+
+    auto_accept = yes
+
+    on_accept = {
+        scope:actor = {
+            begin_scheme_basic_effect = {
+                SCHEME_TYPE = omegaverse_induce_cycle
+                TARGET_TYPE = target_character
+                TARGET_SCOPE = scope:recipient
+            }
+        }
+    }
+
+    ai_potential = {
+        always = no
+    }
+}

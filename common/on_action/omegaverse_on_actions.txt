@@ -6,17 +6,8 @@
 
 omegaverse_initialization = {
     effect = {
-        omegaverse_initial_setup = yes
-
-        every_player = {
-            limit = {
-                is_ai = no
-            }
-
-            trigger_event = {
-                id = omegaverse_setup.0001
-            }
-        }
+        omegaverse_initialize_save = yes
+        # rest of logic moved to initialize save FROM initial_setup!
     }
 }
 
@@ -146,7 +137,8 @@ omegaverse_abo_fallback_pulse = {
 
 omegaverse_manifestation_fallback_pulse = {
     trigger = {
-        age > 16
+        is_alive = yes
+        is_adult = yes
         has_trait = omegaverse_unrevealed_secondary_gender
     }
 
@@ -157,13 +149,39 @@ omegaverse_manifestation_fallback_pulse = {
 
 omegaverse_cycle_fallback_pulse = {
     trigger = {
-        age > 16
-        NOT = {
-            has_character_flag = omegaverse_cycle_chain_active
+        is_alive = yes
+        is_adult = yes
+
+        OR = {
+            has_trait_with_flag = omegaverse_alpha_gender
+            has_trait_with_flag = omegaverse_omega_gender
+        }
+
+        OR = {
+            NOT = {
+                has_character_flag = omegaverse_cycle_chain_active
+            }
+
+            NOT = {
+                has_variable = omegaverse_cycle_generation
+            }
         }
     }
 
     effect = {
+        # migrate old cycle chains
+        if = {
+            limit = {
+                has_character_flag = omegaverse_cycle_chain_active
+
+                NOT = {
+                    has_variable = omegaverse_cycle_generation
+                }
+            }
+
+            omegaverse_reset_cycle = yes
+        }
+
         omegaverse_schedule_cycle = yes
     }
 }

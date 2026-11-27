@@ -1,0 +1,7 @@
+﻿# ==========================================
+# CYCLE ASSISTANCE
+# ==========================================
+omegaverse_cycle_assistance_opinion = {
+    opinion = 20
+    years = 2
+}

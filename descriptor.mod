@@ -1,10 +1,9 @@
-version="1.0.1"
-name="Omegaverse"
+version="1.1.0"
+name="Omegaverse_dev"
 tags={
 	"Fantasy"
 	"Gameplay"
 	"Events"
 }
 picture="thumbnail.png"
-supported_version="1.20.1.2"
-remote_file_id="3826478379"
+supported_version="1.21.0.3"

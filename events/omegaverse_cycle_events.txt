@@ -22,6 +22,10 @@ omegaverse_cycle.0010 = {
     type = character_event
     hidden = yes
 
+    trigger = {
+        omegaverse_valid_cycle_chain_trigger = yes
+    }
+
     immediate = {
         remove_character_flag = omegaverse_first_cycle
         
@@ -157,6 +161,10 @@ omegaverse_cycle.0020 = {
     type = character_event
     hidden = yes
 
+    trigger = {
+        omegaverse_valid_cycle_chain_trigger = yes
+    }
+
     immediate = {
         if = {
             limit = {
@@ -210,6 +218,10 @@ omegaverse_cycle.0020 = {
 omegaverse_cycle.0030 = {
     type = character_event
     hidden = yes
+
+    trigger = {
+        omegaverse_valid_cycle_chain_trigger = yes
+    }
 
     immediate = {
         if = {
@@ -265,6 +277,10 @@ omegaverse_cycle.0030 = {
 omegaverse_cycle.0040 = {
     type = character_event
     hidden = yes
+
+    trigger = {
+        omegaverse_valid_cycle_chain_trigger = yes
+    }
 
     immediate = {
         # first cycle completed

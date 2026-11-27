@@ -686,21 +686,57 @@ omegaverse_schedule_cycle = {
             }
 
             OR = {
-                has_trait = omegaverse_dominant_alpha
-                has_trait = omegaverse_standard_alpha
-                has_trait = omegaverse_recessive_alpha
-
-                has_trait = omegaverse_dominant_omega
-                has_trait = omegaverse_standard_omega
-                has_trait = omegaverse_recessive_omega
+                has_trait_with_flag = omegaverse_alpha_gender
+                has_trait_with_flag = omegaverse_omega_gender
             }
         }
 
         add_character_flag = omegaverse_cycle_chain_active
 
+        save_scope_value_as = {
+            name = cycle_generation
+            value = var:omegaverse_cycle_generation
+        }
+        
         trigger_event = {
             id = omegaverse_cycle.0010
             months = { 6 18 }
+        }
+    }
+}
+
+# ==========================================
+# RESET CYCLE
+# ==========================================
+omegaverse_reset_cycle = {
+    remove_character_flag = omegaverse_cycle_start
+    remove_character_flag = omegaverse_cycle_peak
+    remove_character_flag = omegaverse_cycle_ebbed
+
+    remove_character_flag = omegaverse_in_heat
+    remove_character_flag = omegaverse_in_rut
+    remove_character_flag = omegaverse_cycle_chain_active
+
+    remove_character_flag = omegaverse_first_cycle
+
+    remove_trait = omegaverse_in_rut_trait
+    remove_trait = omegaverse_in_heat_trait
+
+    # invalidate previously scheduled events
+    if = {
+        limit = {
+            has_variable = omegaverse_cycle_generation
+        }
+
+        change_variable = {
+            name = omegaverse_cycle_generation
+            add = 1
+        }
+    }
+    else = {
+        set_variable = {
+            name = omegaverse_cycle_generation
+            value = 1
         }
     }
 }

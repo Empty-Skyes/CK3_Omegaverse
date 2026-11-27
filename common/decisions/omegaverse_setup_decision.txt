@@ -1,0 +1,34 @@
+﻿# ==========================================
+# INITIALIZE OMEGAVERSE
+# ==========================================
+omegaverse_initialize_decision = {
+    picture = {
+        reference = "gfx/interface/illustrations/decisions/decision_dynasty_house.dds"
+    }
+
+    decision_group_type = major
+    sort_order = 1000
+
+    ai_check_interval = 0
+
+    is_shown = {
+        is_ai = no
+        omegaverse_requires_migration_trigger = yes
+    }
+
+    is_valid = {
+        custom_description = {
+            text = omegaverse_not_initialized_tt
+            omegaverse_requires_migration_trigger = yes
+        }
+    }
+
+    effect = {
+        custom_tooltip = omegaverse_initialize_effect_tt
+        custom_tooltip = omegaverse_initialize_effect_tt2
+
+        hidden_effect = {
+            trigger_event = omegaverse_setup.0000
+        }
+    }
+}

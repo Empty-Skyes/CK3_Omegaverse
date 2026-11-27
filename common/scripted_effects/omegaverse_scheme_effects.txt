@@ -1,0 +1,28 @@
+﻿# ==========================================
+# INDUCE CYCLE
+# ==========================================
+omegaverse_induce_cycle_effect = {
+    if = {
+        limit = {
+            omegaverse_can_induce_cycle_trigger = yes
+        }
+
+        omegaverse_reset_cycle = yes
+
+        add_character_flag = omegaverse_cycle_chain_active
+
+        save_scope_value_as = {
+            name = cycle_generation
+            value = var:omegaverse_cycle_generation
+        }
+
+        trigger_event = {
+            id = omegaverse_cycle.0010
+        }
+
+        add_character_flag = {
+            flag = omegaverse_induce_cycle_cooldown
+            years = 1
+        }
+    }
+}

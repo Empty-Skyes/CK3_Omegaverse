@@ -1,8 +1,26 @@
 ﻿l_english:
+ # ==========================================
+ # INITIALIZE OMEGAVERSE
+ # ==========================================
+ omegaverse_initialize_decision:0 "Update Omegaverse"
+
+ omegaverse_initialize_decision_desc:0 "This campaign has not yet been initialized with the current version of the Omegaverse Mod. Update your existing save to enable the latest mechanics and improvements."
+
+ omegaverse_initialize_decision_tooltip:0 "Update Omegaverse in your current campaign."
+ omegaverse_initialize_decision_confirm:0 "Continue"
+
+ omegaverse_initialize_effect_tt:0 "Assigns secondary genders to characters who have not yet received one and initializes the Omegaverse mechanics."
+ omegaverse_initialize_effect_tt2:0 "Existing secondary genders will be preserved when updating from an older version."
+
+ omegaverse_not_initialized_tt:0 "This campaign requires initialization or an update"
+
+ # ==========================================
+ # INITIAL POPUP
+ # ==========================================
  omegaverse_setup.0001.t:0 "Welcome to the Omegaverse!"
  omegaverse_setup.0001.d:0 "Heyho! Thank you for playing this mod!\n\n"
  
- omegaverse_setup.0001.d2:0 "Latest version: 1.0.1 \n\n"
- omegaverse_setup.0001.d3:0 "Changes: \n - Added support for congenital traits \n - Improved background processing to reduce performance impact"
+ omegaverse_setup.0001.d2:0 "Latest version: 1.1.0 \n\n"
+ omegaverse_setup.0001.d3:0 "Changes: \n - Added a better GUI for the Parents in the Family Tab \n - Scheme Events for Inducing Heat/Rut on another character \n - Possibility to add Omegaverse to your existing saves! \n - Save migration logic for future updates!"
 
  omegaverse_setup.0001.a:0 "Let's begin!"

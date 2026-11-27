@@ -2,3 +2,5 @@
  omegaverse_debug_target_desc:0 "TARGET: [omegaverse_debug_target.GetFullName]\n"
 
  omegaverse_debug_nl:0 "\n"
+
+ omegaverse_debug_save_version:0 "Save version: [GetGlobalVariable('omegaverse_save_version').GetValue|0]"

@@ -1,0 +1,24 @@
+﻿omegaverse_has_cycle_gender_trigger = {
+    is_alive = yes
+    is_adult = yes
+    age >= 18
+
+    OR = {
+        has_trait_with_flag = omegaverse_alpha_gender
+        has_trait_with_flag = omegaverse_omega_gender
+    }
+}
+
+omegaverse_can_induce_cycle_trigger = {
+    omegaverse_has_cycle_gender_trigger = yes
+
+    is_incapable = no
+    is_imprisoned = no
+
+    NOR = {
+        has_trait = omegaverse_in_heat_trait
+        has_trait = omegaverse_in_rut_trait
+
+        has_character_flag = omegaverse_induce_cycle_cooldown
+    }
+}

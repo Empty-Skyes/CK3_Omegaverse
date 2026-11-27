@@ -2254,9 +2254,17 @@ window = {
 						maximumsize = { -1 110 }
 						scissor = yes
 
+						############################
+						# CHANGED FOR OMEGAVERSE, THANKS @ HOLGERW
+						############################
+
 						hbox = {
+							# PARENTS
 							vbox_character_row_item = {
 								name = "children"
+								# Code added by 'Omegaverse' mod
+								# Only display 'regular parents' if no 'omegaverse parents' exists
+								visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents'))]"
 								layoutpolicy_vertical = expanding
 
 								blockoverride "portrait_datamodel" {
@@ -2271,55 +2279,51 @@ window = {
 								blockoverride "expand_button" {}
 							}
 
+							# OMEGAVERSE_PARENTS
+							vbox_character_row_item = {
+								name = "omegaverse_parents"
+								visible = "[Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents')))]"
+								layoutpolicy_vertical = expanding
 
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents')]"
+								}
 
-##############
-# OMEGAVERSE
+								blockoverride "header_text" {
+									text = "PARENTS"
+								}
 
-vbox_character_row_item = {
-    name = "omegaverse_parents"
-    layoutpolicy_vertical = expanding
+								blockoverride "expand_button" {}
 
-    blockoverride "portrait_datamodel" {
-        datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents')]"
-    }
+								blockoverride "gridbox" {
+									fixedgridbox = {
+										flipdirection = yes
+										addcolumn = 85
+										addrow = 90
+										datamodel_wrap = 7
 
-    blockoverride "header_text" {
-        text = "Parents"
-    }
+										datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents')]"
 
-    blockoverride "expand_button" {}
+										item = {
+											portrait_head_small = {
+												datacontext = "[Scope.Char]"
 
-    blockoverride "gridbox" {
-        fixedgridbox = {
-            flipdirection = yes
-            addcolumn = 85
-            addrow = 90
-            datamodel_wrap = 7
+												blockoverride "portrait_button" {
+													using = tooltip_ne
+												}
 
-            datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents')]"
+												blockoverride "glow_visible" {
+													visible = no
+												}
+											}
+										}
+									}
+								}
+							}
 
-            item = {
-                portrait_head_small = {
-                    datacontext = "[Scope.Char]"
-
-                    blockoverride "portrait_button" {
-                        using = tooltip_ne
-                    }
-
-                    blockoverride "glow_visible" {
-                        visible = no
-                    }
-                }
-            }
-        }
-    }
-}
-
-##############
-# OMEGAVERSE
-
-
+							############################
+							# OMEGAVERSE END
+							############################
 
 							vbox_character_row_item = {
 								name = "grandparents"

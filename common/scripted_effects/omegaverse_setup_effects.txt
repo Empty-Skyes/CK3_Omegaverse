@@ -110,28 +110,26 @@ omegaverse_initial_setup = {
         # childless adult - any
         else = {
             random_list = {
-                random_list = {
-                    15 = { 
-                        add_character_flag = omegaverse_destined_alpha
-                    }
-                    80 = { 
-                        add_character_flag = omegaverse_destined_beta 
-                    }
-                    15 = { 
-                        add_character_flag = omegaverse_destined_omega 
-                    }
+                15 = { 
+                    add_character_flag = omegaverse_destined_alpha
                 }
+                80 = { 
+                    add_character_flag = omegaverse_destined_beta 
+                }
+                15 = { 
+                    add_character_flag = omegaverse_destined_omega 
+                }
+            }
 
-                random_list = {
-                    80 = {
-                        add_character_flag = omegaverse_destined_dominant
-                    }
-                    10 = {
-                        add_character_flag = omegaverse_destined_standard
-                    }
-                    10 = {
-                        add_character_flag = omegaverse_destined_recessive
-                    }
+            random_list = {
+                80 = {
+                    add_character_flag = omegaverse_destined_dominant
+                }
+                10 = {
+                    add_character_flag = omegaverse_destined_standard
+                }
+                10 = {
+                    add_character_flag = omegaverse_destined_recessive
                 }
             }
         }
@@ -153,20 +151,20 @@ omegaverse_initial_setup = {
 
         if = {
             limit = {
-                exists = root.father
+                exists = father
             }
 
-            root.father = {
+            father = {
                 save_scope_as = omegaverse_sire
             }
         }
 
         if = {
             limit = {
-                exists = root.mother
+                exists = mother
             }
 
-            root.mother = {
+            mother = {
                 save_scope_as = omegaverse_bearer
             }
         }
@@ -175,14 +173,31 @@ omegaverse_initial_setup = {
 
         add_trait = omegaverse_unrevealed_secondary_gender
         add_character_flag = omegaverse_secondary_gender_hidden
+    }
+}
 
-        # can never be reached. good
-        if = {
+# ==========================================
+# INITIALIZE SAVE
+# ==========================================
+omegaverse_initialize_save = {
+    if = {
+        limit = {
+            omegaverse_requires_migration_trigger = yes
+        }
+
+        omegaverse_initial_setup = yes
+
+        set_global_variable = {
+            name = omegaverse_save_version
+            value = omegaverse_current_save_version
+        }
+
+        every_player = {
             limit = {
-                age >= 16
+                is_ai = no
             }
 
-            omegaverse_reveal_secondary_gender = yes
+            trigger_event = omegaverse_setup.0001
         }
     }
 }

@@ -1,0 +1,254 @@
+﻿omegaverse_induce_cycle = {
+    skill = intrigue
+    desc = omegaverse_induce_cycle_desc
+    success_desc = omegaverse_induce_cycle_success_desc
+    icon = icon_scheme_seduce
+    illustration = "gfx/interface/illustrations/event_scenes/corridor.dds"
+
+    target_type = character
+    is_secret = yes
+    maximum_breaches = 5
+    is_basic = yes
+
+    freeze_scheme_when_traveling = yes
+    freeze_scheme_when_traveling_target = yes
+
+    speed_per_skill_point = -2.5
+    spymaster_speed_per_skill_point = 0
+
+    base_progress_goal = 120
+    base_maximum_success = 95
+    minimum_success = 25
+
+    allow = {
+        is_adult = yes
+        age >= 18
+        is_alive = yes
+        is_incapable = no
+        is_imprisoned = no
+
+        scope:target = {
+            this != scope:owner
+            omegaverse_can_induce_cycle_trigger = yes
+        }
+    }
+
+    valid = {
+        is_alive = yes
+        is_incapable = no
+        is_imprisoned = no
+        age >= 18
+
+        scope:target = {
+            omegaverse_has_cycle_gender_trigger = yes
+            age >= 18
+            is_incapable = no
+            is_imprisoned = no
+
+            in_diplomatic_range = scope:owner
+        }
+    }
+
+    use_secrecy = {
+        always = yes
+    }
+
+    odds_prediction = {
+        add = 60
+        add = base_odds_prediction_target_is_char_value
+        add = odds_skill_contribution_intrigue_value
+
+        min = 0
+    }
+
+    base_success_chance = {
+        base = 60
+
+        scheme_type_skill_success_chance_modifier = {
+            SKILL = INTRIGUE
+        }
+
+        apply_opportunistic_scheme_success_chance_adjustments_modifier = yes
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_DOMINANT_OWNER
+            add = 15
+
+            scope:owner = {
+                has_trait_with_flag = omegaverse_dominant_subtrait
+
+                NOT = {
+                    has_trait_with_flag = omegaverse_beta_gender
+                }
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_RECESSIVE_OWNER
+            add = -10
+
+            scope:owner = {
+                has_trait_with_flag = omegaverse_recessive_subtrait
+
+                NOT = {
+                    has_trait_with_flag = omegaverse_beta_gender
+                }
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_UNSTABLE_BETA_OWNER
+            add = 5
+
+            scope:owner = {
+                has_trait = omegaverse_unstable_beta
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_DOMINANT_TARGET
+            add = -15
+
+            scope:target = {
+                has_trait_with_flag = omegaverse_dominant_subtrait
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_RECESSIVE_TARGET
+            add = 15
+
+            scope:target = {
+                has_trait_with_flag = omegaverse_recessive_subtrait
+            }
+        }
+
+        modifier = {
+            desc = SCHEME_SCHEMER_TRAIT
+            add = 25
+
+            scope:owner = {
+                has_trait = seducer
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_SCHEMER_OWNER
+            add = 15
+
+            scope:owner = {
+                has_trait = schemer
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_DECEITFUL_OWNER
+            add = 10
+
+            scope:owner = {
+                has_trait = deceitful
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_PATIENT_OWNER
+            add = 5
+
+            scope:owner = {
+                has_trait = patient
+            }
+        }
+
+        modifier = {
+            desc = SEDUCE_PERK_BONUS
+            add = smooth_operator_perk_bonus
+
+            scope:owner = {
+                has_perk = smooth_operator_perk
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_TRUSTING_TARGET
+            add = 15
+
+            scope:target = {
+                has_trait = trusting
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_PARANOID_TARGET
+            add = -20
+
+            scope:target = {
+                has_trait = paranoid
+            }
+        }
+
+        modifier = {
+            desc = OMEGAVERSE_SCHEME_SHREWD_TARGET
+            add = -10
+
+            scope:target = {
+                has_trait = shrewd
+            }
+        }
+
+        opinion_modifier = {
+            who = scope:target
+            opinion_target = scope:owner
+            min = -25
+            max = 25
+            multiplier = 0.5
+            step = 5
+        }
+
+        personal_scheme_base_success_chance_modifiers = yes
+    }
+
+    base_secrecy = {
+        add = secrecy_base_value
+        add = countermeasure_apply_secrecy_maluses_value
+    }
+
+    on_start = {
+        set_variable = {
+            name = apply_countermeasures
+            value = flag:opportunistic
+        }
+    }
+
+    on_phase_completed = {
+        save_scope_as = scheme
+        scheme_target_character = { save_scope_as = target }
+        scheme_owner = { save_scope_as = owner }
+
+        scope:owner = {
+            trigger_event = omegaverse_scheme.0001
+        }
+    }
+
+    on_monthly = {
+        save_scope_as = scheme
+        scheme_owner = { save_scope_as = owner }
+        scheme_target_character = { save_scope_as = target }
+
+        hostile_scheme_monthly_discovery_chance_effect = yes
+    }
+
+    on_invalidated = {
+        save_scope_as = scheme
+        scheme_owner = { save_scope_as = owner }
+        scheme_target_character = { save_scope_as = target }
+
+        scope:owner = {
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = omegaverse_induce_cycle
+                left_icon = scope:target
+                custom_tooltip = omegaverse_induce_cycle_invalid
+            }
+        }
+    }
+}

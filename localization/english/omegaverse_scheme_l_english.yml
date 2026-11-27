@@ -1,0 +1,80 @@
+﻿l_english:
+ # ==========================================
+ # CYCLE SCHEME
+ # ==========================================
+ omegaverse_induce_cycle:0 "Induce Cycle"
+ omegaverse_induce_cycle_action:0 "Induce the Cycle of"
+ omegaverse_induce_cycle_interaction:0 "Induce Cycle"
+ omegaverse_induce_cycle_interaction_desc:0 "Attempt to induce the natural secondary gender cycle of [recipient.GetShortUINameNoTooltip]."
+ omegaverse_induce_cycle_desc:0 "Influence another character's natural secondary gender cycle."
+ omegaverse_induce_cycle_success_desc:0 "The target enters an induced heat or rut."
+ omegaverse_induce_cycle_invalid:0 "The target is no longer eligible for cycle induction."
+
+ # ==========================================
+ # SUCCESSFUL INDUCTION
+ # ==========================================
+ omegaverse_scheme.0002.t:0 "A Cycle Awakened"
+ omegaverse_scheme.0002.d:0 "My efforts have finally borne fruit. \n\nThe familiar signs of an approaching cycle are unmistakable, and [target.GetFirstNamePossessive] natural rhythm has shifted sooner than expected. \n\nWhat I choose to do now is entirely up to me."
+ omegaverse_scheme.0002.a:0 "Perhaps we could spend the night together."
+ omegaverse_scheme.0002.b:0 "I should offer my assistance."
+ omegaverse_scheme.0002.c:0 "My work here is done."
+
+ # ==========================================
+ # FAILED INDUCTION
+ # ==========================================
+ omegaverse_scheme.0003.t:0 "A Fruitless Endeavor"
+ omegaverse_scheme.0003.d:0 "Despite my careful preparations, [target.GetFirstNamePossessive] natural cycle remains unchanged. \n\nPerhaps I misjudged the timing, or perhaps the body's natural rhythms are simply more difficult to influence than I had anticipated. \n\nWhatever the reason, my efforts have been in vain."
+ omegaverse_scheme.0003.a:0 "How unfortunate."
+
+ # ==========================================
+ # INVITATION
+ # ==========================================
+ omegaverse_scheme.0004.t:0 "An Invitation"
+ omegaverse_scheme.0004.d:0 "Amid the unfamiliar intensity of my cycle, [owner.GetFirstName] has approached me with an invitation to spend some time together in private. \n\nThe prospect of companionship is certainly appealing, but the decision remains mine to make."
+ omegaverse_scheme.0004.a:0 "I would like that."
+ omegaverse_scheme.0004.b:0 "I would rather be alone."
+
+ # ==========================================
+ # ACCEPTED INVITATION
+ # ==========================================
+ omegaverse_scheme.0005.t:0 "A Night Together"
+ omegaverse_scheme.0005.d:0 "As the hours passed, [target.GetFirstName] and I found comfort in each other's company. \n\nFor a little while, the concerns of the world beyond our chamber seemed distant and insignificant. \n\nNow that the night has passed, only time will tell what may come of it."
+ omegaverse_scheme.0005.a:0 "A night to remember."
+
+ # ==========================================
+ # DECLINED INVITATION
+ # ==========================================
+ omegaverse_scheme.0006.t:0 "An Invitation Declined"
+ omegaverse_scheme.0006.d:0 "Despite my invitation, [target.GetFirstName] has chosen to spend the remainder of the cycle alone. \n\nWhatever hopes I may have entertained, it seems that this evening will not unfold as I had imagined."
+ omegaverse_scheme.0006.a:0 "Very well."
+
+ # ==========================================
+ # OPINION MODIFIERS
+ # ==========================================
+ omegaverse_cycle_assistance_opinion:0 "Assisted During Cycle"
+ 
+ # ==========================================
+ # SCHEME COOLDOWN
+ # ==========================================
+ omegaverse_induce_cycle_cooldown:0 "Recently targeted by a cycle induction scheme"
+ 
+ # ==========================================
+ # SCHEME MODIFIERS - SECONDARY GENDER
+ # ==========================================
+ OMEGAVERSE_SCHEME_DOMINANT_OWNER:0 "Dominant Secondary Gender"
+ OMEGAVERSE_SCHEME_RECESSIVE_OWNER:0 "Recessive Secondary Gender"
+ OMEGAVERSE_SCHEME_UNSTABLE_BETA_OWNER:0 "Unstable Beta"
+
+ OMEGAVERSE_SCHEME_DOMINANT_TARGET:0 "Target's Dominant Secondary Gender"
+ OMEGAVERSE_SCHEME_RECESSIVE_TARGET:0 "Target's Recessive Secondary Gender"
+
+ # ==========================================
+ # SCHEME MODIFIERS - PERSONALITY
+ # ==========================================
+ OMEGAVERSE_SCHEME_SCHEMER_OWNER:0 "Schemer"
+ OMEGAVERSE_SCHEME_DECEITFUL_OWNER:0 "Deceitful"
+ OMEGAVERSE_SCHEME_PATIENT_OWNER:0 "Patient"
+
+ OMEGAVERSE_SCHEME_TRUSTING_TARGET:0 "Target is Trusting"
+ OMEGAVERSE_SCHEME_PARANOID_TARGET:0 "Target is Paranoid"
+ OMEGAVERSE_SCHEME_SHREWD_TARGET:0 "Target is Shrewd"

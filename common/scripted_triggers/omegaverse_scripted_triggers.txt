@@ -82,3 +82,31 @@ omegaverse_needs_custom_pregnancy_trigger = {
         }
     }
 }
+
+# ==========================================
+# CYCLE GENERATION VALIDATION
+# ==========================================
+omegaverse_valid_cycle_chain_trigger = {
+    has_character_flag = omegaverse_cycle_chain_active
+
+    has_variable = omegaverse_cycle_generation
+    exists = scope:cycle_generation
+
+    var:omegaverse_cycle_generation = scope:cycle_generation
+}
+
+# ==========================================
+# SAVE VERSION CHECK
+# ==========================================
+omegaverse_requires_migration_trigger = {
+    OR = {
+        NOT = {
+            has_global_variable = omegaverse_save_version
+        }
+
+        AND = {
+            has_global_variable = omegaverse_save_version
+            global_var:omegaverse_save_version < omegaverse_current_save_version
+        }
+    }
+}

@@ -475,6 +475,16 @@ omegaverse_debug.9000 = {
             triggered_desc = {
                 trigger = {
                     scope:omegaverse_debug_target = {
+                        has_variable = omegaverse_cycle_generation
+                    }
+                }
+
+                desc = "cycle_var_present "
+            }
+
+            triggered_desc = {
+                trigger = {
+                    scope:omegaverse_debug_target = {
                         has_character_flag = omegaverse_cycle_start
                     }
                 }
@@ -499,6 +509,20 @@ omegaverse_debug.9000 = {
                 desc = "cycle_ebb "
             }
         }
+
+        # save version
+        desc = {
+            desc = omegaverse_debug_nl
+
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_save_version
+                }
+
+                desc = omegaverse_debug_save_version
+            }
+        }
+
     }
 
     option = {
@@ -1241,7 +1265,7 @@ omegaverse_debug.9004 = {
                 has_trait_with_flag = omegaverse_alpha_gender
             }
         }
-        add_trait = omegaverse_in_rut_traitt
+        add_trait = omegaverse_in_rut_trait
     }
     option = {
         name = "HEAT TRAIT"
@@ -1251,30 +1275,19 @@ omegaverse_debug.9004 = {
                 has_trait_with_flag = omegaverse_omega_gender
             }
         }
-        add_trait = omegaverse_in_heat_trait
+        scope:omegaverse_debug_target = {
+            add_trait = omegaverse_in_rut_trait
+        }
     }
 
     option = {
         name = "CLEAR"
 
         scope:omegaverse_debug_target = {
-            remove_character_flag = omegaverse_cycle_start
-            remove_character_flag = omegaverse_cycle_peak
-            remove_character_flag = omegaverse_cycle_ebbed
-            
-            remove_character_flag = omegaverse_in_heat
-            remove_character_flag = omegaverse_in_rut
-            remove_character_flag = omegaverse_cycle_chain_active
-
-            remove_character_flag = omegaverse_first_cycle
-            remove_character_flag = omegaverse_had_first_cycle
-
-            remove_trait = omegaverse_in_rut_trait
-            remove_trait = omegaverse_in_heat_trait
+             omegaverse_reset_cycle = yes
         }
-
-        trigger_event = {
-            id = omegaverse_debug.9004
+        scope:omegaverse_debug_target = {
+            add_trait = omegaverse_in_heat_trait
         }
     }
 
