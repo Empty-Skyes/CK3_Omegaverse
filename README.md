@@ -1,10 +1,13 @@
 # Omegaverse for Crusader Kings III
 
+
 ***Who doesn't want mpreg in their medieval dynasty simulator?!***
+
+---
 
 Bring the Omegaverse to the medieval world of Crusader Kings III!
 
-Omegaverse introduces a secondary gender system to CK3, featuring inheritable genetics, male pregnancy, custom reproductive mechanics, heats and ruts, and new opportunities for dynastic storytelling.
+Omegaverse introduces a secondary gender system to CK3, featuring inheritable genetics, male pregnancy, custom reproductive mechanics, heats and ruts and new opportunities for dynastic storytelling.
 
 The mod is designed to integrate with CK3's existing mechanics while keeping changes to vanilla systems as minimal as possible.
 
@@ -14,7 +17,7 @@ The mod is designed to integrate with CK3's existing mechanics while keeping cha
 
 - [Features](#features)
 - [Installation](#installation)
-- [Existing Saves](#existing-saves)
+- [Saves](#saves)
 - [Compatibility](#compatibility)
 - [Genetics and Inheritance](#genetics-and-inheritance)
 - [Roadmap](#roadmap)
@@ -28,17 +31,11 @@ The mod is designed to integrate with CK3's existing mechanics while keeping cha
 
 ### Secondary Genders
 
-Characters can have one of three secondary genders:
-
-- **Alpha**
-- **Beta**
-- **Omega**
-
-Each secondary gender has an additional genetic subtype: **Dominant**, **Standard**, or **Recessive**.
+Characters can have one of three secondary genders: **Alpha, Beta or Omega**, with an additional genetic subtype of **Dominant, Standard or Recessive**.
 
 Dominant and Recessive Betas manifest as **Unstable Betas**.
 
-Secondary genders influence reproductive capabilities, fertility, inheritance, and cycle mechanics independently of a character's primary gender.
+Secondary genders influence reproductive capabilities, fertility, inheritance and cycle mechanics independently of a character's primary gender.
 
 Existing characters receive their secondary genders during initialization, while children born throughout the campaign inherit their genetics from their biological parents.
 
@@ -47,7 +44,7 @@ Existing characters receive their secondary genders during initialization, while
 A child's secondary gender remains hidden until adolescence.
 
 - **Age 10:** Characters begin receiving hints about their inherited secondary gender.
-- **Age 16:** Their secondary gender and genetic subtype are revealed.
+- **Age 16:** Their secondary gender and genetic subtype manifest.
 
 Players may receive manifestation events concerning their own character or their children.
 
@@ -57,14 +54,12 @@ The custom pregnancy system extends CK3's reproductive mechanics beyond the limi
 
 Depending on their secondary gender, eligible characters may carry or sire children independently of their primary gender.
 
-Features include:
-
 - Male pregnancy and female sires
 - Custom conception and pregnancy mechanics
 - Pregnancy loss and complications
 - Custom birth events
 - Biological parentage tracking
-- Congenital trait inheritance
+- Congenital trait inheritance (intellect, beauty and physique)
 - Dynastic and house assignment
 
 Pregnancies involving a female bearer and a male sire continue to be handled through CK3's vanilla pregnancy system.
@@ -73,14 +68,9 @@ Pregnancies involving a female bearer and a male sire continue to be handled thr
 
 Adult Alphas experience ruts, while adult Omegas experience heats.
 
-Each cycle progresses through several stages:
+Each cycle progresses through several stages: Start, Peak, Ebb and End/Recovery.
 
-1. Start
-2. Peak
-3. Ebb
-4. Recovery
-
-The character's current cycle is reflected in their traits and trait descriptions. Cycles also influence fertility and the chances of conception.
+The current cycle stage is reflected in the character's trait description. Cycles also influence fertility and the chances of conception.
 
 ### Cycle Induction Scheme
 
@@ -102,7 +92,7 @@ This allows children with same-sex biological parents to display their parentage
 
 ## Installation
 
-Omegaverse is available through Steam Workshop, Nexus Mods, and GitHub.
+Omegaverse is available through Steam Workshop, Nexus Mods and GitHub.
 
 ### Steam Workshop
 
@@ -124,7 +114,7 @@ Ensure that the mod descriptor points to the correct installation directory, the
 
 ---
 
-## Existing Saves
+## Saves
 
 Omegaverse supports initialization in existing campaigns! 
 
@@ -134,23 +124,13 @@ The mod initializes automatically when starting a new campaign. No additional se
 
 ### Adding Omegaverse to an Existing Campaign
 
-1. Enable Omegaverse in your playset.
-2. Load your existing campaign.
-3. Open the Decisions menu.
-4. Select **Update Omegaverse**.
-5. Confirm the decision to initialize the mod.
+1. Enable Omegaverse in your playset
+2. Load your existing campaign
+3. Open the Decisions menu
+4. Select **Update Omegaverse**
+5. Confirm the decision to initialize the mod
 
 Existing characters without secondary genders will receive their genetics, allowing the Omegaverse mechanics to function without starting a new campaign.
-
-### Updating From an Older Version
-
-The mod uses an internal save version to determine whether a campaign requires initialization or an update.
-
-When an update is required, the **Update Omegaverse** decision becomes available.
-
-Previously assigned secondary genders are preserved during initialization.
-
-**It is recommended to create a backup of your save before installing or updating the mod.**
 
 ---
 
@@ -158,21 +138,11 @@ Previously assigned secondary genders are preserved during initialization.
 
 Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
 
-### GUI Compatibility
+Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
 
-Mods that replace the following file may require a compatibility patch:
+Mods that replace `gui/window_character.gui` may require a compatibility patch to display Omegaverse parents correctly.
 
-`gui/window_character.gui`
-
-Without a compatibility patch, the custom Omegaverse parent display may not appear correctly.
-
-### Other Gameplay Mods
-
-Mods that significantly alter pregnancy, birth, genetics, family relationships, or character creation may require additional compatibility adjustments.
-
-Compatibility with every mod and DLC combination cannot be guaranteed.
-
-Community-made compatibility patches are welcome!
+Mods that significantly alter pregnancy, birth, genetics, family relationships or character creation may also require compatibility adjustments.
 
 ---
 
@@ -193,7 +163,7 @@ Existing pregnancies take priority over parenthood.
 | Pregnant character | 0% | 50% | 50% |
 | Male character with children | 50% | 50% | 0% |
 | Non-pregnant female character with children | 0% | 50% | 50% |
-| Childless, non-pregnant character | 13.6% | 72.7% | 13.6% |
+| Childless, non-pregnant character | 15% | 70% | 15% |
 
 These restrictions help preserve consistency with existing vanilla pregnancies and family relationships.
 
@@ -203,7 +173,7 @@ Characters younger than 16 receive hidden genetics through the inheritance syste
 
 | Dominant | Standard | Recessive |
 |---:|---:|---:|
-| 80% | 10% | 10% |
+| 10% | 80% | 10% |
 
 ### Secondary Gender Inheritance
 
@@ -257,12 +227,15 @@ The custom birth system also handles the inheritance of congenital traits, inclu
 The roadmap is subject to change as development progresses.
 
 ---
-
 ## Feedback and Contributions
 
-This is my first ever mod, and I'm continuing to learn and improve it as development progresses.
+This is my first ever mod and I'm continuing to learn and improve it as development progresses!
 
-I'm currently working with a very small testing team (literally just one person :D), so bug reports, suggestions and general feedback are especially appreciated.
+I'm currently working with a very small testing team (literally just one person :D) so bug reports, suggestions and general feedback are especially appreciated.
+
+If you encounter any issues or have suggestions, feel free to leave a comment or open an issue on GitHub.
+
+The source code is publicly available and community contributions are welcome!
 
 If you're interested in contributing, feel free to open an issue or pull request.
 
@@ -275,6 +248,7 @@ Thank you for checking out the mod and I hope you enjoy it!
 **HolgerW**: Character window GUI changes supporting both Omegaverse and vanilla parent displays.
 
 Special thanks to everyone who has tested the mod, reported issues, offered suggestions or supported its development.
+
 
 ---
 
@@ -309,7 +283,3 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 - heat and rut mechanics
 - cycle-dependent fertility
 - integration with existing vanilla births
-
----
-
-*Omegaverse is an ongoing development project. Features, mechanics, and balancing may change in future releases.*
