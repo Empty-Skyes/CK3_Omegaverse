@@ -254,6 +254,10 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 
 ## Changelog
 
+### Version 1.1.1
+
+- Small fix to the initialization logic
+
 ### Version 1.1.0
 
 - Scheme events to induce the cycle in other characters

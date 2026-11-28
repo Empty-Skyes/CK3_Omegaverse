@@ -20,7 +20,7 @@
  omegaverse_setup.0001.t:0 "Welcome to the Omegaverse!"
  omegaverse_setup.0001.d:0 "Heyho! Thank you for playing this mod!\n\n"
  
- omegaverse_setup.0001.d2:0 "Latest version: 1.1.0 \n\n"
+ omegaverse_setup.0001.d2:0 "Latest version: 1.1.1 \n\n"
  omegaverse_setup.0001.d3:0 "Changes: \n - Added a better GUI for the Parents in the Family Tab \n - Scheme Events for Inducing Heat/Rut on another character \n - Possibility to add Omegaverse to your existing saves! \n - Save migration logic for future updates!"
 
  omegaverse_setup.0001.a:0 "Let's begin!"
