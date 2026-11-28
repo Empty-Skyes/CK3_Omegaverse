@@ -31,10 +31,10 @@ omegaverse_initial_setup = {
             }
 
             random_list = {
-                80 = {
+                10 = {
                     add_character_flag = omegaverse_destined_dominant
                 }
-                10 = {
+                80 = {
                     add_character_flag = omegaverse_destined_standard
                 }
                 10 = {
@@ -67,10 +67,10 @@ omegaverse_initial_setup = {
                 }
 
                 random_list = {
-                    80 = {
+                    10 = {
                         add_character_flag = omegaverse_destined_dominant
                     }
-                    10 = {
+                    80 = {
                         add_character_flag = omegaverse_destined_standard
                     }
                     10 = {
@@ -94,10 +94,10 @@ omegaverse_initial_setup = {
                 }
 
                 random_list = {
-                    80 = {
+                    10 = {
                         add_character_flag = omegaverse_destined_dominant
                     }
-                    10 = {
+                    80 = {
                         add_character_flag = omegaverse_destined_standard
                     }
                     10 = {
@@ -122,10 +122,10 @@ omegaverse_initial_setup = {
             }
 
             random_list = {
-                80 = {
+                10 = {
                     add_character_flag = omegaverse_destined_dominant
                 }
-                10 = {
+                80 = {
                     add_character_flag = omegaverse_destined_standard
                 }
                 10 = {
