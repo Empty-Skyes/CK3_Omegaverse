@@ -1,0 +1,10 @@
+# Ignore everything at the repository root
+/*
+
+# Allow repository metadata
+!/.gitignore
+!/README.md
+
+# Allow Omegaverse mod files
+!/omegaverse.mod
+!/omegaverse/
