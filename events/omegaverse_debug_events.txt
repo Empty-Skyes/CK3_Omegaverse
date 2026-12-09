@@ -645,6 +645,7 @@ omegaverse_debug.9001 = {
             scope:omegaverse_debug_target = {
                 NOT = {
                     has_character_flag = omegaverse_abo_determined
+                    has_trait_with_flag = omegaverse_secondary_gender
                 }
             }
         } 
@@ -665,6 +666,7 @@ omegaverse_debug.9001 = {
             scope:omegaverse_debug_target = {
                 NOT = {
                     has_character_flag = omegaverse_abo_determined
+                    has_trait_with_flag = omegaverse_secondary_gender
                 }
             }
         } 
@@ -686,6 +688,7 @@ omegaverse_debug.9001 = {
             scope:omegaverse_debug_target = {
                 NOT = {
                     has_character_flag = omegaverse_abo_determined
+                    has_trait_with_flag = omegaverse_secondary_gender
                 }
             }
         } 
@@ -1248,7 +1251,25 @@ omegaverse_debug.9004 = {
     option = {
         name = "SCHEDULE"
 
+        trigger = {
+            scope:omegaverse_debug_target = {
+                is_alive = yes
+                is_adult = yes
+
+                OR = {
+                    has_trait_with_flag = omegaverse_alpha_gender
+                    has_trait_with_flag = omegaverse_omega_gender
+                }
+
+                NOR = {
+                    has_character_flag = omegaverse_in_heat
+                    has_character_flag = omegaverse_in_rut
+                }
+            }
+        }
+
         scope:omegaverse_debug_target = {
+            remove_character_flag = omegaverse_cycle_chain_active
             omegaverse_schedule_cycle = yes
         }
 
@@ -1258,36 +1279,44 @@ omegaverse_debug.9004 = {
     }
 
     option = {
-        name = "RUT TRAIT"
+    name = "TRAIT CHECK ONLY"
 
-        trigger = {
-            scope:omegaverse_debug_target = {
+    trigger = {
+        scope:omegaverse_debug_target = {
+            OR = {
                 has_trait_with_flag = omegaverse_alpha_gender
-            }
-        }
-        add_trait = omegaverse_in_rut_trait
-    }
-    option = {
-        name = "HEAT TRAIT"
-
-        trigger = {
-            scope:omegaverse_debug_target = {
                 has_trait_with_flag = omegaverse_omega_gender
             }
         }
-        scope:omegaverse_debug_target = {
+    }
+
+    scope:omegaverse_debug_target = {
+        if = {
+            limit = {
+                has_trait_with_flag = omegaverse_alpha_gender
+            }
+
             add_trait = omegaverse_in_rut_trait
         }
+        else_if = {
+            limit = {
+                has_trait_with_flag = omegaverse_omega_gender
+            }
+
+            add_trait = omegaverse_in_heat_trait
+        }
     }
+}
 
     option = {
         name = "CLEAR"
 
         scope:omegaverse_debug_target = {
-             omegaverse_reset_cycle = yes
+            omegaverse_reset_cycle = yes
         }
-        scope:omegaverse_debug_target = {
-            add_trait = omegaverse_in_heat_trait
+
+        trigger_event = {
+            id = omegaverse_debug.9004
         }
     }
 

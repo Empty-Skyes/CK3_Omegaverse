@@ -19,16 +19,14 @@
 # 3035 - bearer/sire: sickly child recovers
 # 3041 - bearer becomes ill
 # ==========================================
-
-# ==========================================
 # SCOPES
 #   
 # scope:omegaverse_bearer 
 # scope:omegaverse_sire 
-# scope:child   (vanilla)
+# scope:child (vanilla)
+# scope:mother (vanilla)
 # scope:dummy_gender 
-# var:omegaverse_child 
-#   bearer - pointer to latest child
+# var:omegaverse_child
 # ==========================================
 
 # ==========================================

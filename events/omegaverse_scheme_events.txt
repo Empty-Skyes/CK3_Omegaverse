@@ -2,7 +2,12 @@
 # ==========================================
 # EVENT INDEX
 #
-# 0001 - cycle scheme
+# 0001 - roll 
+# 0002 - successful induction
+# 0003 - failed induction
+# 0004 - invitation
+# 0005 - invitation accepted
+# 0006 - invitation declined
 # ==========================================
 
 # ==========================================

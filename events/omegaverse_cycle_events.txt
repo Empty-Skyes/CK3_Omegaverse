@@ -3,16 +3,50 @@
 # ==========================================
 # EVENT INDEX
 #
+# CYCLE MANAGEMENT
 # 0010 - start
 # 0020 - peak
 # 0030 - ebb
-# 0040 - end, schedule next 
-# 
-# xxx0 - first rut
-# xxx1 - first heat
-# 
-# 1012 - 
-# 1013 - 
+# 0040 - end, schedule next cycle
+#
+# FIRST CYCLE
+# 1010 - first rut
+# 1011 - first heat
+# 1020 - first rut peak
+# 1021 - first heat peak
+# 1030 - first rut ebb
+# 1031 - first heat ebb
+# 1040 - first rut ends
+# 1041 - first heat ends
+#
+# RECURRING CYCLES
+# 1012 - recurring rut
+# 1013 - recurring heat
+# ==========================================
+# SCOPES & VARIABLES
+#
+# root
+#   character experiencing the cycle
+#
+# scope:cycle_generation
+#   generation of the scheduled event chain
+#
+# var:omegaverse_cycle_generation
+#   currently valid generation of the char
+#
+# both generations must match for a cycle
+# event to execute
+# ==========================================
+# CYCLE FLAGS
+#
+# omegaverse_cycle_chain_active
+# omegaverse_first_cycle
+# omegaverse_had_first_cycle
+# omegaverse_in_heat
+# omegaverse_in_rut
+# omegaverse_cycle_start
+# omegaverse_cycle_peak
+# omegaverse_cycle_ebbed
 # ==========================================
 
 # ==========================================

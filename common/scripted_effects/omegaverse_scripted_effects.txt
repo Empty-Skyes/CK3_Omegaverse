@@ -1,27 +1,37 @@
 ﻿# ======================================
+# EFFECT INDEX
+#
+# GENETICS
 # determine_abo
-#   basic_abo_roll
+#   clear_destiny
+#   basic_abo_roll (fallback)
 #   determine_subtype
-#       basic_sub_roll
-#       
+#       basic_sub_roll (fallback)
+#
+# MANIFESTATION
 # ensure_abo
-#   reveal_secondary_gender
-# 
-# apply_destined_abo
-# 
-# ensure_valid_destiny
+#   reveal_secondary_gender (adult)
+#   determine_abo (child)
 #
 # reveal_secondary_gender
 #   ensure_valid_destiny
+#       determine_abo
+#       determine_subtype
 #   apply_destined_abo
 #   clear_destiny
 #   update_pregnancy_suppression
 #   schedule_cycle
-# 
+#
 # give_manifestation_hint
-# 
+#
+# CYCLES
 # schedule_cycle
-# 
+#   cycle.0010
+#
+# reset_cycle
+#   invalidate existing event chain
+#
+# CLEANUP
 # clear_destiny
 # ======================================
 
@@ -674,6 +684,9 @@ omegaverse_give_manifestation_hint = {
 
 # ==========================================
 # CYCLE SCHEDULER
+#
+# generation is an event chain identifier
+# NOT the number of cycles experienced
 # ==========================================
 omegaverse_schedule_cycle = {
     if = {
@@ -691,13 +704,31 @@ omegaverse_schedule_cycle = {
             }
         }
 
+        # initialize or increment cycle generation
+        if = {
+            limit = {
+                has_variable = omegaverse_cycle_generation
+            }
+
+            change_variable = {
+                name = omegaverse_cycle_generation
+                add = 1
+            }
+        }
+        else = {
+            set_variable = {
+                name = omegaverse_cycle_generation
+                value = 1
+            }
+        }
+
         add_character_flag = omegaverse_cycle_chain_active
 
         save_scope_value_as = {
             name = cycle_generation
             value = var:omegaverse_cycle_generation
         }
-        
+
         trigger_event = {
             id = omegaverse_cycle.0010
             months = { 6 18 }

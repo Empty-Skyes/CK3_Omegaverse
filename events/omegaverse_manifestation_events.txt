@@ -3,10 +3,30 @@
 # ==========================================
 # EVENT INDEX
 #
-# 0001 - manifestation
-# 0010 - hint processor
-# 1001 - child
-# 1002 - child
+# MANIFESTATION
+# 0001 - manifestation processor
+# 0002 - child manifestation event
+# 0003 - parent manifestation event
+#
+# HINTS
+# 4000 - hint processor
+# 4010 - child hint 
+# 4011 - child hint 
+# 4020 - parent hint 
+# 4021 - parent hint
+# ==========================================
+# SCOPES
+#
+# root
+# scope:omegaverse_child
+# scope:child
+# omegaverse_parents
+# ==========================================
+# MANIFESTATION PIPELINE
+#
+# on_10th_birthday
+# on_16th_birthday
+# FALLBACK
 # ==========================================
 
 # ==========================================

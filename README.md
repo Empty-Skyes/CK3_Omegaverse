@@ -256,11 +256,11 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 
 ### Version 1.1.1
 
-- Small fix to the initialization logic
+- small fix to the initialization logic
 
 ### Version 1.1.0
 
-- Scheme events to induce the cycle in other characters
+- scheme events to induce the cycle in other characters
 - migration logic for adding the mod to an already existing campaign (can be done through decisions in game!)
 - future save migration logic
 - added the debugging tools again (can only be used while in debug mode!)

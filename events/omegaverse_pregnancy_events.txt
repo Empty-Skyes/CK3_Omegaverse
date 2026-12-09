@@ -10,6 +10,30 @@
 # 1002 - sire: partner is pregnant
 # 2101 - pregnancy ends prematurely
 # ==========================================
+# SCOPES
+#
+# root
+# scope:omegaverse_conception_sex_memory
+# scope:omegaverse_conception_partner
+# scope:omegaverse_conception_bearer
+# scope:omegaverse_conception_sire
+# scope:omegaverse_bearer
+# ==========================================
+# VARIABLES
+# 
+# var:omegaverse_conception_checked
+# var:omegaverse_bearer
+# var:omegaverse_sire
+# var:omegaverse_conception_date
+# var:omegaverse_pregnancy_start
+# var:omegaverse_pregnancy_chance
+# var:omegaverse_child
+# ==========================================
+# PREGNANCY STATES
+#
+# PENDING
+# APPARENT
+# ==========================================
 
 # ==========================================
 # CONCEPTION MEMORY PROCESSOR
@@ -133,7 +157,6 @@ omegaverse_pregnancy.0010 = {
 # starts pregnancy and determines
 # whether it will continue normally or
 # develop complications
-# infertility trigger checked in 0001
 # fert calc in effects, random roll = chance
 # ==========================================
 omegaverse_pregnancy.0011 = {

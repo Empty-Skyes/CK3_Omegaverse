@@ -117,6 +117,9 @@ omegaverse_conception_pulse = {
 # absolute fallback
 random_yearly_everyone_pulse = {
     on_actions = {
+        delay = {
+            months = 1
+        }
         omegaverse_abo_fallback_pulse
         delay = {
             months = 1
