@@ -11,6 +11,37 @@ omegaverse_initialization = {
     }
 }
 
+# ==========================================
+# AUTO INIT / UPDATE ON LOADED SAVES
+#
+# no on load action in ck3, lobby start only
+# fires for new games -> monthly faith pulse
+# checks the save version (cheap global var)
+# first faith runs it, rest skip bc var set
+# decision stays as manual fallback
+# ==========================================
+on_faith_monthly = {
+    on_actions = {
+        omegaverse_auto_initialization
+    }
+}
+
+omegaverse_auto_initialization = {
+    trigger = {
+        omegaverse_requires_migration_trigger = yes
+        # lock so only one faith runs it per month
+        NOT = { has_global_variable = omegaverse_auto_init_lock }
+    }
+    effect = {
+        set_global_variable = {
+            name = omegaverse_auto_init_lock
+            value = yes
+            days = 20
+        }
+        omegaverse_initialize_save = yes
+    }
+}
+
 on_birth_child = { 
 	on_actions = {
 		omegaverse_vanilla_genetics 
@@ -20,6 +51,48 @@ on_birth_child = {
 omegaverse_vanilla_genetics = {
     effect = {
         omegaverse_assign_vanilla_child_abo = yes
+    }
+}
+
+# ==========================================
+# HERITAGE EXPOSED
+#
+# vanilla exposure adds disputed_heritage
+# -> swap the lists to the real sire right away
+# 1 day later so our own reveal finishes first
+# ==========================================
+on_trait_gained = {
+    on_actions = {
+        omegaverse_trait_gained
+    }
+}
+
+omegaverse_trait_gained = {
+    trigger = {
+        scope:trait = trait:disputed_heritage
+    }
+    on_actions = {
+        delay = { days = 1 }
+        omegaverse_heritage_exposed_check
+    }
+}
+
+omegaverse_heritage_exposed_check = {
+    trigger = {
+        is_alive = yes
+        has_trait = disputed_heritage
+        NOT = { has_character_flag = omegaverse_heritage_revealed }
+        OR = {
+            has_character_flag = omegaverse_secret_bastard
+            AND = {
+                exists = father
+                exists = real_father
+                NOT = { real_father = father }
+            }
+        }
+    }
+    effect = {
+        omegaverse_fix_vanilla_parentage_effect = yes
     }
 }
 
@@ -58,6 +131,7 @@ omegaverse_hint_action = {
 on_join_court = {
     on_actions = {
         omegaverse_ensure_abo_action
+        omegaverse_fated_join_court_action
     }
 }
 
@@ -80,21 +154,44 @@ omegaverse_ensure_abo_action = {
 }
 
 # conception pulse
+# playable chars only, so their courtiers (consorts too)
+# get checked by the ruler, else unlanded chars never
+# had their sex memories checked
 quarterly_playable_pulse = {
     on_actions = {
         omegaverse_conception_pulse
+        omegaverse_court_conception_pulse
 
         delay = {
             months = 1
         }
 
         omegaverse_conception_pulse
+        omegaverse_court_conception_pulse
 
         delay = {
             months = 2
         }
 
         omegaverse_conception_pulse
+        omegaverse_court_conception_pulse
+    }
+}
+
+omegaverse_court_conception_pulse = {
+    effect = {
+        every_courtier = {
+            limit = {
+                is_adult = yes
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_character_flag = omegaverse_pregnancy_pending }
+                any_memory = {
+                    has_memory_type = had_sex
+                    NOT = { has_variable = omegaverse_conception_checked }
+                }
+            }
+            trigger_event = omegaverse_pregnancy.0010
+        }
     }
 }
 
@@ -114,30 +211,58 @@ omegaverse_conception_pulse = {
     }
 }
 
-# absolute fallback
+# ==========================================
+# YEARLY FALLBACKS
+# ==========================================
+# split again bc jan 1st lag
+# pulse is already random per char, delays spread it further
+# delay = from pulse start, not stacked (see vanilla _on_actions.info)
+# each check is gated, most chars skip after one trigger
 random_yearly_everyone_pulse = {
     on_actions = {
-        delay = {
-            months = 1
-        }
+        delay = { months = 1 }
         omegaverse_abo_fallback_pulse
-        delay = {
-            months = 1
-        }
+
+        delay = { months = 1 }
         omegaverse_manifestation_fallback_pulse
-        delay = {
-            months = 1
-        }
+
+        delay = { months = 1 }
         omegaverse_cycle_fallback_pulse
+
+        delay = { months = 1 }
+        omegaverse_family_fallback_pulse
+
+        delay = { months = 1 }
+        omegaverse_parentage_fallback_pulse
+
+        delay = { months = 1 }
+        omegaverse_fated_yearly_pulse
     }
 }
 
+# abo, scent or pregnancy suppression missing
 omegaverse_abo_fallback_pulse = {
+    trigger = {
+        is_alive = yes
+        OR = {
+            NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+            omegaverse_pregnancy_suppression_broken_trigger = yes
+            AND = {
+                NOT = { has_variable = omegaverse_scent }
+                OR = {
+                    has_trait_with_flag = omegaverse_alpha_gender
+                    has_trait_with_flag = omegaverse_omega_gender
+                }
+            }
+        }
+    }
+
     effect = {
         omegaverse_ensure_abo = yes
     }
 }
 
+# adult but not revealed
 omegaverse_manifestation_fallback_pulse = {
     trigger = {
         is_alive = yes
@@ -150,24 +275,18 @@ omegaverse_manifestation_fallback_pulse = {
     }
 }
 
+# cycle chain missing or old
 omegaverse_cycle_fallback_pulse = {
     trigger = {
         is_alive = yes
         is_adult = yes
-
         OR = {
             has_trait_with_flag = omegaverse_alpha_gender
             has_trait_with_flag = omegaverse_omega_gender
         }
-
         OR = {
-            NOT = {
-                has_character_flag = omegaverse_cycle_chain_active
-            }
-
-            NOT = {
-                has_variable = omegaverse_cycle_generation
-            }
+            NOT = { has_character_flag = omegaverse_cycle_chain_active }
+            NOT = { has_variable = omegaverse_cycle_generation }
         }
     }
 
@@ -176,15 +295,206 @@ omegaverse_cycle_fallback_pulse = {
         if = {
             limit = {
                 has_character_flag = omegaverse_cycle_chain_active
-
-                NOT = {
-                    has_variable = omegaverse_cycle_generation
-                }
+                NOT = { has_variable = omegaverse_cycle_generation }
             }
-
             omegaverse_reset_cycle = yes
         }
 
         omegaverse_schedule_cycle = yes
+    }
+}
+
+# family lists missing
+omegaverse_family_fallback_pulse = {
+    trigger = {
+        is_alive = yes
+        NOT = { has_character_flag = omegaverse_family_lists_initialized }
+    }
+
+    effect = {
+        omegaverse_init_family_lists_effect = yes
+    }
+}
+
+# old omegaverse kid w/o sire in vanilla slot
+omegaverse_parentage_fallback_pulse = {
+    trigger = {
+        is_alive = yes
+        OR = {
+            AND = {
+                omegaverse_has_valid_birth_sire_trigger = yes
+                OR = {
+                    NOT = { exists = father }
+                    NOT = { exists = mother }
+                }
+            }
+            # secret bastard, sire hidden from the lists, check secret / reveal
+            # (vanilla births too, no omegaverse_child flag there)
+            AND = {
+                has_character_flag = omegaverse_secret_bastard
+                NOT = { has_character_flag = omegaverse_heritage_revealed }
+            }
+            # vanilla adultery kid from before the birth tagging
+            AND = {
+                NOT = { has_character_flag = omegaverse_heritage_revealed }
+                exists = father
+                exists = real_father
+                NOT = { real_father = father }
+            }
+        }
+    }
+
+    effect = {
+        omegaverse_fix_vanilla_parentage_effect = yes
+    }
+}
+
+# ==========================================
+# FATED MATES
+# ==========================================
+
+# new court -> small chance to meet them
+omegaverse_fated_join_court_action = {
+    trigger = {
+        omegaverse_can_find_fated_mate_trigger = yes
+    }
+
+    effect = {
+        random = {
+            chance = 5
+            omegaverse_try_find_fated_mate_effect = yes
+        }
+    }
+}
+
+# yearly: small chance to find, or miss them
+omegaverse_fated_yearly_pulse = {
+    trigger = {
+        is_alive = yes
+        is_adult = yes
+        OR = {
+            omegaverse_can_find_fated_mate_trigger = yes
+            omegaverse_has_fated_mate_trigger = yes
+        }
+    }
+
+    effect = {
+        if = {
+            limit = { omegaverse_can_find_fated_mate_trigger = yes }
+            random = {
+                chance = 2
+                omegaverse_try_find_fated_mate_effect = yes
+            }
+        }
+        else_if = {
+            limit = {
+                any_relation = {
+                    type = omegaverse_fated_mate
+                    NOT = { is_at_same_location = root }
+                }
+            }
+            trigger_event = omegaverse_fated.1001
+        }
+    }
+}
+
+# death, root dies, scope:target is the mate
+on_death_relation_omegaverse_fated_mate = {
+    effect = {
+        save_scope_as = omegaverse_fated_other
+        # claimed = also mates, full grief
+        if = {
+            limit = { has_relation_omegaverse_mate = scope:target }
+            save_scope_value_as = {
+                name = omegaverse_fated_claimed
+                value = yes
+            }
+        }
+        scope:target = {
+            trigger_event = omegaverse_fated.2001
+        }
+    }
+}
+
+# ==========================================
+# MATES
+# ==========================================
+
+# death, root dies, scope:target is the mate
+# milder than fated, stress + toast
+on_death_relation_omegaverse_mate = {
+    effect = {
+        scope:target = {
+            if = {
+                # fated has its own grief event
+                limit = {
+                    is_alive = yes
+                    NOT = { has_relation_omegaverse_fated_mate = root }
+                }
+                send_interface_toast = {
+                    type = event_toast_effect_bad
+                    title = omegaverse_mate_died_notification
+                    left_icon = root
+                    add_stress = medium_stress_gain
+                }
+            }
+        }
+    }
+}
+
+# ==========================================
+# VANILLA PREGNANCY GUARD
+#
+# some vanilla events use make_pregnant
+# directly n skip fertility, so female
+# alphas could still end up pregnant
+# root = mother
+# ==========================================
+on_pregnancy_mother = {
+    on_actions = {
+        omegaverse_vanilla_pregnancy_guard
+    }
+}
+
+omegaverse_vanilla_pregnancy_guard = {
+    trigger = {
+        omegaverse_needs_pregnancy_suppression_trigger = yes
+    }
+
+    effect = {
+        omegaverse_update_pregnancy_suppression = yes
+    }
+}
+
+# ==========================================
+# FAMILY ON DEATH
+# ==========================================
+on_death = {
+    on_actions = {
+        omegaverse_family_death_mirror
+    }
+}
+
+omegaverse_family_death_mirror = {
+    effect = {
+        omegaverse_mirror_family_on_death_effect = yes
+    }
+}
+
+
+# ==========================================
+# CLAIM MATE SCHEME - ONGOING
+# ==========================================
+# like vanilla befriend_ongoing, sent from the scheme on_monthly
+omegaverse_claim_mate_ongoing = {
+    trigger = {
+        scope:scheme ?= { exists = scheme_owner }
+        is_travelling = no
+    }
+    random_events = {
+        chance_to_happen = 25
+        100 = omegaverse_mate.1001 # scent
+        100 = omegaverse_mate.1002 # gift
+        100 = omegaverse_mate.1003 # time together
     }
 }

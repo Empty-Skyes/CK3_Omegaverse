@@ -1,0 +1,116 @@
+﻿# ==========================================
+# RELATIONS FOR TOOLTIP
+#
+# root: hovered char
+# scope:second: player
+# only true if vanilla doesnt know it already
+# ==========================================
+
+# lists are read from the player side first
+# (scope:second, always alive), the hovered
+# char only if alive bc dead chars lose vars
+
+omegaverse_rel_is_parent_trigger = {
+    NOT = { is_parent_of = scope:second }
+    scope:second = { is_target_in_variable_list = { name = omegaverse_parents target = root } }
+}
+
+omegaverse_rel_is_child_trigger = {
+    NOT = { is_child_of = scope:second }
+    OR = {
+        scope:second = { is_target_in_variable_list = { name = omegaverse_children target = root } }
+        AND = {
+            is_alive = yes
+            is_target_in_variable_list = { name = omegaverse_parents target = scope:second }
+        }
+    }
+}
+
+omegaverse_rel_is_sibling_trigger = {
+    NOT = { this = scope:second }
+    NOT = { is_sibling_of = scope:second }
+    OR = {
+        scope:second = { is_target_in_variable_list = { name = omegaverse_siblings target = root } }
+        AND = {
+            is_alive = yes
+            is_target_in_variable_list = { name = omegaverse_siblings target = scope:second }
+        }
+        # shared parent who still has us both
+        scope:second = {
+            any_in_list = {
+                variable = omegaverse_parents
+                is_alive = yes
+                is_target_in_variable_list = { name = omegaverse_children target = root }
+            }
+        }
+    }
+}
+
+omegaverse_rel_is_grandparent_trigger = {
+    NOT = { is_grandparent_of = scope:second }
+    scope:second = { is_target_in_variable_list = { name = omegaverse_grandparents target = root } }
+}
+
+omegaverse_rel_is_grandchild_trigger = {
+    NOT = { is_grandchild_of = scope:second }
+    OR = {
+        AND = {
+            is_alive = yes
+            is_target_in_variable_list = { name = omegaverse_grandparents target = scope:second }
+        }
+        # through a living child of the player
+        scope:second = {
+            any_in_list = {
+                variable = omegaverse_children
+                is_alive = yes
+                is_target_in_variable_list = { name = omegaverse_children target = root }
+            }
+        }
+    }
+}
+
+# ==========================================
+# BIRTH SIRE
+#
+# scope: char
+# var:omegaverse_sire is also set when this
+# char gets pregnant, only trust it if its
+# one of their own parents
+# ==========================================
+omegaverse_has_valid_birth_sire_trigger = {
+    has_character_flag = omegaverse_child
+    exists = var:omegaverse_sire
+    NOT = { this = var:omegaverse_sire }
+    is_target_in_variable_list = { name = omegaverse_parents target = var:omegaverse_sire }
+}
+
+# ==========================================
+# IS FAMILY OF
+#
+# scope: char, CHARACTER = other char
+# vanilla family + omegaverse lists
+# close = parents, kids, siblings
+# extended = + grandparents/grandkids n
+#   vanillas extended family (uncles etc)
+# ==========================================
+omegaverse_is_close_family_of_trigger = {
+    OR = {
+        is_close_family_of = $CHARACTER$
+        is_target_in_variable_list = { name = omegaverse_parents target = $CHARACTER$ }
+        is_target_in_variable_list = { name = omegaverse_children target = $CHARACTER$ }
+        is_target_in_variable_list = { name = omegaverse_siblings target = $CHARACTER$ }
+    }
+}
+
+omegaverse_is_close_or_extended_family_of_trigger = {
+    save_temporary_scope_as = omegaverse_family_check
+    OR = {
+        omegaverse_is_close_family_of_trigger = { CHARACTER = $CHARACTER$ }
+        is_close_or_extended_family_of = $CHARACTER$
+        is_target_in_variable_list = { name = omegaverse_grandparents target = $CHARACTER$ }
+        $CHARACTER$ = {
+            is_alive = yes
+            is_target_in_variable_list = { name = omegaverse_grandparents target = scope:omegaverse_family_check }
+        }
+    }
+}

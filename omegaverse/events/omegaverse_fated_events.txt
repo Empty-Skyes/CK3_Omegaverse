@@ -1,0 +1,362 @@
+﻿namespace = omegaverse_fated
+
+# ==========================================
+# EVENT INDEX
+#
+# 0001 - recognition, first mate decides
+# 0002 - second mate: accept or resist
+# 0003 - first mate: the other resisted
+# 0004 - already has a mate: keep them or follow fate
+# 0005 - hidden: claim as mate ends in bed
+# 1001 - separated from fated mate (stress)
+# 2001 - fated mate died
+# ==========================================
+# SCOPES
+#
+# root
+# scope:omegaverse_fated_other
+# ==========================================
+
+# ==========================================
+# RECOGNITION
+# ==========================================
+omegaverse_fated.0001 = {
+    type = character_event
+    title = omegaverse_fated.0001.t
+    desc = omegaverse_fated.0001.desc
+    theme = love
+
+    left_portrait = {
+        character = root
+        animation = shock
+    }
+
+    right_portrait = {
+        character = scope:omegaverse_fated_other
+        animation = love
+    }
+
+    trigger = {
+        exists = scope:omegaverse_fated_other
+        omegaverse_can_find_fated_mate_trigger = yes
+        scope:omegaverse_fated_other = { omegaverse_can_find_fated_mate_trigger = yes }
+    }
+
+    # accept
+    option = {
+        name = omegaverse_fated.0001.a
+
+        omegaverse_form_fated_bond_effect = yes
+
+        save_scope_as = omegaverse_fated_first
+        scope:omegaverse_fated_other = {
+            trigger_event = omegaverse_fated.0002
+        }
+
+        ai_chance = {
+            base = 80
+        }
+    }
+
+    # resist
+    option = {
+        name = omegaverse_fated.0001.b
+
+        omegaverse_resist_fated_bond_effect = yes
+        add_stress = medium_stress_gain
+
+        ai_chance = {
+            base = 20
+            ai_value_modifier = {
+                ai_rationality = 0.5
+            }
+        }
+    }
+}
+
+# ==========================================
+# SECOND MATE
+# ==========================================
+omegaverse_fated.0002 = {
+    type = character_event
+    title = omegaverse_fated.0001.t
+    desc = omegaverse_fated.0002.desc
+    theme = love
+
+    left_portrait = {
+        character = root
+        animation = love
+    }
+
+    right_portrait = {
+        character = scope:omegaverse_fated_first
+        animation = love
+    }
+
+    trigger = {
+        exists = scope:omegaverse_fated_first
+        has_relation_omegaverse_fated_mate = scope:omegaverse_fated_first
+    }
+
+    # accept
+    option = {
+        name = omegaverse_fated.0002.a
+
+        # both accepted
+        omegaverse_fated_both_accepted_effect = { OTHER = scope:omegaverse_fated_first }
+
+        ai_chance = {
+            base = 80
+        }
+    }
+
+    # resist
+    option = {
+        name = omegaverse_fated.0002.b
+
+        remove_relation_omegaverse_fated_mate = scope:omegaverse_fated_first
+        add_stress = medium_stress_gain
+
+        scope:omegaverse_fated_first = {
+            trigger_event = omegaverse_fated.0003
+        }
+
+        ai_chance = {
+            base = 20
+            ai_value_modifier = {
+                ai_rationality = 0.5
+            }
+        }
+    }
+}
+
+# ==========================================
+# REJECTED
+# ==========================================
+omegaverse_fated.0003 = {
+    type = character_event
+    title = omegaverse_fated.0003.t
+    desc = omegaverse_fated.0003.desc
+    theme = love
+
+    left_portrait = {
+        character = root
+        animation = sadness
+    }
+
+    right_portrait = {
+        character = scope:omegaverse_fated_other
+        animation = dismissal
+    }
+
+    option = {
+        name = omegaverse_fated.0003.a
+        add_stress = medium_stress_gain
+    }
+}
+
+# ==========================================
+# OLD MATE OR FATED
+#
+# root has a normal mate and just got
+# a fated one, scopes looked up here
+# bc both sides can get this event
+# ==========================================
+omegaverse_fated.0004 = {
+    type = character_event
+    title = omegaverse_fated.0004.t
+    desc = omegaverse_fated.0004.desc
+    theme = love
+
+    left_portrait = {
+        character = scope:omegaverse_old_mate
+        animation = worry
+    }
+
+    right_portrait = {
+        character = scope:omegaverse_fated_partner
+        animation = love
+    }
+
+    trigger = {
+        is_alive = yes
+        omegaverse_has_fated_mate_trigger = yes
+        any_relation = {
+            type = omegaverse_mate
+            NOT = { has_relation_omegaverse_fated_mate = root }
+        }
+    }
+
+    immediate = {
+        random_relation = {
+            type = omegaverse_mate
+            limit = { NOT = { has_relation_omegaverse_fated_mate = root } }
+            save_scope_as = omegaverse_old_mate
+        }
+        random_relation = {
+            type = omegaverse_fated_mate
+            save_scope_as = omegaverse_fated_partner
+        }
+    }
+
+    # follow fate, old mate is let go
+    # fated free too -> mates now, else once they follow fate as well
+    option = {
+        name = omegaverse_fated.0004.a
+
+        omegaverse_cast_aside_mate_effect = {
+            OLD_MATE = scope:omegaverse_old_mate
+            FATED = scope:omegaverse_fated_partner
+        }
+        if = {
+            limit = {
+                NOT = { has_relation_omegaverse_mate = scope:omegaverse_fated_partner }
+                scope:omegaverse_fated_partner = {
+                    NOT = { any_relation = { type = omegaverse_mate NOT = { this = root } } }
+                }
+            }
+            set_relation_omegaverse_mate = scope:omegaverse_fated_partner
+        }
+        stress_impact = {
+            compassionate = minor_stress_impact_gain
+            honest = minor_stress_impact_gain
+        }
+
+        ai_chance = {
+            base = 70
+        }
+    }
+
+    # keep old mate, fated stays unclaimed
+    option = {
+        name = omegaverse_fated.0004.b
+
+        add_stress = medium_stress_gain
+
+        ai_chance = {
+            base = 30
+            opinion_modifier = {
+                who = root
+                opinion_target = scope:omegaverse_old_mate
+                multiplier = 0.25
+            }
+        }
+    }
+}
+
+# ==========================================
+# CLAIM AS MATE -> BED
+#
+# root = claimer, scope:omegaverse_mate_partner
+# 0 bc the mod conception roll picks up
+# the had_sex memory instead
+# ==========================================
+omegaverse_fated.0005 = {
+    type = character_event
+    hidden = yes
+
+    trigger = {
+        exists = scope:omegaverse_mate_partner
+        scope:omegaverse_mate_partner = { is_alive = yes }
+    }
+
+    immediate = {
+        had_sex_with_effect = {
+            CHARACTER = scope:omegaverse_mate_partner
+            PREGNANCY_CHANCE = pregnancy_chance
+        }
+    }
+}
+
+# ==========================================
+# SEPARATION
+#
+# yearly, if not at the same place
+# ==========================================
+omegaverse_fated.1001 = {
+    type = character_event
+    title = omegaverse_fated.1001.t
+    desc = omegaverse_fated.1001.desc
+    theme = love
+
+    left_portrait = {
+        character = root
+        animation = sadness
+    }
+
+    trigger = {
+        any_relation = {
+            type = omegaverse_fated_mate
+            is_alive = yes
+            NOT = { is_at_same_location = root }
+        }
+    }
+
+    immediate = {
+        random_relation = {
+            type = omegaverse_fated_mate
+            limit = { NOT = { is_at_same_location = root } }
+            save_scope_as = omegaverse_fated_other
+        }
+    }
+
+    option = {
+        name = omegaverse_fated.1001.a
+        add_stress = minor_stress_gain
+    }
+}
+
+# ==========================================
+# DEATH
+#
+# like vanilla soulmate death, uses the
+# vanilla soulmate_died memory so funerals
+# n stuff treat it the same
+# ==========================================
+omegaverse_fated.2001 = {
+    type = character_event
+    title = omegaverse_fated.2001.t
+    desc = {
+        first_valid = {
+            # never claimed the fated
+            triggered_desc = {
+                trigger = { NOT = { exists = scope:omegaverse_fated_claimed } }
+                desc = omegaverse_fated.2001.desc_unclaimed
+            }
+            desc = omegaverse_fated.2001.desc
+        }
+    }
+    theme = death
+
+    left_portrait = {
+        character = root
+        animation = grief
+    }
+
+    trigger = {
+        is_alive = yes
+        exists = scope:omegaverse_fated_other
+    }
+
+    immediate = {
+        create_character_memory = {
+            type = soulmate_died
+            participants = {
+                dead_relation = scope:omegaverse_fated_other
+            }
+        }
+    }
+
+    option = {
+        name = omegaverse_fated.2001.a
+        trigger = { exists = scope:omegaverse_fated_claimed }
+        add_stress = major_stress_gain
+    }
+
+    # never their mate, still hurts
+    option = {
+        name = omegaverse_fated.2001.b
+        trigger = { NOT = { exists = scope:omegaverse_fated_claimed } }
+        add_stress = medium_stress_gain
+    }
+}

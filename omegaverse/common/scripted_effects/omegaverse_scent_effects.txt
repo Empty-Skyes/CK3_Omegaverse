@@ -1,0 +1,82 @@
+﻿# ==========================================
+# SCENT
+#
+# alphas n omegas get a random scent
+# var:omegaverse_scent = 1..16
+# names in omegaverse_scent_l_english.yml
+# betas dont get one
+# ==========================================
+omegaverse_assign_scent_effect = {
+    if = {
+        limit = {
+            NOT = { has_variable = omegaverse_scent }
+            OR = {
+                has_trait_with_flag = omegaverse_alpha_gender
+                has_trait_with_flag = omegaverse_omega_gender
+            }
+        }
+
+        random_list = {
+            1 = { set_variable = { name = omegaverse_scent value = 1 } }
+            1 = { set_variable = { name = omegaverse_scent value = 2 } }
+            1 = { set_variable = { name = omegaverse_scent value = 3 } }
+            1 = { set_variable = { name = omegaverse_scent value = 4 } }
+            1 = { set_variable = { name = omegaverse_scent value = 5 } }
+            1 = { set_variable = { name = omegaverse_scent value = 6 } }
+            1 = { set_variable = { name = omegaverse_scent value = 7 } }
+            1 = { set_variable = { name = omegaverse_scent value = 8 } }
+            1 = { set_variable = { name = omegaverse_scent value = 9 } }
+            1 = { set_variable = { name = omegaverse_scent value = 10 } }
+            1 = { set_variable = { name = omegaverse_scent value = 11 } }
+            1 = { set_variable = { name = omegaverse_scent value = 12 } }
+            1 = { set_variable = { name = omegaverse_scent value = 13 } }
+            1 = { set_variable = { name = omegaverse_scent value = 14 } }
+            1 = { set_variable = { name = omegaverse_scent value = 15 } }
+            1 = { set_variable = { name = omegaverse_scent value = 16 } }
+        }
+    }
+}
+
+# ==========================================
+# ALLURING SCENT
+#
+# scope: char starting a heat/rut
+# opposite type in the same court who are
+# attracted get a temp opinion boost
+# ==========================================
+omegaverse_spread_scent_effect = {
+    save_temporary_scope_as = omegaverse_scent_source
+
+    if = {
+        limit = { is_ruler = yes }
+        save_temporary_scope_as = omegaverse_scent_court
+    }
+    else_if = {
+        limit = { exists = employer }
+        employer = { save_temporary_scope_as = omegaverse_scent_court }
+    }
+
+    if = {
+        limit = { exists = scope:omegaverse_scent_court }
+
+        scope:omegaverse_scent_court = {
+            if = {
+                limit = { omegaverse_scent_affects_trigger = yes }
+                omegaverse_add_alluring_scent_effect = yes
+            }
+
+            every_courtier = {
+                limit = { omegaverse_scent_affects_trigger = yes }
+                omegaverse_add_alluring_scent_effect = yes
+            }
+        }
+    }
+}
+
+# scope: the one smelling it
+omegaverse_add_alluring_scent_effect = {
+    add_opinion = {
+        target = scope:omegaverse_scent_source
+        modifier = omegaverse_alluring_scent_opinion
+    }
+}

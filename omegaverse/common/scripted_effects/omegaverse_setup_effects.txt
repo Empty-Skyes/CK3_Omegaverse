@@ -187,6 +187,55 @@ omegaverse_initialize_save = {
 
         omegaverse_initial_setup = yes
 
+        # family lists for gui (save version 2)
+        # scent for everyone who has none (save version 3)
+        every_living_character = {
+            omegaverse_assign_scent_effect = yes
+        }
+
+        # pregnancy suppression lost or pregnant anyway (save version 4)
+        every_living_character = {
+            limit = { omegaverse_pregnancy_suppression_broken_trigger = yes }
+            omegaverse_update_pregnancy_suppression = yes
+        }
+
+        # parents + children first
+        every_living_character = {
+            limit = {
+                NOT = { has_character_flag = omegaverse_family_lists_initialized }
+            }
+            omegaverse_ensure_parents_list_effect = yes
+            omegaverse_sync_children_list_effect = yes
+        }
+
+        # then grandparents + siblings
+        every_living_character = {
+            limit = {
+                NOT = { has_character_flag = omegaverse_family_lists_initialized }
+            }
+            omegaverse_init_family_lists_effect = yes
+        }
+
+        # undo pregnancy partner as vanilla father (save version 5)
+        every_living_character = {
+            omegaverse_repair_bad_vanilla_father_effect = yes
+        }
+
+        # omegaverse kids + vanilla adultery kids (real father hidden)
+        every_living_character = {
+            limit = {
+                OR = {
+                    has_character_flag = omegaverse_child
+                    AND = {
+                        exists = father
+                        exists = real_father
+                        NOT = { real_father = father }
+                    }
+                }
+            }
+            omegaverse_fix_vanilla_parentage_effect = yes
+        }
+
         set_global_variable = {
             name = omegaverse_save_version
             value = omegaverse_current_save_version
@@ -229,10 +278,8 @@ omegaverse_assign_vanilla_child_abo = {
             }
 
             mother = {
-                add_to_variable_list = {
-                    name = omegaverse_children
-                    target = root
-                }
+                omegaverse_sync_children_list_effect = yes
+                omegaverse_add_child_to_list_effect = { CHILD = root }
             }
         }
 
@@ -247,11 +294,29 @@ omegaverse_assign_vanilla_child_abo = {
             }
 
             father = {
-                add_to_variable_list = {
-                    name = omegaverse_children
-                    target = root
-                }
+                omegaverse_sync_children_list_effect = yes
+                omegaverse_add_child_to_list_effect = { CHILD = root }
             }
+        }
+
+        # ==========================================
+        # VANILLA SECRET BASTARD
+        # ==========================================
+        # real_father isnt the father -> same data as our own
+        # adultery births: sire = real father (hidden),
+        # father = presumed parent, lists show the presumed one
+        # vanilla secret/exposure does the rest, the parentage
+        # pulse swaps the lists once disputed_heritage shows up
+        if = {
+            limit = {
+                exists = father
+                exists = real_father
+                NOT = { real_father = father }
+            }
+            set_variable = { name = omegaverse_sire value = real_father }
+            set_variable = { name = omegaverse_hidden_sire value = real_father }
+            set_variable = { name = omegaverse_presumed_parent value = father }
+            add_character_flag = omegaverse_secret_bastard
         }
 
         clear_variable_list = omegaverse_parents
@@ -267,7 +332,18 @@ omegaverse_assign_vanilla_child_abo = {
             }
         }
 
+        # secret bastard -> presumed parent, else the sire
         if = {
+            limit = {
+                exists = var:omegaverse_presumed_parent
+            }
+
+            add_to_variable_list = {
+                name = omegaverse_parents
+                target = var:omegaverse_presumed_parent
+            }
+        }
+        else_if = {
             limit = {
                 exists = var:omegaverse_sire
             }
@@ -277,6 +353,10 @@ omegaverse_assign_vanilla_child_abo = {
                 target = var:omegaverse_sire
             }
         }
+
+        # for gui
+        omegaverse_set_grandparents_list_effect = yes
+        omegaverse_set_siblings_list_effect = yes
 
         omegaverse_determine_abo = yes
 

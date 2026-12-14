@@ -5,6 +5,7 @@
 #
 # 1000 - omegaverse newborn
 # 1001 - naming window
+# 1003 - sire: child born (naming if bearer is ai)
 # 2001 - birth management
 # 3001 - child dies during delivery
 # 3002 - sire: child dies during delivery
@@ -74,6 +75,8 @@ omegaverse_birth.1000 = {
                 location = root.location
 
                 save_scope_as = child
+                # no generated dynasty, house is set after
+                dynasty = none
             }
         }
 
@@ -86,129 +89,15 @@ omegaverse_birth.1000 = {
                 location = root.location
 
                 save_scope_as = child
+                # no generated dynasty, house is set after
+                dynasty = none
             }
         }
 
-        # parentage
-        scope:child = {
+        omegaverse_setup_newborn_effect = yes
 
-            add_character_flag = omegaverse_child
-
-            set_variable = {
-                name = omegaverse_bearer
-                value = scope:omegaverse_bearer
-            }
-
-            if = {
-                limit = {
-                    exists = scope:omegaverse_sire
-                }
-
-                set_variable = {
-                    name = omegaverse_sire
-                    value = scope:omegaverse_sire
-                }
-            }
-
-            # assign child to bearer
-            # biggest wip bc REAL father n stuff
-            if = {
-                limit = {
-                    scope:omegaverse_bearer = {
-                        is_female = yes
-                    }
-                }
-
-                set_mother = scope:omegaverse_bearer
-            }
-
-            else = {
-                set_father = scope:omegaverse_bearer
-            }
-
-            clear_variable_list = omegaverse_parents
-
-            # for gui
-            add_to_variable_list = {
-                name = omegaverse_parents
-                target = scope:omegaverse_bearer
-            }
-
-            if = {
-                limit = {
-                    exists = scope:omegaverse_sire
-                }
-
-                add_to_variable_list = {
-                    name = omegaverse_parents
-                    target = scope:omegaverse_sire
-                }
-            }
-        }
-
-        set_variable = {
-            name = omegaverse_child
-            value = scope:child
-        }
-
-        # give parents access to child
-        scope:omegaverse_bearer = {
-            add_to_variable_list = {
-                name = omegaverse_children
-                target = scope:child
-            }
-        }
-
-        if = {
-            limit = {
-                exists = scope:omegaverse_sire
-            }
-
-            scope:omegaverse_sire = {
-                add_to_variable_list = {
-                    name = omegaverse_children
-                    target = scope:child
-                }
-            }
-        }
-
-        # house
-        scope:child = {
-
-            if = {
-                limit = {
-                    exists = scope:omegaverse_sire
-                    exists = scope:omegaverse_sire.house
-                }
-
-                set_house = scope:omegaverse_sire.house
-            }
-
-            else_if = {
-                limit = {
-                    exists = scope:omegaverse_bearer.house
-                }
-
-                set_house = scope:omegaverse_bearer.house
-            }
-        }
-
-        # employer
-        scope:child = {
-            set_employer = scope:omegaverse_bearer
-        }
-
-        # genetics
-        scope:child = {
-
-            omegaverse_determine_abo = yes
-
-            add_trait = omegaverse_unrevealed_secondary_gender
-            add_character_flag = omegaverse_secondary_gender_hidden
-        
-            # trait families like beauty
-            omegaverse_inherit_congenital_traits_effect = yes
-        }
+        # twins
+        omegaverse_roll_twins_effect = yes
 
         # child ill
         if = {
@@ -260,7 +149,102 @@ omegaverse_birth.1000 = {
             }
         }
 
+        # tell the sire, like vanilla birth.1003 for fathers
+        if = {
+            limit = {
+                exists = scope:omegaverse_sire
+                scope:omegaverse_sire = {
+                    is_alive = yes
+                    is_ai = no
+                }
+                NOT = { has_character_flag = omegaverse_bearer_will_die }
+            }
+
+            scope:omegaverse_sire = {
+                # bearer is ai -> sire names the child
+                if = {
+                    limit = { scope:omegaverse_bearer = { is_ai = yes } }
+                    trigger_event = omegaverse_birth.1003
+                }
+                # both players -> toast only, bearer names
+                else = {
+                    send_interface_toast = {
+                        type = msg_child_born_toast
+                        title = birth.father_is_former_consort_toast
+                        left_icon = scope:omegaverse_bearer
+                        right_icon = scope:child
+                        custom_tooltip = omegaverse_birth.1003.toast
+                    }
+                }
+            }
+        }
+
         omegaverse_clear_pregnancy = yes
+    }
+}
+
+# ==========================================
+# SIRE BIRTH NOTIF
+#
+# like vanilla birth.1003 but for sires
+# old v1.1.2 had none, sires got nothing
+# ==========================================
+omegaverse_birth.1003 = {
+    type = character_event
+
+    title = birth.1001.t
+    desc = omegaverse_birth.1003.desc
+
+    theme = pregnancy
+    override_background = {
+        reference = bedchamber
+    }
+
+    left_portrait = {
+        character = scope:omegaverse_bearer
+        animation = happiness
+    }
+
+    lower_left_portrait = scope:child
+    lower_center_portrait = {
+        trigger = {
+            exists = scope:omegaverse_twin_2
+            scope:omegaverse_twin_2 = { has_trait = twin NOT = { this = scope:child } }
+        }
+        character = scope:omegaverse_twin_2
+    }
+
+    trigger = {
+        exists = scope:child
+    }
+
+    widgets = {
+        widget = {
+            gui = "event_window_widget_name_child"
+            container = "dynamic_birth_name"
+            controller = name_character
+
+            setup_scope = {
+                scope:child = {
+                    save_scope_as = name_character_target
+                }
+            }
+        }
+        # twin gets its own name field, like vanilla birth.1001
+        widget = {
+            is_shown = {
+                exists = scope:omegaverse_twin_2
+                scope:omegaverse_twin_2 = { has_trait = twin NOT = { this = scope:child } }
+            }
+            gui = "event_window_widget_name_child"
+            container = "dynamic_birth_name"
+            controller = name_character
+            setup_scope = { scope:omegaverse_twin_2 = { save_scope_as = name_character_target } }
+        }
+    }
+
+    option = {
+        name = birth.1001.a
     }
 }
 
@@ -270,7 +254,32 @@ omegaverse_birth.1000 = {
 omegaverse_birth.1001 = {
     type = character_event
 
-    title = birth.1001.t
+    # twins: vanilla twin titles
+    title = {
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    NOT = { exists = scope:omegaverse_twin_2 }
+                }
+                desc = birth.1001.t
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:child = { is_female = yes }
+                    scope:omegaverse_twin_2 = { is_female = yes }
+                }
+                desc = birth.1001.daughters.t
+            }
+            triggered_desc = {
+                trigger = {
+                    scope:child = { is_male = yes }
+                    scope:omegaverse_twin_2 = { is_male = yes }
+                }
+                desc = birth.1001.sons.t
+            }
+            desc = birth.1001.children.t
+        }
+    }
     desc = birth.1001.desc
 
     theme = pregnancy
@@ -284,6 +293,13 @@ omegaverse_birth.1001 = {
     }
 
     lower_left_portrait = scope:child
+    lower_center_portrait = {
+        trigger = {
+            exists = scope:omegaverse_twin_2
+            scope:omegaverse_twin_2 = { has_trait = twin NOT = { this = scope:child } }
+        }
+        character = scope:omegaverse_twin_2
+    }
 
     trigger = {
         is_ai = no
@@ -301,6 +317,17 @@ omegaverse_birth.1001 = {
                     save_scope_as = name_character_target
                 }
             }
+        }
+        # twin gets its own name field, like vanilla birth.1001
+        widget = {
+            is_shown = {
+                exists = scope:omegaverse_twin_2
+                scope:omegaverse_twin_2 = { has_trait = twin NOT = { this = scope:child } }
+            }
+            gui = "event_window_widget_name_child"
+            container = "dynamic_birth_name"
+            controller = name_character
+            setup_scope = { scope:omegaverse_twin_2 = { save_scope_as = name_character_target } }
         }
     }
 
@@ -322,15 +349,10 @@ omegaverse_birth.2001 = {
     trigger = {
         has_trait = omegaverse_carrying_child
 
-        OR = {
-            NOT = {
-                exists = var:omegaverse_pregnancy_start
-            }
-
-            current_date >= {
-                value = var:omegaverse_pregnancy_start
-                add = 200
-            }
+        # stale timers cant end a newer pregnancy
+        # (date math isnt allowed in triggers, so timed flag)
+        NOT = {
+            has_character_flag = omegaverse_pregnancy_too_early
         }
     }
 

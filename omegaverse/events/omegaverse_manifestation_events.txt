@@ -45,6 +45,9 @@ omegaverse_manifestation.0001 = {
         save_scope_as = omegaverse_child
         save_scope_as = child
 
+        # vanilla parents as fallback for parent events
+        omegaverse_ensure_parents_list_effect = yes
+
         omegaverse_reveal_secondary_gender = yes
 
         if = {
@@ -138,6 +141,9 @@ omegaverse_manifestation.4000 = {
     immediate = {
         save_scope_as = omegaverse_child
         save_scope_as = child
+
+        # vanilla parents as fallback for parent events
+        omegaverse_ensure_parents_list_effect = yes
 
         omegaverse_ensure_valid_destiny = yes
         omegaverse_give_manifestation_hint = yes

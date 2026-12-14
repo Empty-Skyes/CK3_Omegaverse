@@ -1,0 +1,199 @@
+﻿# ==========================================
+# CLAIM MATE
+#
+# like vanilla befriend/court, personal scheme
+# mate bond is for life, so its a scheme to
+# give time to back out (abandon the scheme)
+# close bond (spouse, friend, lover, soulmate,
+# fated) -> starts w progress n high chance
+# barely know them -> full time
+# end: roll (ai) or the target decides (player)
+# success -> mates n they lay together
+# ==========================================
+omegaverse_claim_mate = {
+    skill = diplomacy
+    desc = omegaverse_claim_mate_desc
+    success_desc = omegaverse_claim_mate_success_desc
+    icon = icon_scheme_romance
+    illustration = "gfx/interface/illustrations/event_scenes/bedchamber.dds"
+    category = personal
+    target_type = character
+    is_secret = no
+    is_basic = yes
+    uses_resistance = no
+
+    speed_per_skill_point = -2.5
+    spymaster_speed_per_skill_point = 0
+    base_progress_goal = 180
+    base_maximum_success = 95
+    minimum_success = 40
+
+    allow = {
+        is_imprisoned = no
+        omegaverse_can_claim_mate_trigger = {
+            OWNER = root
+            TARGET = scope:target
+        }
+    }
+
+    valid = {
+        is_incapable = no
+        scope:target = {
+            is_imprisoned = no
+            exists = location
+        }
+        omegaverse_can_claim_mate_trigger = {
+            OWNER = root
+            TARGET = scope:target
+        }
+    }
+
+    odds_prediction = {
+        add = 60
+        add = base_odds_prediction_target_is_char_value
+        add = odds_skill_contribution_diplomacy_value
+        min = 0
+    }
+
+    base_success_chance = {
+        base = 60
+
+        scheme_type_skill_success_chance_modifier = { SKILL = DIPLOMACY }
+
+        # vanilla countermeasures
+        apply_opportunistic_scheme_success_chance_adjustments_modifier = yes
+
+        opinion_modifier = {
+            desc = SCHEME_BEFRIEND_THEIR_OPINION
+            who = scope:target
+            opinion_target = scope:owner
+            min = -30
+            max = 30
+            multiplier = 0.5
+        }
+
+        modifier = {
+            desc = omegaverse_claim_mate_ai_fated
+            add = 40
+            scope:target = { has_relation_omegaverse_fated_mate = scope:owner }
+        }
+        modifier = {
+            desc = omegaverse_claim_mate_ai_soulmate
+            add = 30
+            scope:target = { has_relation_soulmate = scope:owner }
+        }
+        modifier = {
+            desc = omegaverse_claim_mate_ai_spouse
+            add = 20
+            scope:target = { is_spouse_of = scope:owner }
+        }
+        modifier = {
+            desc = omegaverse_claim_mate_ai_lover
+            add = 20
+            scope:target = { has_relation_lover = scope:owner }
+        }
+        modifier = {
+            desc = omegaverse_claim_mate_ai_friend
+            add = 15
+            scope:target = {
+                OR = {
+                    has_relation_friend = scope:owner
+                    has_relation_best_friend = scope:owner
+                }
+            }
+        }
+        # in heat/rut, instincts help
+        modifier = {
+            desc = omegaverse_claim_mate_ai_cycle
+            add = 10
+            scope:target = {
+                OR = {
+                    has_character_flag = omegaverse_in_heat
+                    has_character_flag = omegaverse_in_rut
+                }
+            }
+        }
+        modifier = {
+            desc = omegaverse_claim_mate_ai_rival
+            add = -50
+            scope:target = { has_relation_rival = scope:owner }
+        }
+    }
+
+    on_start = {
+        set_variable = {
+            name = apply_countermeasures
+            value = flag:opportunistic
+        }
+
+        # close already -> agrees fast
+        save_scope_as = scheme
+        scheme_owner = { save_scope_as = owner }
+        scheme_target_character = { save_scope_as = target }
+        if = {
+            limit = {
+                omegaverse_claim_mate_close_bond_trigger = {
+                    OWNER = scope:owner
+                    TARGET = scope:target
+                }
+            }
+            add_scheme_progress = 75
+        }
+        else_if = {
+            limit = {
+                scope:target = {
+                    opinion = {
+                        target = scope:owner
+                        value >= 50
+                    }
+                }
+            }
+            add_scheme_progress = 40
+        }
+    }
+
+    on_phase_completed = {
+        save_scope_as = scheme
+        scheme_target_character = { save_scope_as = target }
+        scheme_owner = { save_scope_as = owner }
+
+        scope:owner = {
+            trigger_event = omegaverse_mate.0001
+        }
+    }
+
+    # ongoing events, like vanilla befriend
+    on_monthly = {
+        save_scope_as = scheme
+        scheme_owner = { save_scope_as = owner }
+        scheme_target_character = { save_scope_as = target }
+        if = {
+            limit = {
+                scope:owner = { is_ai = no is_available = yes }
+                scope:target = { is_available = yes }
+                player_target_available_for_personal_scheme_ongoing_events_trigger = {
+                    OWNER = scope:owner
+                    TARGET = scope:target
+                }
+            }
+            scope:owner = {
+                trigger_event = { on_action = omegaverse_claim_mate_ongoing }
+            }
+        }
+    }
+
+    on_invalidated = {
+        save_scope_as = scheme
+        scheme_owner = { save_scope_as = owner }
+        scheme_target_character = { save_scope_as = target }
+
+        scope:owner = {
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = omegaverse_claim_mate
+                left_icon = scope:target
+                custom_tooltip = omegaverse_claim_mate_invalid
+            }
+        }
+    }
+}

@@ -185,6 +185,17 @@ omegaverse_cycle.0010 = {
             remove_character_flag = omegaverse_first_cycle
             remove_character_flag = omegaverse_had_first_cycle
         }
+
+        # scent gets everyone in court
+        if = {
+            limit = {
+                OR = {
+                    has_character_flag = omegaverse_in_heat
+                    has_character_flag = omegaverse_in_rut
+                }
+            }
+            omegaverse_spread_scent_effect = yes
+        }
     }
 }
 

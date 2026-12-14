@@ -7,7 +7,7 @@
  omegaverse_manifestation.0002.a:0 "So this is what I am." 
 
  
- omegaverse_manifestation_desc_dominant_alpha:0 "The uncertainty surrounding my secondary gender finally comes to an end. \nThe intensity of my presence, the instinct to lead, and the way others respond to me all begin to make sense. \n\nI am a dominant Alpha."
+ omegaverse_manifestation_desc_dominant_alpha:0 "The uncertainty surrounding my secondary gender finally comes to an end. \nThe intensity of my presence, the instinct to lead and the way others respond to me all begin to make sense. \n\nI am a dominant Alpha."
  omegaverse_manifestation_desc_standard_alpha:0 "The uncertainty surrounding my secondary gender finally comes to an end. \nMy instinct to protect and lead was no coincidence. \n\nI am an Alpha."
  omegaverse_manifestation_desc_recessive_alpha:0 "The uncertainty surrounding my secondary gender finally comes to an end. \nThe instinct to take charge was always there, even if it rarely demanded to be heard. \n\nI am a recessive Alpha."
 
@@ -27,7 +27,7 @@
  omegaverse_manifestation.0003.d:0 "[omegaverse_child.Custom('omegaverse_parent_manifestation_desc')]"
  omegaverse_manifestation.0003.a:0 "I always knew there was something different."
 
- omegaverse_parent_manifestation_desc_dominant_alpha:0 "At last, the uncertainty surrounding [ROOT.Char.GetFirstName]'s secondary gender comes to an end. \nThe intensity of [ROOT.Char.GetHerHis] presence, the instinct to lead, and the way others respond to [ROOT.Char.GetHerHim] all begin to make sense.\n\n[ROOT.Char.GetFirstName] is a dominant Alpha."
+ omegaverse_parent_manifestation_desc_dominant_alpha:0 "At last, the uncertainty surrounding [ROOT.Char.GetFirstName]'s secondary gender comes to an end. \nThe intensity of [ROOT.Char.GetHerHis] presence, the instinct to lead and the way others respond to [ROOT.Char.GetHerHim] all begin to make sense.\n\n[ROOT.Char.GetFirstName] is a dominant Alpha."
  omegaverse_parent_manifestation_desc_standard_alpha:0 "At last, the uncertainty surrounding [ROOT.Char.GetFirstName]'s secondary gender comes to an end. \n[ROOT.Char.GetHerHis] instinct to protect and lead was no coincidence.\n\n[ROOT.Char.GetFirstName] is an Alpha."
  omegaverse_parent_manifestation_desc_recessive_alpha:0 "At last, the uncertainty surrounding [ROOT.Char.GetFirstName]'s secondary gender comes to an end. \nThe instinct to take charge was always there, even if it rarely demanded to be heard.\n\n[ROOT.Char.GetFirstName] is a recessive Alpha."
  
@@ -43,7 +43,7 @@
  # HINTS
  # ==========================================
  omegaverse_manifestation.4010.t:0 "Something Unusual"
- omegaverse_manifestation.4010.d:0 "There are moments when [ROOT.Char.GetFirstName] catches [ROOT.Char.GetHerHim]self behaving in ways [ROOT.Char.GetSheHe] cannot quite explain.\n\nCertain impulses seem to come more naturally than they once did, and certain situations draw out reactions that feel strangely instinctive. \n\nEven [ROOT.Char.GetHerHis] senses seem sharper at times. Scents that once went unnoticed linger in [ROOT.Char.GetHerHis] awareness, and the presence of other people can be strangely difficult to ignore. \n\nNone of it is enough to make sense of on its own, yet the pattern has become difficult to ignore."
+ omegaverse_manifestation.4010.d:0 "There are moments when [ROOT.Char.GetFirstName] catches [ROOT.Char.GetHerHim]self behaving in ways [ROOT.Char.GetSheHe] cannot quite explain.\n\nCertain impulses seem to come more naturally than they once did and certain situations draw out reactions that feel strangely instinctive. \n\nEven [ROOT.Char.GetHerHis] senses seem sharper at times. Scents that once went unnoticed linger in [ROOT.Char.GetHerHis] awareness and the presence of other people can be strangely difficult to ignore. \n\nNone of it is enough to make sense of on its own, yet the pattern has become difficult to ignore."
  omegaverse_manifestation.4010.a:0 "Perhaps I am simply growing."
 
  omegaverse_manifestation.4011.t:0 "A Strange Reaction"
@@ -54,7 +54,7 @@
  # PARENT HINTS
  # ==========================================
  omegaverse_manifestation.4020.t:0 "Something Unusual"
- omegaverse_manifestation.4020.d:0 "Lately, you have noticed subtle changes in [child.GetFirstName]. There are moments when [child.GetSheHe] behaves in ways that seem difficult to explain.\n\nCertain impulses seem to come more naturally to [child.GetHerHim] than they once did, and certain situations draw out reactions that feel strangely instinctive.\n\nEven [child.GetHerHis] senses seem sharper at times. Scents that once went unnoticed appear to linger in [child.GetHerHis] awareness, and the presence of other people can provoke surprisingly strong reactions.\n\nNone of it is enough to draw a firm conclusion, yet the pattern has become difficult to ignore."
+ omegaverse_manifestation.4020.d:0 "Lately, you have noticed subtle changes in [child.GetFirstName]. There are moments when [child.GetSheHe] behaves in ways that seem difficult to explain.\n\nCertain impulses seem to come more naturally to [child.GetHerHim] than they once did and certain situations draw out reactions that feel strangely instinctive.\n\nEven [child.GetHerHis] senses seem sharper at times. Scents that once went unnoticed appear to linger in [child.GetHerHis] awareness and the presence of other people can provoke surprisingly strong reactions.\n\nNone of it is enough to draw a firm conclusion, yet the pattern has become difficult to ignore."
  omegaverse_manifestation.4020.a:0 "Perhaps it is simply part of growing up."
 
  omegaverse_manifestation.4021.t:0 "A Strange Reaction"

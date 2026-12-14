@@ -1,0 +1,266 @@
+﻿# ==========================================
+# FATED MATES - FINDING
+#
+# scope: char that might find their mate
+# looks through the court they are in,
+# picks a random fitting alpha/omega and
+# fires the recognition event
+# player gets it first if one of them is
+# ==========================================
+omegaverse_try_find_fated_mate_effect = {
+    # saved scopes live on thru event chains, old ones would fake a find
+    clear_saved_scope = omegaverse_fated_candidate
+    clear_saved_scope = omegaverse_fated_other
+    save_temporary_scope_as = omegaverse_fated_seeker
+
+    if = {
+        limit = { is_ruler = yes }
+        save_temporary_scope_as = omegaverse_fated_court
+    }
+    else_if = {
+        limit = { exists = employer }
+        employer = { save_temporary_scope_as = omegaverse_fated_court }
+    }
+
+    if = {
+        limit = { exists = scope:omegaverse_fated_court }
+
+        scope:omegaverse_fated_court = {
+            if = {
+                limit = { omegaverse_is_fated_candidate_trigger = yes }
+                add_to_temporary_list = omegaverse_fated_candidates
+            }
+            every_courtier = {
+                limit = { omegaverse_is_fated_candidate_trigger = yes }
+                add_to_temporary_list = omegaverse_fated_candidates
+            }
+        }
+
+        random_in_list = {
+            list = omegaverse_fated_candidates
+            save_scope_as = omegaverse_fated_candidate
+        }
+    }
+
+    if = {
+        limit = { exists = scope:omegaverse_fated_candidate }
+
+        # player decides first
+        if = {
+            limit = {
+                is_ai = yes
+                scope:omegaverse_fated_candidate = { is_ai = no }
+            }
+            save_scope_as = omegaverse_fated_other
+            scope:omegaverse_fated_candidate = {
+                trigger_event = omegaverse_fated.0001
+            }
+        }
+        else = {
+            scope:omegaverse_fated_candidate = { save_scope_as = omegaverse_fated_other }
+            trigger_event = omegaverse_fated.0001
+        }
+    }
+}
+
+# ==========================================
+# FATED MATES - BOND
+#
+# scope: one mate, scope:omegaverse_fated_other
+# ==========================================
+omegaverse_form_fated_bond_effect = {
+    # fated = destined
+    # both accept (0002 a) -> mates, or 0004 if one already has a mate
+    set_relation_omegaverse_fated_mate = scope:omegaverse_fated_other
+    add_character_flag = omegaverse_fated_bond_used
+    scope:omegaverse_fated_other = { add_character_flag = omegaverse_fated_bond_used }
+}
+
+# resisted -> never again for both
+omegaverse_resist_fated_bond_effect = {
+    add_character_flag = omegaverse_fated_bond_used
+    scope:omegaverse_fated_other = { add_character_flag = omegaverse_fated_bond_used }
+}
+
+# ==========================================
+# FATED MATES - CLAIM
+#
+# scope: char claiming their fated as mate
+# other mates are let go, like fated.0004 a
+# needs $FATED$
+# ==========================================
+omegaverse_claim_fated_bond_effect = {
+    # prev = the char claiming
+    every_relation = {
+        type = omegaverse_mate
+        limit = { NOT = { this = $FATED$ } }
+        save_scope_as = omegaverse_cast_mate
+        prev = {
+            omegaverse_cast_aside_mate_effect = {
+                OLD_MATE = scope:omegaverse_cast_mate
+                FATED = $FATED$
+            }
+        }
+    }
+}
+
+# ==========================================
+# MATES - CAST ASIDE FOR FATE
+#
+# scope: char leaving $OLD_MATE$ for $FATED$
+# used by fated.0004 a n claiming a fated
+# old mate gets omegaverse_mate.2001
+# (heavy: -60 opinion, major stress, 5y modifier)
+# ==========================================
+omegaverse_cast_aside_mate_effect = {
+    save_scope_as = omegaverse_abandoner
+    $FATED$ = { save_scope_as = omegaverse_abandoner_fated }
+    remove_relation_omegaverse_mate = $OLD_MATE$
+    $OLD_MATE$ = {
+        show_as_tooltip = { omegaverse_cast_aside_consequences_effect = yes }
+        hidden_effect = { trigger_event = omegaverse_mate.2001 }
+    }
+}
+
+# scope: the old mate, needs scope:omegaverse_abandoner
+# like vanilla betrayed_our_promise (-60, 20y)
+omegaverse_cast_aside_consequences_effect = {
+    add_opinion = {
+        target = scope:omegaverse_abandoner
+        modifier = omegaverse_broke_mate_bond_opinion
+    }
+    add_stress = major_stress_gain
+    add_character_modifier = {
+        modifier = omegaverse_severed_bond_modifier
+        years = 5
+    }
+}
+
+# ==========================================
+# MATES - SEAL BOND
+#
+# end of the claim mate scheme
+# $ACTOR$ claims $RECIPIENT$
+# fated -> old mates dropped first
+# then they lay together (fated.0005)
+# ==========================================
+omegaverse_seal_mate_bond_effect = {
+    $ACTOR$ = {
+        if = {
+            limit = { has_relation_omegaverse_fated_mate = $RECIPIENT$ }
+            omegaverse_claim_fated_bond_effect = { FATED = $RECIPIENT$ }
+            $RECIPIENT$ = { omegaverse_claim_fated_bond_effect = { FATED = $ACTOR$ } }
+        }
+        set_relation_omegaverse_mate = $RECIPIENT$
+
+        custom_tooltip = omegaverse_claim_mate_sex_tt
+        # players get the bonded popup (omegaverse_mate.0003)
+        if = {
+            limit = { is_ai = no }
+            $RECIPIENT$ = { save_scope_as = omegaverse_bonded_partner }
+            trigger_event = omegaverse_mate.0003
+        }
+
+        # vanilla had_sex_with_effect needs root -> hidden event
+        $RECIPIENT$ = { save_scope_as = omegaverse_mate_partner }
+        trigger_event = omegaverse_fated.0005
+    }
+    $RECIPIENT$ = {
+        if = {
+            limit = { is_ai = no }
+            $ACTOR$ = { save_scope_as = omegaverse_bonded_partner }
+            trigger_event = omegaverse_mate.0003
+        }
+    }
+}
+
+# ==========================================
+# FATED MATES - BOTH ACCEPTED
+#
+# scope: one fated, $OTHER$ the other one
+# no old mates -> mates right away
+# old mate on a side -> that side picks in 0004
+# (0002 a n debug)
+# ==========================================
+omegaverse_fated_both_accepted_effect = {
+    save_temporary_scope_as = omegaverse_fated_accepter
+    if = {
+        limit = {
+            NOT = { any_relation = { type = omegaverse_mate NOT = { this = $OTHER$ } } }
+            $OTHER$ = {
+                NOT = { any_relation = { type = omegaverse_mate NOT = { this = scope:omegaverse_fated_accepter } } }
+            }
+        }
+        set_relation_omegaverse_mate = $OTHER$
+    }
+    else = {
+        custom_tooltip = omegaverse_fated.0002.a.old_mate.tt
+        hidden_effect = {
+            if = {
+                limit = { any_relation = { type = omegaverse_mate NOT = { this = $OTHER$ } } }
+                trigger_event = { id = omegaverse_fated.0004 days = 1 }
+            }
+            $OTHER$ = {
+                if = {
+                    limit = { any_relation = { type = omegaverse_mate NOT = { this = scope:omegaverse_fated_accepter } } }
+                    trigger_event = { id = omegaverse_fated.0004 days = 1 }
+                }
+            }
+        }
+    }
+}
+
+# ==========================================
+# MATES - CAST ASIDE PREVIEW
+#
+# tooltip only, claim mate interaction n mate.0004
+# shows who gets cast aside if $ACTOR$ seals
+# the bond w their fated $RECIPIENT$
+# opinion target = prev bc no saved scopes here
+# ==========================================
+omegaverse_claim_mate_cast_aside_preview_effect = {
+    if = {
+        limit = {
+            $ACTOR$ = { has_relation_omegaverse_fated_mate = $RECIPIENT$ }
+            OR = {
+                $ACTOR$ = { any_relation = { type = omegaverse_mate NOT = { this = $RECIPIENT$ } } }
+                $RECIPIENT$ = { any_relation = { type = omegaverse_mate NOT = { this = $ACTOR$ } } }
+            }
+        }
+        custom_tooltip = omegaverse_claim_mate_cast_aside_header
+        show_as_tooltip = {
+            $ACTOR$ = {
+                every_relation = {
+                    type = omegaverse_mate
+                    limit = { NOT = { this = $RECIPIENT$ } }
+                    remove_relation_omegaverse_mate = prev
+                    add_opinion = {
+                        target = prev
+                        modifier = omegaverse_broke_mate_bond_opinion
+                    }
+                    add_stress = major_stress_gain
+                    add_character_modifier = {
+                        modifier = omegaverse_severed_bond_modifier
+                        years = 5
+                    }
+                }
+            }
+            $RECIPIENT$ = {
+                every_relation = {
+                    type = omegaverse_mate
+                    limit = { NOT = { this = $ACTOR$ } }
+                    remove_relation_omegaverse_mate = prev
+                    add_opinion = {
+                        target = prev
+                        modifier = omegaverse_broke_mate_bond_opinion
+                    }
+                    add_stress = major_stress_gain
+                    add_character_modifier = {
+                        modifier = omegaverse_severed_bond_modifier
+                        years = 5
+                    }
+                }
+            }
+        }
+    }
+}

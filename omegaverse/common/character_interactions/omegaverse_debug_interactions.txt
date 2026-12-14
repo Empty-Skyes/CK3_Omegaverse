@@ -1,5 +1,5 @@
 ﻿omegaverse_debug_interaction = {
-    category = interaction_debug_omegaverse
+    category = interaction_debug_main
     icon = icon_contract_modification_single
 
     name = "OMEGAVERSE DEBUG"

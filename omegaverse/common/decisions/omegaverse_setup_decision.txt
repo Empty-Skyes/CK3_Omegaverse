@@ -28,7 +28,7 @@ omegaverse_initialize_decision = {
         custom_tooltip = omegaverse_initialize_effect_tt2
 
         hidden_effect = {
-            trigger_event = omegaverse_setup.0000
+            trigger_event = omegaverse_setup.0002
         }
     }
 }

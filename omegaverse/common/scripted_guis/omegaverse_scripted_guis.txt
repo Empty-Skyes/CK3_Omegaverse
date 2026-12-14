@@ -1,0 +1,16 @@
+﻿# ==========================================
+# FATED ROW
+#
+# char window, fated row only while unclaimed
+# claimed (also mate) -> only in the mate row
+# ==========================================
+omegaverse_show_fated_row = {
+    scope = character
+
+    is_shown = {
+        any_relation = {
+            type = omegaverse_fated_mate
+            NOT = { has_relation_omegaverse_mate = root }
+        }
+    }
+}

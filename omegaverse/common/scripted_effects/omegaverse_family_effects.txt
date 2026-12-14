@@ -1,0 +1,1187 @@
+﻿# ==========================================
+# FAMILY LISTS
+#
+# var lists for the char window
+#   omegaverse_parents
+#   omegaverse_children
+#   omegaverse_grandparents
+#   omegaverse_siblings
+#
+# no omegaverse_* list? -> vanilla is used
+# ==========================================
+
+# ==========================================
+# PARENTS
+#
+# scope: char
+# no list yet -> take vanilla mother/father
+# ==========================================
+omegaverse_ensure_parents_list_effect = {
+    if = {
+        limit = {
+            NOT = { has_variable_list = omegaverse_parents }
+        }
+
+        if = {
+            limit = { exists = mother }
+            add_to_variable_list = {
+                name = omegaverse_parents
+                target = mother
+            }
+        }
+
+        if = {
+            limit = { exists = father }
+            add_to_variable_list = {
+                name = omegaverse_parents
+                target = father
+            }
+        }
+    }
+}
+
+# ==========================================
+# CHILDREN
+#
+# scope: parent
+# adds vanilla kids to the list too
+# so kids from before the mod dont go missing
+# ==========================================
+omegaverse_sync_children_list_effect = {
+    if = {
+        # dead (weak) chars cant hold vars
+        limit = { is_alive = yes }
+        save_temporary_scope_as = omegaverse_sync_parent
+
+        every_child = {
+            even_if_dead = yes
+            # omegaverse list wins over a wrong vanilla slot
+            limit = {
+                OR = {
+                    # dead (weak) chars cant hold vars, checked first
+                    is_alive = no
+                    NOT = { has_variable_list = omegaverse_parents }
+                    is_target_in_variable_list = { name = omegaverse_parents target = scope:omegaverse_sync_parent }
+                }
+            }
+
+            save_temporary_scope_as = omegaverse_sync_child
+
+            scope:omegaverse_sync_parent = {
+                omegaverse_add_child_to_list_effect = { CHILD = scope:omegaverse_sync_child }
+            }
+        }
+    }
+}
+
+# scope: parent
+omegaverse_add_child_to_list_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            NOT = {
+                is_target_in_variable_list = {
+                    name = omegaverse_children
+                    target = $CHILD$
+                }
+            }
+        }
+
+        add_to_variable_list = {
+            name = omegaverse_children
+            target = $CHILD$
+        }
+    }
+}
+
+# ==========================================
+# GRANDPARENTS
+#
+# scope: grandchild
+# needs omegaverse_parents first!
+# parents w/o list -> their vanilla parents
+# ==========================================
+omegaverse_set_grandparents_list_effect = {
+    save_temporary_scope_as = omegaverse_gp_child
+
+    # dead parent -> their list is gone, so keep
+    # what we stored before instead of wiping it
+    if = {
+        limit = {
+            NOT = {
+                any_in_list = {
+                    variable = omegaverse_parents
+                    is_alive = no
+                }
+            }
+        }
+        clear_variable_list = omegaverse_grandparents
+    }
+
+    every_in_list = {
+        variable = omegaverse_parents
+
+        # dead chars cant hold variables -> vanilla fallback
+        if = {
+            limit = {
+                is_alive = yes
+                has_variable_list = omegaverse_parents
+            }
+
+            every_in_list = {
+                variable = omegaverse_parents
+
+                save_temporary_scope_as = omegaverse_gp
+
+                scope:omegaverse_gp_child = {
+                    omegaverse_add_grandparent_to_list_effect = { GRANDPARENT = scope:omegaverse_gp }
+                }
+            }
+        }
+
+        # vanilla fallback
+        else = {
+            if = {
+                limit = { exists = mother }
+
+                mother = { save_temporary_scope_as = omegaverse_gp }
+
+                scope:omegaverse_gp_child = {
+                    omegaverse_add_grandparent_to_list_effect = { GRANDPARENT = scope:omegaverse_gp }
+                }
+            }
+
+            if = {
+                limit = { exists = father }
+
+                father = { save_temporary_scope_as = omegaverse_gp }
+
+                scope:omegaverse_gp_child = {
+                    omegaverse_add_grandparent_to_list_effect = { GRANDPARENT = scope:omegaverse_gp }
+                }
+            }
+        }
+    }
+}
+
+# scope: grandchild
+omegaverse_add_grandparent_to_list_effect = {
+    if = {
+        limit = {
+            NOT = {
+                is_target_in_variable_list = {
+                    name = omegaverse_grandparents
+                    target = $GRANDPARENT$
+                }
+            }
+        }
+
+        add_to_variable_list = {
+            name = omegaverse_grandparents
+            target = $GRANDPARENT$
+        }
+    }
+}
+
+# ==========================================
+# FULL INIT
+#
+# scope: char
+# first launch + old saves
+# ==========================================
+omegaverse_init_family_lists_effect = {
+    omegaverse_ensure_parents_list_effect = yes
+    omegaverse_sync_children_list_effect = yes
+    omegaverse_set_grandparents_list_effect = yes
+    omegaverse_set_siblings_list_effect = yes
+    add_character_flag = omegaverse_family_lists_initialized
+}
+
+# ==========================================
+# VANILLA PARENTAGE REPAIR
+#
+# scope: omegaverse child
+# sire gets the free vanilla slot if
+# bearer n sire arent the same sex
+# (for kids born before this existed)
+# var:omegaverse_sire is ALSO the pregnancy
+# partner if this char gets pregnant later,
+# so it only counts if its in the parents list
+# ==========================================
+omegaverse_fix_vanilla_parentage_effect = {
+    if = {
+        limit = {
+            omegaverse_has_valid_birth_sire_trigger = yes
+        }
+
+        if = {
+            limit = {
+                NOT = { exists = father }
+                var:omegaverse_sire = { is_male = yes }
+            }
+            set_father = var:omegaverse_sire
+        }
+        else_if = {
+            limit = {
+                NOT = { exists = mother }
+                var:omegaverse_sire = { is_female = yes }
+            }
+            set_mother = var:omegaverse_sire
+        }
+
+        # same sex, slot went to the sire (dev v6/v7) -> back to bearer
+        if = {
+            limit = {
+                exists = var:omegaverse_bearer
+                var:omegaverse_bearer = {
+                    is_alive = yes
+                    sex_same_as = prev.var:omegaverse_sire
+                }
+                NOT = { has_character_flag = omegaverse_secret_bastard }
+                OR = {
+                    father ?= var:omegaverse_sire
+                    mother ?= var:omegaverse_sire
+                }
+            }
+            if = {
+                limit = { var:omegaverse_bearer = { is_male = yes } }
+                set_father = var:omegaverse_bearer
+            }
+            else = {
+                set_mother = var:omegaverse_bearer
+            }
+        }
+
+        # sire w/o slot -> claims
+        omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_sire }
+    }
+
+    # vanilla adultery kid born before on_birth_child tagged them
+    # -> same data as at birth (sire hidden, father presumed)
+    if = {
+        limit = {
+            NOT = { has_character_flag = omegaverse_secret_bastard }
+            NOT = { has_character_flag = omegaverse_heritage_revealed }
+            exists = father
+            exists = real_father
+            NOT = { real_father = father }
+        }
+        if = {
+            limit = {
+                NOT = { exists = var:omegaverse_bearer }
+                exists = mother
+            }
+            set_variable = { name = omegaverse_bearer value = mother }
+        }
+        set_variable = { name = omegaverse_sire value = real_father }
+        set_variable = { name = omegaverse_hidden_sire value = real_father }
+        set_variable = { name = omegaverse_presumed_parent value = father }
+        add_character_flag = omegaverse_secret_bastard
+        omegaverse_ensure_parents_list_effect = yes
+    }
+
+    # secret bastard of a spouse who cant sire
+    # (born before that check) -> known bastard
+    if = {
+        limit = {
+            has_character_flag = omegaverse_secret_bastard
+            NOT = { has_character_flag = omegaverse_heritage_revealed }
+            exists = var:omegaverse_presumed_parent
+            exists = var:omegaverse_hidden_sire
+            var:omegaverse_presumed_parent = { omegaverse_could_be_sire_trigger = no }
+        }
+        omegaverse_make_known_bastard_effect = yes
+    }
+
+    # secret bastards
+    if = {
+        limit = {
+            has_character_flag = omegaverse_secret_bastard
+            NOT = { has_character_flag = omegaverse_heritage_revealed }
+        }
+        # old secret bastards: sire still in the lists -> hide it like at birth
+        if = {
+            limit = {
+                NOT = { exists = var:omegaverse_hidden_sire }
+                exists = var:omegaverse_sire
+                is_target_in_variable_list = { name = omegaverse_parents target = var:omegaverse_sire }
+            }
+            set_variable = { name = omegaverse_hidden_sire value = var:omegaverse_sire }
+            # presumed: stored, else the vanilla father/mother that isnt bearer or sire
+            if = {
+                limit = { NOT = { exists = var:omegaverse_presumed_parent } }
+                if = {
+                    limit = {
+                        exists = father
+                        NOT = { father = var:omegaverse_hidden_sire }
+                        NOT = { father ?= var:omegaverse_bearer }
+                    }
+                    set_variable = { name = omegaverse_presumed_parent value = father }
+                }
+                else_if = {
+                    limit = {
+                        exists = mother
+                        NOT = { mother = var:omegaverse_hidden_sire }
+                        NOT = { mother ?= var:omegaverse_bearer }
+                    }
+                    set_variable = { name = omegaverse_presumed_parent value = mother }
+                }
+            }
+            var:omegaverse_hidden_sire = { save_temporary_scope_as = omegaverse_swap_old }
+            clear_saved_scope = omegaverse_swap_new
+            if = {
+                limit = { exists = var:omegaverse_presumed_parent }
+                var:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_swap_new }
+            }
+            omegaverse_swap_family_parent_effect = { OLD = scope:omegaverse_swap_old NEW = scope:omegaverse_swap_new }
+        }
+
+        # vanilla secret got exposed -> vanilla did its part, we add the rest
+        if = {
+            limit = { has_trait = disputed_heritage }
+            omegaverse_reveal_heritage_lists_effect = yes
+        }
+        # never got a secret (old kids, male bearers) -> add it
+        else = {
+            # male bearer got the vanilla secret (wife as presumed mother)
+            # -> vanilla text would blame the wife, swap to ours
+            every_targeting_secret = {
+                limit = {
+                    secret_type = secret_disputed_heritage
+                    secret_owner = { is_male = yes }
+                }
+                remove_secret = yes
+            }
+            omegaverse_add_hidden_sire_secret_effect = yes
+        }
+    }
+}
+
+# ==========================================
+# NEWBORN COURT
+#
+# scope: newborn
+#
+# 1 - bearer is ruler (adventurers too)
+# 2 - sire is ruler
+# 3 - bearers employer
+# 4 - sires employer
+# else vanilla decides (both wandering/guests)
+# secret bastards skip 2 n 4, they stay w the bearer
+# like vanilla (else the sire gives it away)
+# ==========================================
+omegaverse_place_newborn_effect = {
+    if = {
+        limit = { scope:omegaverse_bearer = { is_ruler = yes } }
+        scope:omegaverse_bearer = { add_courtier = prev }
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            NOT = { has_character_flag = omegaverse_secret_bastard }
+            scope:omegaverse_sire = { is_ruler = yes }
+        }
+        scope:omegaverse_sire = { add_courtier = prev }
+    }
+    else_if = {
+        limit = { exists = scope:omegaverse_bearer.employer }
+        scope:omegaverse_bearer.employer = { add_courtier = prev }
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            NOT = { has_character_flag = omegaverse_secret_bastard }
+            exists = scope:omegaverse_sire.employer
+        }
+        scope:omegaverse_sire.employer = { add_courtier = prev }
+    }
+}
+
+# ==========================================
+# SIBLINGS
+#
+# scope: char
+# every other kid of any parent
+# (their list + their vanilla kids)
+# added both ways so it stays mutual
+# ==========================================
+omegaverse_set_siblings_list_effect = {
+    save_temporary_scope_as = omegaverse_sib_self
+
+    every_in_list = {
+        variable = omegaverse_parents
+
+        if = {
+            limit = {
+                is_alive = yes
+                has_variable_list = omegaverse_children
+            }
+
+            every_in_list = {
+                variable = omegaverse_children
+                limit = { NOT = { this = scope:omegaverse_sib_self } }
+                omegaverse_link_siblings_effect = yes
+            }
+        }
+
+        every_child = {
+            even_if_dead = yes
+            limit = { NOT = { this = scope:omegaverse_sib_self } }
+            omegaverse_link_siblings_effect = yes
+        }
+    }
+}
+
+# needs scope:omegaverse_sib_self
+omegaverse_link_siblings_effect = {
+    save_temporary_scope_as = omegaverse_sib_other
+
+    scope:omegaverse_sib_self = {
+        if = {
+            limit = {
+                NOT = { is_target_in_variable_list = { name = omegaverse_siblings target = scope:omegaverse_sib_other } }
+            }
+            add_to_variable_list = { name = omegaverse_siblings target = scope:omegaverse_sib_other }
+        }
+    }
+
+    # dead chars cant hold variables
+    scope:omegaverse_sib_other = {
+        if = {
+            limit = {
+                is_alive = yes
+                NOT = { is_target_in_variable_list = { name = omegaverse_siblings target = scope:omegaverse_sib_self } }
+            }
+            add_to_variable_list = { name = omegaverse_siblings target = scope:omegaverse_sib_self }
+        }
+    }
+}
+
+# ==========================================
+# ADULTERY / SECRET BASTARD
+#
+# scope: newborn, after vanilla parentage
+# bearer married to someone who isnt the sire
+# -> looks legit, spouse is presumed parent,
+#    sire = real_father, bearer gets the
+#    vanilla disputed heritage secret
+# female bearer: husband takes the father slot
+# male bearer: wife takes the mother slot
+# male bearer: keeps father slot, male sire
+#   becomes real_father
+# confessed (flag omegaverse_bastard_known)
+#   -> skipped, child is a known bastard
+# spouse cant sire (eg omega + omega)
+#   -> skipped too, cant be passed off as theirs
+# ==========================================
+omegaverse_set_newborn_adultery_effect = {
+    if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            scope:omegaverse_bearer = {
+                is_married = yes
+                # confessed -> known bastard, like vanilla
+                NOT = { has_character_flag = omegaverse_bastard_known }
+                # spouse cant sire at all -> everyone knows, known bastard
+                primary_spouse ?= { omegaverse_could_be_sire_trigger = yes }
+                NOT = { is_spouse_of = scope:omegaverse_sire }
+                NOT = { is_concubine_of = scope:omegaverse_sire }
+            }
+            NOT = { scope:omegaverse_sire = { is_concubine_of = scope:omegaverse_bearer } }
+        }
+
+        save_temporary_scope_as = omegaverse_adultery_child
+        add_character_flag = omegaverse_secret_bastard
+
+        scope:omegaverse_bearer.primary_spouse = {
+            save_scope_as = omegaverse_presumed_parent
+        }
+        # for the reveal later
+        set_variable = { name = omegaverse_presumed_parent value = scope:omegaverse_presumed_parent }
+        # own var bc var:omegaverse_sire gets reused if this kid gets pregnant
+        set_variable = { name = omegaverse_hidden_sire value = scope:omegaverse_sire }
+
+        # husband as presumed father
+        if = {
+            limit = {
+                scope:omegaverse_bearer = { is_female = yes }
+                scope:omegaverse_presumed_parent = { is_male = yes }
+            }
+            set_father = scope:omegaverse_presumed_parent
+        }
+        # wife as presumed mother (male bearer)
+        else_if = {
+            limit = {
+                scope:omegaverse_bearer = { is_male = yes }
+                scope:omegaverse_presumed_parent = { is_female = yes }
+            }
+            set_mother = scope:omegaverse_presumed_parent
+        }
+
+        # biological father
+        if = {
+            limit = {
+                scope:omegaverse_sire = { is_male = yes }
+                NOT = { father ?= scope:omegaverse_sire }
+            }
+            set_real_father = scope:omegaverse_sire
+        }
+
+        omegaverse_add_hidden_sire_secret_effect = yes
+
+        # family lists show it like vanilla does: presumed parent, not the sire
+        omegaverse_swap_family_parent_effect = {
+            OLD = scope:omegaverse_sire
+            NEW = scope:omegaverse_presumed_parent
+        }
+    }
+}
+
+# ==========================================
+# SWAP FAMILY PARENT
+#
+# scope: kid
+# OLD out of the omegaverse lists, NEW in
+# (secret bastard: sire <-> presumed parent)
+# grandparents n siblings get rebuilt
+# ==========================================
+omegaverse_swap_family_parent_effect = {
+    save_temporary_scope_as = omegaverse_swap_kid
+
+    # old parent out
+    if = {
+        limit = { is_target_in_variable_list = { name = omegaverse_parents target = $OLD$ } }
+        remove_list_variable = { name = omegaverse_parents target = $OLD$ }
+    }
+    $OLD$ = {
+        if = {
+            limit = {
+                is_alive = yes
+                is_target_in_variable_list = { name = omegaverse_children target = scope:omegaverse_swap_kid }
+            }
+            remove_list_variable = { name = omegaverse_children target = scope:omegaverse_swap_kid }
+        }
+        # old parents other kids arent siblings anymore
+        if = {
+            limit = { is_alive = yes has_variable_list = omegaverse_children }
+            every_in_list = {
+                variable = omegaverse_children
+                limit = { is_alive = yes }
+                if = {
+                    limit = { is_target_in_variable_list = { name = omegaverse_siblings target = scope:omegaverse_swap_kid } }
+                    remove_list_variable = { name = omegaverse_siblings target = scope:omegaverse_swap_kid }
+                }
+                save_temporary_scope_as = omegaverse_swap_old_sib
+                scope:omegaverse_swap_kid = {
+                    if = {
+                        limit = { is_target_in_variable_list = { name = omegaverse_siblings target = scope:omegaverse_swap_old_sib } }
+                        remove_list_variable = { name = omegaverse_siblings target = scope:omegaverse_swap_old_sib }
+                    }
+                }
+            }
+        }
+    }
+
+    # new parent in
+    if = {
+        limit = {
+            exists = $NEW$
+            NOT = { is_target_in_variable_list = { name = omegaverse_parents target = $NEW$ } }
+        }
+        add_to_variable_list = { name = omegaverse_parents target = $NEW$ }
+    }
+    if = {
+        limit = { exists = $NEW$ }
+        $NEW$ = { omegaverse_add_child_to_list_effect = { CHILD = scope:omegaverse_swap_kid } }
+    }
+
+    # shared parents w the old one would keep siblings, so rebuild
+    omegaverse_set_grandparents_list_effect = yes
+    omegaverse_set_siblings_list_effect = yes
+}
+
+# ==========================================
+# MAKE KNOWN BASTARD
+#
+# scope: secret bastard kid
+# no secret, lists back to the real sire,
+# bastard/wild oat like out of wedlock births
+# house stays as it is
+# ==========================================
+omegaverse_make_known_bastard_effect = {
+    save_temporary_scope_as = omegaverse_known_kid
+    var:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_known_old }
+    var:omegaverse_hidden_sire = { save_temporary_scope_as = omegaverse_known_new }
+
+    every_targeting_secret = {
+        limit = {
+            OR = {
+                secret_type = secret_disputed_heritage
+                secret_type = omegaverse_secret_hidden_sire
+            }
+        }
+        remove_secret = yes
+    }
+
+    remove_character_flag = omegaverse_secret_bastard
+    add_character_flag = omegaverse_born_out_of_wedlock
+
+    omegaverse_swap_family_parent_effect = {
+        OLD = scope:omegaverse_known_old
+        NEW = scope:omegaverse_known_new
+    }
+
+    remove_variable = omegaverse_presumed_parent
+    remove_variable = omegaverse_hidden_sire
+
+    if = {
+        limit = {
+            NOR = {
+                has_trait = bastard
+                has_trait = wild_oat
+                has_trait = legitimized_bastard
+                has_trait = disputed_heritage
+            }
+        }
+        if = {
+            limit = { rite = { rite_has_parameter = bastards_none } }
+            add_trait = wild_oat
+        }
+        else = {
+            add_trait = bastard
+        }
+    }
+
+    omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_known_new }
+}
+
+# ==========================================
+# ADD HIDDEN SIRE SECRET
+#
+# scope: secret bastard kid
+# owned by the bearer like the mother in vanilla
+# vanilla disputed heritage if it works
+# (female bearer, male presumed n male sire)
+# else our own secret (male bearers etc)
+# ==========================================
+omegaverse_add_hidden_sire_secret_effect = {
+    save_temporary_scope_as = omegaverse_secret_kid
+    if = {
+        limit = {
+            is_alive = yes
+            has_character_flag = omegaverse_secret_bastard
+            NOT = { has_character_flag = omegaverse_heritage_revealed }
+            exists = var:omegaverse_bearer
+            var:omegaverse_bearer = { is_alive = yes }
+            # dont double up
+            NOT = {
+                any_targeting_secret = {
+                    OR = {
+                        secret_type = secret_disputed_heritage
+                        secret_type = omegaverse_secret_hidden_sire
+                    }
+                }
+            }
+        }
+        var:omegaverse_bearer = { save_temporary_scope_as = omegaverse_secret_owner }
+
+        # vanilla text assumes the mother cheated -> only female bearers
+        # male bearer w a wife as presumed mother would read wrong
+        if = {
+            limit = {
+                scope:omegaverse_secret_owner = { is_female = yes }
+                secret_disputed_heritage_is_valid_trigger = { TARGET = scope:omegaverse_secret_kid }
+            }
+            scope:omegaverse_secret_owner = {
+                add_secret = {
+                    type = secret_disputed_heritage
+                    target = scope:omegaverse_secret_kid
+                }
+            }
+        }
+        else = {
+            scope:omegaverse_secret_owner = {
+                add_secret = {
+                    type = omegaverse_secret_hidden_sire
+                    target = scope:omegaverse_secret_kid
+                }
+            }
+        }
+    }
+}
+
+# ==========================================
+# REVEAL HERITAGE
+#
+# scope: kid, EXPOSER = who exposed it
+# our secret exposed, or vanilla disputed
+# heritage exposed (yearly check, vanilla
+# already did its own stuff then -> only
+# the claims part w NO_VANILLA = yes)
+# like vanilla: kid gets disputed heritage,
+# bearer n sire get the adultery stuff,
+# vanilla slots stay as they are
+# ==========================================
+omegaverse_reveal_heritage_effect = {
+    save_temporary_scope_as = omegaverse_revealed_kid
+
+    if = {
+        limit = {
+            NOR = {
+                has_trait = bastard
+                has_trait = disputed_heritage
+                has_trait = legitimized_bastard
+            }
+        }
+        add_trait = disputed_heritage
+    }
+
+    omegaverse_save_hidden_sire_effect = yes
+
+    # adultery consequences, like vanilla (lover secret or traits/opinions)
+    if = {
+        limit = {
+            exists = var:omegaverse_bearer
+            exists = scope:omegaverse_revealed_sire
+            var:omegaverse_bearer = { is_alive = yes }
+        }
+        var:omegaverse_bearer = {
+            expose_lover_secret_or_run_consequence_effect = {
+                TARGET = scope:omegaverse_revealed_sire
+                EXPOSER = $EXPOSER$
+            }
+        }
+    }
+
+    omegaverse_heritage_revealed_opinions_effect = yes
+    omegaverse_reveal_heritage_lists_effect = yes
+}
+
+# scope: kid, scope:omegaverse_revealed_sire = the real sire
+omegaverse_save_hidden_sire_effect = {
+    clear_saved_scope = omegaverse_revealed_sire
+    if = {
+        limit = { exists = var:omegaverse_hidden_sire }
+        var:omegaverse_hidden_sire = { save_temporary_scope_as = omegaverse_revealed_sire }
+    }
+    else_if = {
+        limit = { exists = var:omegaverse_sire }
+        var:omegaverse_sire = { save_temporary_scope_as = omegaverse_revealed_sire }
+    }
+}
+
+# scope: kid
+# after a reveal (ours or vanillas): flag, lists
+# show the real sire again, claims
+omegaverse_reveal_heritage_lists_effect = {
+    add_character_flag = omegaverse_heritage_revealed
+    omegaverse_save_hidden_sire_effect = yes
+    if = {
+        limit = { exists = scope:omegaverse_revealed_sire }
+        # presumed out unless they also bore the kid
+        if = {
+            limit = {
+                exists = var:omegaverse_presumed_parent
+                NOT = { var:omegaverse_presumed_parent = var:omegaverse_bearer }
+            }
+            var:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_swap_old }
+            omegaverse_swap_family_parent_effect = { OLD = scope:omegaverse_swap_old NEW = scope:omegaverse_revealed_sire }
+        }
+        else = {
+            scope:omegaverse_revealed_sire = { save_temporary_scope_as = omegaverse_swap_new }
+            if = {
+                limit = { NOT = { is_target_in_variable_list = { name = omegaverse_parents target = scope:omegaverse_swap_new } } }
+                add_to_variable_list = { name = omegaverse_parents target = scope:omegaverse_swap_new }
+            }
+            save_temporary_scope_as = omegaverse_swap_kid
+            scope:omegaverse_swap_new = { omegaverse_add_child_to_list_effect = { CHILD = scope:omegaverse_swap_kid } }
+            omegaverse_set_grandparents_list_effect = yes
+            omegaverse_set_siblings_list_effect = yes
+        }
+        omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_revealed_sire }
+    }
+}
+
+# scope: kid, vanilla opinions + toasts
+omegaverse_heritage_revealed_opinions_effect = {
+    save_temporary_scope_as = omegaverse_revealed_kid
+    omegaverse_save_hidden_sire_effect = yes
+    if = {
+        limit = {
+            exists = scope:omegaverse_revealed_sire
+            scope:omegaverse_revealed_sire = { is_alive = yes }
+        }
+        scope:omegaverse_revealed_sire = {
+            add_opinion = { target = scope:omegaverse_revealed_kid modifier = truly_of_my_blood_opinion }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = omegaverse_heritage_revealed_t
+                left_icon = scope:omegaverse_revealed_kid
+                custom_tooltip = omegaverse_heritage_revealed_sire_tt
+            }
+        }
+    }
+    if = {
+        limit = {
+            exists = var:omegaverse_presumed_parent
+            var:omegaverse_presumed_parent = { is_alive = yes }
+        }
+        var:omegaverse_presumed_parent = {
+            add_opinion = { target = scope:omegaverse_revealed_kid modifier = uncertain_lineage_opinion }
+            send_interface_toast = {
+                type = event_toast_effect_bad
+                title = omegaverse_heritage_revealed_t
+                left_icon = scope:omegaverse_revealed_kid
+                custom_tooltip = omegaverse_heritage_revealed_presumed_tt
+            }
+        }
+    }
+    if = {
+        limit = {
+            exists = var:omegaverse_bearer
+            var:omegaverse_bearer = { is_alive = yes }
+        }
+        var:omegaverse_bearer = {
+            send_interface_toast = {
+                type = event_toast_effect_bad
+                title = omegaverse_heritage_revealed_t
+                left_icon = scope:omegaverse_revealed_kid
+                custom_tooltip = omegaverse_heritage_revealed_bearer_tt
+            }
+        }
+    }
+}
+
+# ==========================================
+# NEWBORN LEGITIMACY + HOUSE
+#
+# scope: newborn
+# needs scope:omegaverse_bearer, sire optional
+# uses bearer/sire, NOT vanilla slots
+# vanilla rules w bearer = mother, sire = real father
+#
+# married -> house of the spouse the marriage follows
+#   (patrilineal = male, matrilineal = female,
+#    same sex: patri = sire, matri = bearer)
+# concubine -> house of whoever holds the concubine
+# bearer married to someone else -> secret
+#   bastard, house like the bearers marriage
+# out of wedlock -> bastard/wild oat by faith +
+#   vanilla bastard house rules
+# no house at all -> lowborn
+# ==========================================
+omegaverse_set_newborn_house_effect = {
+    # secret bastard -> looks like the bearers marriage
+    if = {
+        limit = {
+            has_character_flag = omegaverse_secret_bastard
+            exists = scope:omegaverse_presumed_parent
+        }
+
+        # same rules as married below, presumed parent in the sire role
+        if = {
+            limit = {
+                scope:omegaverse_bearer = { omegaverse_is_matrilineal_marriage_trigger = yes }
+            }
+            if = {
+                limit = { scope:omegaverse_bearer = { sex_same_as = scope:omegaverse_presumed_parent } }
+                scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else_if = {
+                limit = { scope:omegaverse_bearer = { is_female = yes } }
+                scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else = {
+                scope:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+        }
+        else = {
+            if = {
+                limit = { scope:omegaverse_bearer = { sex_same_as = scope:omegaverse_presumed_parent } }
+                scope:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else_if = {
+                limit = { scope:omegaverse_bearer = { is_male = yes } }
+                scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else = {
+                scope:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+        }
+    }
+
+    # married
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            scope:omegaverse_sire = { is_spouse_of = scope:omegaverse_bearer }
+        }
+
+        if = {
+            limit = {
+                scope:omegaverse_bearer = { omegaverse_is_matrilineal_marriage_trigger = yes }
+            }
+
+            if = {
+                limit = { scope:omegaverse_bearer = { sex_same_as = scope:omegaverse_sire } }
+                scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else_if = {
+                limit = { scope:omegaverse_bearer = { is_female = yes } }
+                scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else = {
+                scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+        }
+        else = {
+            if = {
+                limit = { scope:omegaverse_bearer = { sex_same_as = scope:omegaverse_sire } }
+                scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else_if = {
+                limit = { scope:omegaverse_bearer = { is_male = yes } }
+                scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+            else = {
+                scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_house_parent }
+            }
+        }
+    }
+
+    # concubines
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            scope:omegaverse_sire = { is_concubine_of = scope:omegaverse_bearer }
+        }
+        scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            scope:omegaverse_bearer = { is_concubine_of = scope:omegaverse_sire }
+        }
+        scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_house_parent }
+    }
+
+    # out of wedlock
+    else = {
+        add_character_flag = omegaverse_born_out_of_wedlock
+
+        if = {
+            limit = { rite = { rite_has_parameter = bastards_none } }
+            add_trait = wild_oat
+        }
+        else = {
+            add_trait = bastard
+        }
+
+        # should_mother_give_house_to_bastard_trigger but w bearer/sire
+        if = {
+            limit = {
+                OR = {
+                    NOT = { exists = scope:omegaverse_sire }
+                    NOT = { exists = scope:omegaverse_sire.house }
+                }
+            }
+            scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+        }
+        else_if = {
+            limit = { NOT = { exists = scope:omegaverse_bearer.house } }
+            scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_house_parent }
+        }
+        else_if = {
+            limit = {
+                scope:omegaverse_sire = { is_ruler = yes }
+                scope:omegaverse_bearer = { is_ruler = no }
+            }
+            scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_house_parent }
+        }
+        else = {
+            scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_house_parent }
+        }
+    }
+
+    # set it, other parent as fallback, else lowborn
+    if = {
+        limit = {
+            exists = scope:omegaverse_house_parent
+            exists = scope:omegaverse_house_parent.house
+        }
+        set_house = scope:omegaverse_house_parent.house
+    }
+    else_if = {
+        limit = { exists = scope:omegaverse_bearer.house }
+        set_house = scope:omegaverse_bearer.house
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            exists = scope:omegaverse_sire.house
+        }
+        set_house = scope:omegaverse_sire.house
+    }
+    else = {
+        set_to_lowborn = yes
+    }
+
+    # sire has no vanilla slot (same sex) -> kid
+    # gets claims on the sires stuff instead
+    if = {
+        limit = { exists = scope:omegaverse_sire }
+        omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_sire }
+    }
+}
+
+# ==========================================
+# SIRE CLAIMS
+#
+# scope: kid
+# vanilla slot always prefers bearer, so in
+# same sex pairs the sire has no slot n the
+# kid cant inherit from them -> weak claims
+# on the sires titles (duchy+ n primary) n
+# copies of the sires own claims
+# only if known (no secret bastard)
+# ==========================================
+omegaverse_give_sire_claims_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            OR = {
+                NOT = { has_character_flag = omegaverse_secret_bastard }
+                has_character_flag = omegaverse_heritage_revealed
+            }
+            NOT = { father ?= $SIRE$ }
+            NOT = { mother ?= $SIRE$ }
+            $SIRE$ = { is_alive = yes }
+        }
+        save_temporary_scope_as = omegaverse_claim_kid
+
+        $SIRE$ = {
+            every_held_title = {
+                limit = {
+                    OR = {
+                        tier >= tier_duchy
+                        this = prev.primary_title
+                    }
+                    NOT = { scope:omegaverse_claim_kid = { has_claim_on = prev } }
+                }
+                scope:omegaverse_claim_kid = { add_unpressed_claim = prev }
+            }
+            every_claim = {
+                limit = {
+                    tier >= tier_duchy
+                    NOT = { holder ?= scope:omegaverse_claim_kid }
+                    NOT = { scope:omegaverse_claim_kid = { has_claim_on = prev } }
+                }
+                scope:omegaverse_claim_kid = { add_unpressed_claim = prev }
+            }
+        }
+    }
+}
+
+# ==========================================
+# BAD VANILLA FATHER REPAIR
+#
+# scope: char
+# old bug: pregnancy partner (var:omegaverse_sire)
+# was put in the empty vanilla father slot
+# father not in omegaverse_parents -> wrong
+# secret bastards skipped (presumed father is legit)
+# vanilla cant empty a slot, so a male omegaverse
+# parent takes it back, else it stays n gets flagged
+# ==========================================
+omegaverse_repair_bad_vanilla_father_effect = {
+    if = {
+        limit = {
+            has_variable_list = omegaverse_parents
+            exists = father
+            NOT = { is_target_in_variable_list = { name = omegaverse_parents target = father } }
+            NOT = { has_character_flag = omegaverse_secret_bastard }
+            OR = {
+                has_character_flag = omegaverse_child
+                exists = var:omegaverse_conception_date
+            }
+        }
+
+        save_temporary_scope_as = omegaverse_repair_child
+        father = { save_temporary_scope_as = omegaverse_repair_wrong_father }
+
+        # wrong father keeps no child entry
+        scope:omegaverse_repair_wrong_father = {
+            if = {
+                limit = { is_target_in_variable_list = { name = omegaverse_children target = scope:omegaverse_repair_child } }
+                remove_list_variable = {
+                    name = omegaverse_children
+                    target = scope:omegaverse_repair_child
+                }
+            }
+        }
+
+        random_in_list = {
+            variable = omegaverse_parents
+            limit = { is_male = yes }
+            save_temporary_scope_as = omegaverse_repair_right_father
+        }
+
+        if = {
+            limit = { exists = scope:omegaverse_repair_right_father }
+            set_father = scope:omegaverse_repair_right_father
+        }
+        else = {
+            add_character_flag = omegaverse_bad_vanilla_father
+        }
+
+        # siblings may have come from the wrong father
+        clear_variable_list = omegaverse_siblings
+        omegaverse_set_siblings_list_effect = yes
+    }
+}
+
+# ==========================================
+# DEATH MIRROR
+#
+# scope: dying char (on_death, lists still there)
+# dead chars lose their vars, so whatever only
+# lived in their lists is copied to the living
+# kids: grandparents + siblings through them
+# ==========================================
+omegaverse_mirror_family_on_death_effect = {
+    if = {
+        limit = { has_variable_list = omegaverse_children }
+
+        save_temporary_scope_as = omegaverse_dying
+
+        every_in_list = {
+            variable = omegaverse_children
+            limit = { is_alive = yes }
+            save_temporary_scope_as = omegaverse_sib_self
+
+            # dying parents parents -> grandparents
+            if = {
+                limit = { scope:omegaverse_dying = { has_variable_list = omegaverse_parents } }
+                scope:omegaverse_dying = {
+                    every_in_list = {
+                        variable = omegaverse_parents
+                        save_temporary_scope_as = omegaverse_gp
+                        scope:omegaverse_sib_self = {
+                            omegaverse_add_grandparent_to_list_effect = { GRANDPARENT = scope:omegaverse_gp }
+                        }
+                    }
+                }
+            }
+
+            # other kids of the dying parent -> siblings
+            scope:omegaverse_dying = {
+                every_in_list = {
+                    variable = omegaverse_children
+                    limit = { NOT = { this = scope:omegaverse_sib_self } }
+                    omegaverse_link_siblings_effect = yes
+                }
+            }
+        }
+    }
+}
+

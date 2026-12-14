@@ -1,0 +1,100 @@
+﻿# ==========================================
+# MATES
+# ==========================================
+
+# scope: char, has a mate
+# fated = destined, mate = claimed
+# a fated only counts once claimed as mate
+omegaverse_has_mate_trigger = {
+    any_relation = { type = omegaverse_mate }
+}
+
+# scope: char, alpha or omega
+omegaverse_is_alpha_or_omega_trigger = {
+    OR = {
+        has_trait_with_flag = omegaverse_alpha_gender
+        has_trait_with_flag = omegaverse_omega_gender
+    }
+}
+
+# alpha w omega or omega w alpha
+# $ACTOR$ / $RECIPIENT$ the two chars
+omegaverse_is_mate_pair_trigger = {
+    OR = {
+        AND = {
+            $ACTOR$ = { has_trait_with_flag = omegaverse_alpha_gender }
+            $RECIPIENT$ = { has_trait_with_flag = omegaverse_omega_gender }
+        }
+        AND = {
+            $ACTOR$ = { has_trait_with_flag = omegaverse_omega_gender }
+            $RECIPIENT$ = { has_trait_with_flag = omegaverse_alpha_gender }
+        }
+    }
+}
+
+# scope: bearer, needs scope:real_father (the sire)
+omegaverse_pregnancy_sire_is_mate_trigger = {
+    OR = {
+        has_relation_omegaverse_mate = scope:real_father
+        has_relation_omegaverse_fated_mate = scope:real_father
+    }
+}
+
+
+# ==========================================
+# CLAIM MATE SCHEME
+# ==========================================
+# can $OWNER$ claim $TARGET$ as mate
+# used by the interaction (start) n the scheme (valid)
+# fated: old mates get dropped, so no mate check
+omegaverse_can_claim_mate_trigger = {
+    NOT = { $TARGET$ = $OWNER$ }
+    $OWNER$ = {
+        is_adult = yes
+        omegaverse_is_alpha_or_omega_trigger = yes
+        NOT = { has_relation_omegaverse_mate = $TARGET$ }
+    }
+    $TARGET$ = {
+        is_adult = yes
+        omegaverse_is_alpha_or_omega_trigger = yes
+    }
+    omegaverse_is_mate_pair_trigger = {
+        ACTOR = $OWNER$
+        RECIPIENT = $TARGET$
+    }
+    trigger_if = {
+        limit = { $OWNER$ = { has_relation_omegaverse_fated_mate = $TARGET$ } }
+        always = yes
+    }
+    trigger_else = {
+        $OWNER$ = {
+            custom_description = {
+                text = omegaverse_claim_mate_actor_has_mate
+                NOT = { omegaverse_has_mate_trigger = yes }
+            }
+        }
+        $TARGET$ = {
+            custom_description = {
+                text = omegaverse_claim_mate_recipient_has_mate
+                subject = $TARGET$
+                NOT = { omegaverse_has_mate_trigger = yes }
+            }
+            NOT = { is_close_family_of = $OWNER$ }
+        }
+    }
+}
+
+# close already -> the scheme goes fast n easy
+# spouse, friend, lover, soulmate or fated
+omegaverse_claim_mate_close_bond_trigger = {
+    $TARGET$ = {
+        OR = {
+            is_spouse_of = $OWNER$
+            has_relation_friend = $OWNER$
+            has_relation_best_friend = $OWNER$
+            has_relation_lover = $OWNER$
+            has_relation_soulmate = $OWNER$
+            has_relation_omegaverse_fated_mate = $OWNER$
+        }
+    }
+}

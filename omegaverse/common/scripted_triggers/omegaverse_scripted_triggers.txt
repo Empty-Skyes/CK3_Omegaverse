@@ -110,3 +110,80 @@ omegaverse_requires_migration_trigger = {
         }
     }
 }
+
+# ======================================
+# PREGNANCY SUPPRESSION
+# ======================================
+
+# scope: char, vanilla pregnancy should be off
+# (male omega, female alpha)
+omegaverse_needs_pregnancy_suppression_trigger = {
+    OR = {
+        AND = {
+            is_male = yes
+            has_trait_with_flag = omegaverse_omega_gender
+        }
+        AND = {
+            is_female = yes
+            has_trait_with_flag = omegaverse_alpha_gender
+        }
+    }
+}
+
+# scope: char, suppression missing or broken
+omegaverse_pregnancy_suppression_broken_trigger = {
+    omegaverse_needs_pregnancy_suppression_trigger = yes
+    OR = {
+        NOT = { has_character_modifier = omegaverse_pregnancy_suppression }
+        is_pregnant = yes
+    }
+}
+
+
+# ======================================
+# CONCEPTION ROLL CAN CONTINUE
+# ======================================
+# scope: char
+# not pregnant n still has unchecked sex memories
+# same filter as 0010 so the loop always ends
+omegaverse_can_roll_next_sex_memory_trigger = {
+    is_pregnant = no
+    NOT = { has_trait = omegaverse_carrying_child }
+    NOT = { has_character_flag = omegaverse_pregnancy_pending }
+    any_memory = {
+        has_memory_type = had_sex
+        NOT = { has_variable = omegaverse_conception_checked }
+        any_memory_participant = { this != root }
+    }
+}
+
+# ======================================
+# COULD BE THE SIRE
+# ======================================
+# scope: char
+# can_sire by body only (no age/infertile check)
+# spouse who cant even in theory -> affair is obvious
+omegaverse_could_be_sire_trigger = {
+    OR = {
+        has_trait_with_flag = omegaverse_can_sire
+        AND = {
+            is_male = yes
+            OR = {
+                has_trait_with_flag = omegaverse_can_sire_if_male_beta
+                NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+            }
+        }
+    }
+}
+
+# ======================================
+# MATRILINEAL MARRIAGE
+# ======================================
+# scope: char
+# only a real matrilineal marriage, not one the
+# engine just guesses bc theres no man (two women)
+omegaverse_is_matrilineal_marriage_trigger = {
+    is_married = yes
+    matrilinear_marriage = yes
+    patrilinear_marriage = no
+}

@@ -1,6 +1,5 @@
 # Omegaverse for Crusader Kings III
 
-
 ***Who doesn't want mpreg in their medieval dynasty simulator?!***
 
 ---
@@ -17,8 +16,10 @@ The mod is designed to integrate with CK3's existing mechanics while keeping cha
 
 - [Features](#features)
 - [Installation](#installation)
+- [Load Order](#load-order)
 - [Saves](#saves)
 - [Compatibility](#compatibility)
+- [Debug Tools](#debug-tools)
 - [Genetics and Inheritance](#genetics-and-inheritance)
 - [Roadmap](#roadmap)
 - [Feedback and Contributions](#feedback-and-contributions)
@@ -39,6 +40,8 @@ Secondary genders influence reproductive capabilities, fertility, inheritance an
 
 Existing characters receive their secondary genders during initialization, while children born throughout the campaign inherit their genetics from their biological parents.
 
+Female Alphas and male Omegas follow Omegaverse biology. Male Omegas are clean shaven.
+
 ### Hidden Genetics and Manifestation
 
 A child's secondary gender remains hidden until adolescence.
@@ -48,6 +51,10 @@ A child's secondary gender remains hidden until adolescence.
 
 Players may receive manifestation events concerning their own character or their children.
 
+### Scents
+
+Alphas and Omegas carry a personal scent. It is shown in their trait description and grows stronger or fainter with their subtype. At the start of a cycle their scent can catch the attention of others.
+
 ### Pregnancy and Birth
 
 The custom pregnancy system extends CK3's reproductive mechanics beyond the limitations of vanilla pregnancies.
@@ -55,14 +62,34 @@ The custom pregnancy system extends CK3's reproductive mechanics beyond the limi
 Depending on their secondary gender, eligible characters may carry or sire children independently of their primary gender.
 
 - Male pregnancy and female sires
-- Custom conception and pregnancy mechanics
+- Every encounter gets its own conception roll, oldest first, until one leads to a pregnancy
+- Courtiers can get pregnant too, not only rulers
+- Pregnancy news depends on who the sire is (spouse, mate, fated, lover, family or stranger)
 - Pregnancy loss and complications
-- Custom birth events
-- Biological parentage tracking
-- Congenital trait inheritance (intellect, beauty and physique)
-- Dynastic and house assignment
+- Twins with vanilla chances, both can be named at birth
+- Congenital traits are inherited with vanilla chances (all genetic traits, recessive ones included)
 
 Pregnancies involving a female bearer and a male sire continue to be handled through CK3's vanilla pregnancy system.
+
+### Parentage
+
+The mod keeps its own family lists (parents, children, grandparents, siblings). They are the main source for who belongs to whom. The vanilla mother and father slots are used as well so heirs plus vanilla events keep working.
+
+- The bearer always gets a vanilla parent slot, the sire gets the other one if their sexes differ
+- Same sex parents: the child gets claims on the sires titles instead
+- Sires get a birth event and can name the child
+- Newborns join the court of the bearer if they rule, else the sires court, else the court their parents live in
+- Houses follow vanilla: patrilineal marriages follow the sire, matrilineal ones the bearer
+
+### Secrets and Bastards
+
+Bastards work like vanilla, with the bearer in the role of the mother and the sire in the role of the real father.
+
+- A married bearer who is pregnant by someone else can confess or hide it
+- Confessing makes a known bastard, just like vanilla
+- Hiding it keeps the spouse as presumed parent with a secret on the bearer
+- A spouse who could never have sired the child (for example two Omegas) means a known bastard from the start
+- Exposed secrets (vanilla or Omegaverse) swap the family lists to the real sire right away
 
 ### Heats and Ruts
 
@@ -72,19 +99,42 @@ Each cycle progresses through several stages: Start, Peak, Ebb and End/Recovery.
 
 The current cycle stage is reflected in the character's trait description. Cycles also influence fertility and the chances of conception.
 
+### Mates
+
+Alphas and Omegas can bond as mates. A mate bond gives a strong opinion bonus plus a fertility boost.
+
+- One mate for life: once bonded you cannot claim another
+- Only death or fate ends a mate bond, it cannot be broken
+- **Claim as Mate** is a personal scheme: spouses, lovers, friends and fated partners agree fast, strangers take time
+- Events along the way can improve your odds
+- At the end the claimer can seal the bond or back out
+- A sealed bond ends with the pair laying together
+
+### Fated Mates
+
+Some Alphas and Omegas are destined for each other. Fated pairs can find each other at any time, even if one of them already has a mate.
+
+- When both accept, they become mates right away
+- If one already has a mate they must choose: **Fate or Loyalty**
+- A loyal choice leaves the fated bond unclaimed, it can still be claimed later through Claim as Mate
+- A mate cast aside for a fated partner is hurt badly (heavy opinion loss, major stress plus a lasting modifier)
+- The tooltip warns you before you cast a mate aside
+
 ### Cycle Induction Scheme
 
 Characters can initiate an intrigue-based scheme to induce a heat or rut in an eligible adult Alpha or Omega.
 
-The outcome is influenced by the participants' traits, genetic subtypes, intrigue skill, and relationships.
+The outcome is influenced by the participants' traits, genetic subtypes, intrigue skill and relationships. The scheme takes up to a year but goes faster between characters who get along or are mates.
 
-Following successful induction, the player may invite the target to spend the night together, offer assistance, or leave them alone.
+Following successful induction, the player may invite the target to spend the night together, offer assistance or leave them alone.
 
-### Character Window Integration
+### Character Window and Tooltips
 
 The character window supports custom biological parentage.
 
-The **Parents** section displays Omegaverse parents when available and falls back to CK3's vanilla parent display for other characters.
+- **Parents, Grandparents, Children and Siblings** show the Omegaverse family, even for the dead, with vanilla as fallback
+- A **Mate** row sits next to Friends, a **Fated Mate** row shows while the fated bond is unclaimed
+- Character tooltips add Omegaverse relations to the vanilla relation line (for example "Your Courtier, Son")
 
 This allows children with same-sex biological parents to display their parentage directly in the character window.
 
@@ -114,9 +164,17 @@ Ensure that the mod descriptor points to the correct installation directory, the
 
 ---
 
+## Load Order
+
+Place Omegaverse below most other mods in your playset.
+
+Omegaverse replaces `gui/window_character.gui` plus `gui/shared/cooltip.gui`. If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows and the relation tooltips.
+
+---
+
 ## Saves
 
-Omegaverse supports initialization in existing campaigns! 
+Omegaverse supports initialization in existing campaigns!
 
 ### Starting a New Campaign
 
@@ -124,13 +182,19 @@ The mod initializes automatically when starting a new campaign. No additional se
 
 ### Adding Omegaverse to an Existing Campaign
 
-1. Enable Omegaverse in your playset
-2. Load your existing campaign
-3. Open the Decisions menu
-4. Select **Update Omegaverse**
-5. Confirm the decision to initialize the mod
+Load your campaign with Omegaverse enabled. The mod sets itself up within the first month. A welcome popup shows once it is done.
+
+If you do not want to wait:
+
+1. Open the Decisions menu
+2. Select **Update Omegaverse**
+3. Confirm the decision
 
 Existing characters without secondary genders will receive their genetics, allowing the Omegaverse mechanics to function without starting a new campaign.
+
+### Upgrading from 1.1.x
+
+Saves from 1.1.x update to 2.0.0 the same way, by themselves within a month or right away through the decision. Family lists, scents, pregnancy fixes plus the new parentage rules are applied to everyone already in the world.
 
 ---
 
@@ -138,11 +202,24 @@ Existing characters without secondary genders will receive their genetics, allow
 
 Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
 
-Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
-
-Mods that replace `gui/window_character.gui` may require a compatibility patch to display Omegaverse parents correctly.
+Mods that replace `gui/window_character.gui` or `gui/shared/cooltip.gui` may require a compatibility patch (see [Load Order](#load-order)).
 
 Mods that significantly alter pregnancy, birth, genetics, family relationships or character creation may also require compatibility adjustments.
+
+The dynasty tree is built by the game itself. It can only show parents who hold a vanilla parent slot, so a sire without a slot does not appear there. The character window shows them.
+
+---
+
+## Debug Tools
+
+Start the game with the `-debug_mode` launch option. A **Omegaverse Debug** interaction then appears on characters. It shows the characters genetics, cycle, pregnancy, family, mate bonds plus secrets and lets you:
+
+- Change secondary gender, subtype or cycle
+- Force a pregnancy, twins on the next birth, other pregnancy outcomes or a birth right now
+- Force a fated bond or a mate bond, remove mates or finish a Claim as Mate scheme
+- Rebuild the family lists of a character
+
+The debug tools are hidden outside debug mode.
 
 ---
 
@@ -205,17 +282,17 @@ Genetic subtypes are inherited separately from secondary genders.
 
 ### Congenital Trait Inheritance
 
-The custom birth system also handles the inheritance of congenital traits, including:
+The custom birth system inherits congenital traits with the same chances as vanilla, including:
 
-- Intellect
-- Beauty
-- Physique
+- Intellect, beauty and physique
+- Every other genetic trait, recessive ones included
+- Twins use the vanilla twin chances
 
 ---
 
 ## Roadmap
 
-- [ ] Functional bastard and legitimacy system
+- [x] Functional bastard and legitimacy system
 - [ ] Pregnancy belly support for custom pregnancies
 - [ ] Additional pregnancy and birth events
 - [ ] Additional heat and rut events
@@ -227,6 +304,7 @@ The custom birth system also handles the inheritance of congenital traits, inclu
 The roadmap is subject to change as development progresses.
 
 ---
+
 ## Feedback and Contributions
 
 This is my first ever mod and I'm continuing to learn and improve it as development progresses!
@@ -253,6 +331,48 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 ---
 
 ## Changelog
+
+### Version 2.0.0
+
+**Births and Parentage**
+- sires are real parents (vanilla parentage, heirs)
+- sires get a birth event and can name the child
+- newborns join the right court instead of wandering
+- houses like vanilla: patrilineal follows the sire, matrilineal the bearer
+- same sex parents: the child gets claims on the sires titles
+- courtiers can get pregnant too, not only rulers
+
+**Secrets and Bastards**
+- bastards and secret bastards work like vanilla
+- confess or hide a child by another, your spouse reacts
+- confessing makes a known bastard like vanilla
+- a spouse who could never have sired the child means a known bastard
+- exposed secrets show the real sire right away
+
+**Pregnancy and Twins**
+- pregnancy news depends on who the sire is
+- every encounter gets its own conception roll, oldest first
+- twins, both can be named at birth
+- children inherit traits with vanilla chances
+
+**Mates and Fated**
+- scents for alphas and omegas
+- fated mates
+- one mate for life, only death or fate ends the bond
+- Claim as Mate scheme with events, seal the bond or back out at the end
+- Fate or Loyalty when your fated shows up while you have a mate
+- a mate cast aside for a fated is hurt badly
+- Induce Cycle takes up to a year, faster if you get along
+
+**Interface**
+- family tab shows omegaverse parents, grandparents, children and siblings, even for the dead
+- Mate row next to friends, Fated row while unclaimed
+- tooltips show omegaverse relations in the vanilla line
+- male omegas are clean shaven
+
+**Saves**
+- old saves update by themselves within a month
+- less yearly bloat
 
 ### Version 1.1.1
 

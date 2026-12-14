@@ -8,7 +8,9 @@
 # 0012 - pregnancy becomes apparent
 # 1001 - bearer: pregnant notif
 # 1002 - sire: partner is pregnant
+# 1003 - spouse: partner pregnant, maybe by another
 # 2101 - pregnancy ends prematurely
+# 2102 - sire/spouse: pregnancy ended prematurely
 # ==========================================
 # SCOPES
 #
@@ -25,7 +27,6 @@
 # var:omegaverse_bearer
 # var:omegaverse_sire
 # var:omegaverse_conception_date
-# var:omegaverse_pregnancy_start
 # var:omegaverse_pregnancy_chance
 # var:omegaverse_child
 # ==========================================
@@ -40,8 +41,9 @@
 #
 # checks char memory for all
 # sex encounters in the last 30 days
-# goes through them, checks omegaverse
+# goes through them oldest first, checks omegaverse
 # compatibility and attempts conception
+# no conception -> next memory, until one hits or none left
 # ==========================================
 omegaverse_pregnancy.0010 = {
     type = character_event
@@ -53,17 +55,34 @@ omegaverse_pregnancy.0010 = {
         clear_saved_scope = omegaverse_conception_bearer
         clear_saved_scope = omegaverse_conception_sire
 
+        # first pulse: mark all old memories as checked,
+        # so only new ones count (date math isnt allowed
+        # in triggers, this replaces the 30 day check)
+        if = {
+            limit = {
+                NOT = { has_character_flag = omegaverse_sex_memories_primed }
+            }
+
+            every_memory = {
+                limit = { has_memory_type = had_sex }
+                set_variable = {
+                    name = omegaverse_conception_checked
+                    value = yes
+                }
+            }
+
+            add_character_flag = omegaverse_sex_memories_primed
+        }
+
+        # older than 30 days -> too late to conceive
+        omegaverse_expire_old_sex_memories_effect = yes
+
         ordered_memory = {
             limit = {
                 has_memory_type = had_sex
 
                 NOT = {
                     has_variable = omegaverse_conception_checked
-                }
-
-                memory_creation_date >= {
-                    value = current_date
-                    subtract = 30
                 }
 
                 any_memory_participant = {
@@ -147,6 +166,17 @@ omegaverse_pregnancy.0010 = {
                     id = omegaverse_pregnancy.0011
                 }
             }
+            # no custom roll for this one -> next memory
+            # vanilla pairs already rolled thru vanilla
+            else_if = {
+                limit = {
+                    omegaverse_can_roll_next_sex_memory_trigger = yes
+                }
+
+                trigger_event = {
+                    id = omegaverse_pregnancy.0010
+                }
+            }
         }
     }
 }
@@ -195,6 +225,9 @@ omegaverse_pregnancy.0011 = {
                     remove_character_flag = omegaverse_unborn_female
 
                     add_character_flag = omegaverse_pregnancy_pending
+
+                    # other partners from this window dont count anymore
+                    omegaverse_mark_sex_memories_checked_effect = yes
                     
                     set_variable = {
                         name = omegaverse_bearer
@@ -212,10 +245,10 @@ omegaverse_pregnancy.0011 = {
                         value = scope:omegaverse_conception_sex_memory.memory_creation_date
                     }
 
-                    # used by birth.2001 so a stale timer cant end a newer pregnancy
-                    set_variable = {
-                        name = omegaverse_pregnancy_start
-                        value = current_date
+
+                    add_character_flag = {
+                        flag = omegaverse_pregnancy_too_early
+                        days = 200
                     }
 
                     random_list = {
@@ -356,6 +389,21 @@ omegaverse_pregnancy.0011 = {
                 remove_variable = omegaverse_pregnancy_chance
             }
         }
+
+        # ==========================================
+        # NEXT MEMORY
+        # ==========================================
+        # no conception -> roll the next unchecked memory
+        # conception marks all bearer memories checked so it stops there
+        if = {
+            limit = {
+                omegaverse_can_roll_next_sex_memory_trigger = yes
+            }
+
+            trigger_event = {
+                id = omegaverse_pregnancy.0010
+            }
+        }
     }
 }
 
@@ -398,6 +446,30 @@ omegaverse_pregnancy.0012 = {
                 id = omegaverse_pregnancy.1002
             }
         }
+
+        # ai bearer cheated -> spouse hears about it, players pick in 1001
+        if = {
+            limit = {
+                is_ai = yes
+                is_married = yes
+                NOT = { is_spouse_of = var:omegaverse_sire }
+            }
+            var:omegaverse_sire = { save_scope_as = real_father }
+            random_list = {
+                30 = {
+                    add_adulterer_fornicator_trait_or_nothing_effect = yes
+                    every_spouse = {
+                        limit = { NOT = { this = scope:real_father } }
+                        add_opinion = {
+                            target = root
+                            modifier = unfaithful_spouse_exposed_opinion
+                        }
+                    }
+                    omegaverse_pregnancy_tell_spouse_effect = { CONFESSED = yes }
+                }
+                70 = { omegaverse_pregnancy_tell_spouse_effect = { CONFESSED = no } }
+            }
+        }
     }
 }
 
@@ -407,8 +479,102 @@ omegaverse_pregnancy.0012 = {
 omegaverse_pregnancy.1001 = {
     type = character_event
 
-    title = pregnancy.1001.t
-    desc = omegaverse_pregnancy.1001.d
+    # like vanilla pregnancy.1001 / 2001 / 2002
+    # bearer = mother, sire = real_father
+    title = {
+        first_valid = {
+            # married to the sire
+            triggered_desc = {
+                trigger = { is_spouse_of = scope:real_father }
+                desc = pregnancy.1001.t
+            }
+            # married to someone else
+            triggered_desc = {
+                trigger = { is_married = yes }
+                desc = omegaverse_pregnancy.1001.t.other
+            }
+            # mates, not married
+            triggered_desc = {
+                trigger = { omegaverse_pregnancy_sire_is_mate_trigger = yes }
+                desc = pregnancy.1001.t
+            }
+            desc = pregnancy.2001.t
+        }
+    }
+
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { is_spouse_of = scope:real_father }
+                desc = pregnancy.1001.d
+            }
+            # spouse cant be the sire -> no choice to make
+            triggered_desc = {
+                trigger = {
+                    is_married = yes
+                    NOT = { primary_spouse ?= { omegaverse_could_be_sire_trigger = yes } }
+                }
+                desc = {
+                    desc = pregnancy.2002.desc
+                    desc = omegaverse_pregnancy.1001.d.obvious
+                }
+            }
+            triggered_desc = {
+                trigger = { is_married = yes }
+                desc = pregnancy.2002.desc
+            }
+            triggered_desc = {
+                trigger = { has_relation_omegaverse_fated_mate = scope:real_father }
+                desc = omegaverse_pregnancy.1001.d.fated
+            }
+            triggered_desc = {
+                trigger = { has_relation_omegaverse_mate = scope:real_father }
+                desc = omegaverse_pregnancy.1001.d.mate
+            }
+            # family, incest line like vanilla pregnancy.6004
+            triggered_desc = {
+                trigger = { omegaverse_is_close_or_extended_family_of_trigger = { CHARACTER = scope:real_father } }
+                desc = {
+                    desc = omegaverse_pregnancy.1001.d.family
+                    first_valid = {
+                        triggered_desc = {
+                            trigger = {
+                                omegaverse_is_close_family_of_trigger = { CHARACTER = scope:real_father }
+                                OR = {
+                                    trait_is_criminal_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = root }
+                                    trait_is_shunned_in_rite_trigger = { TRAIT = trait:incestuous RITE = root.rite GENDER_CHARACTER = root }
+                                }
+                            }
+                            desc = pregnancy.6004.incest
+                        }
+                        desc = omegaverse_pregnancy.1001.d.family_end
+                    }
+                }
+            }
+            # lover, soulmate, friend etc
+            triggered_desc = {
+                trigger = {
+                    OR = {
+                        has_relation_lover = scope:real_father
+                        has_relation_soulmate = scope:real_father
+                        has_any_good_relationship_with_character_trigger = { CHARACTER = scope:real_father }
+                    }
+                }
+                desc = {
+                    desc = pregnancy.2001.opening
+                    first_valid = {
+                        triggered_desc = {
+                            trigger = { scope:real_father = { is_married = yes } }
+                            desc = pregnancy.2001.father_is_married
+                        }
+                        desc = pregnancy.2001.father_is_unmarried
+                    }
+                }
+            }
+            # barely know them
+            desc = omegaverse_pregnancy.1001.d.stranger
+        }
+    }
 
     theme = pregnancy
     override_background = { reference = bedchamber }
@@ -418,20 +584,20 @@ omegaverse_pregnancy.1001 = {
         animation = war_over_tie
     }
 
-    # right_portrait = {
-    #    character = var:omegaverse_sire
-#
-#        triggered_animation = {
-#            trigger = {
-#                has_any_bad_relationship_with_character_trigger = {
-#                    CHARACTER = root
-#                }
- #           }
-  #          animation = stress
-   #     }
+    right_portrait = {
+        character = scope:real_father
 
-    #    animation = happiness
-    # }
+        triggered_animation = {
+            trigger = {
+                has_any_bad_relationship_with_character_trigger = {
+                    CHARACTER = root
+                }
+            }
+            animation = stress
+        }
+
+        animation = happiness
+    }
 
     trigger = {
         has_trait = omegaverse_carrying_child
@@ -440,10 +606,242 @@ omegaverse_pregnancy.1001 = {
 
     immediate = {
         play_music_cue = "mx_cue_succession"
+
+        # vanilla loc keys use these
+        var:omegaverse_sire = { save_scope_as = real_father }
+        if = {
+            limit = { exists = primary_spouse }
+            primary_spouse = { save_scope_as = spouse }
+        }
     }
 
     option = {
-        name = pregnancy.1001.a
+        name = {
+            trigger = {
+                OR = {
+                    is_spouse_of = scope:real_father
+                    omegaverse_pregnancy_sire_is_mate_trigger = yes
+                }
+            }
+            text = pregnancy.1001.a
+        }
+        name = {
+            trigger = {
+                is_married = no
+                NOT = { omegaverse_pregnancy_sire_is_mate_trigger = yes }
+            }
+            text = omegaverse_pregnancy.1001.a.wedlock
+        }
+        trigger = {
+            OR = {
+                is_married = no
+                is_spouse_of = scope:real_father
+            }
+        }
+    }
+
+    # married to someone else, like vanilla 2002
+    option = {
+        name = pregnancy.2002.a
+        trigger = {
+            is_married = yes
+            NOT = { is_spouse_of = scope:real_father }
+            primary_spouse ?= { omegaverse_could_be_sire_trigger = yes }
+        }
+        # like vanilla 2002 confess
+        custom_tooltip = bastardy_pregnancy_announcement_tooltip
+        # known bastard, like vanilla. omegaverse lists show the real sire
+        custom_tooltip = omegaverse_pregnancy.1001.confess.tt
+        add_adulterer_fornicator_trait_or_nothing_effect = yes
+        every_spouse = {
+            limit = { NOT = { this = scope:real_father } }
+            add_opinion = {
+                target = root
+                modifier = unfaithful_spouse_exposed_opinion
+            }
+        }
+        stress_impact = {
+            deceitful = minor_stress_impact_gain
+        }
+        omegaverse_pregnancy_tell_spouse_effect = { CONFESSED = yes }
+    }
+
+    option = {
+        name = pregnancy.2002.c
+        flavor = pregnancy.2002.c.tt
+        trigger = {
+            is_married = yes
+            NOT = { is_spouse_of = scope:real_father }
+            primary_spouse ?= { omegaverse_could_be_sire_trigger = yes }
+        }
+        # omegaverse lists show the spouse while its hidden
+        custom_tooltip = omegaverse_pregnancy.1001.secret.tt
+        stress_impact = {
+            honest = medium_stress_impact_gain
+        }
+        omegaverse_pregnancy_tell_spouse_effect = { CONFESSED = no }
+    }
+
+    # ==========================================
+    # SPOUSE CANT BE THE SIRE
+    # ==========================================
+    # nothing to hide, one option w the info
+    # spouse finds out in 1003 (cant_be_mine) n takes the hit there
+    option = {
+        name = omegaverse_pregnancy.1001.a.obvious
+        trigger = {
+            is_married = yes
+            NOT = { is_spouse_of = scope:real_father }
+            NOT = { primary_spouse ?= { omegaverse_could_be_sire_trigger = yes } }
+        }
+        custom_tooltip = omegaverse_pregnancy.1001.obvious.tt
+        custom_tooltip = omegaverse_pregnancy.1001.confess.tt
+        add_adulterer_fornicator_trait_or_nothing_effect = yes
+        omegaverse_pregnancy_tell_spouse_effect = { CONFESSED = no }
+    }
+}
+
+# ==========================================
+# SPOUSE: PARTNER IS PREGNANT
+#
+# root = spouse of the bearer
+# scope:omegaverse_bearer, scope:real_father
+# scope:omegaverse_confessed (yes/no)
+# spouse cant sire w the bearer -> knows anyway
+# else 25% suspicion, like vanilla 3001
+# ==========================================
+omegaverse_pregnancy.1003 = {
+    type = character_event
+    title = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_spouse_knows = yes }
+                desc = omegaverse_pregnancy.1003.t.known
+            }
+            triggered_desc = {
+                trigger = { exists = scope:omegaverse_spouse_suspects }
+                desc = pregnancy.3001.t
+            }
+            desc = pregnancy.1002.t
+        }
+    }
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_confessed = yes }
+                desc = omegaverse_pregnancy.1003.d.confessed
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_spouse_knows = yes }
+                desc = omegaverse_pregnancy.1003.d.cant_be_mine
+            }
+            triggered_desc = {
+                trigger = { exists = scope:omegaverse_spouse_suspects }
+                desc = omegaverse_pregnancy.1003.d.suspects
+            }
+            desc = omegaverse_pregnancy.1003.d.mine
+        }
+    }
+    theme = pregnancy
+    override_background = { reference = bedchamber }
+
+    left_portrait = {
+        character = scope:omegaverse_bearer
+        triggered_animation = {
+            trigger = { scope:omegaverse_spouse_knows = yes }
+            animation = worry
+        }
+        animation = happiness
+    }
+    right_portrait = {
+        character = root
+        triggered_animation = {
+            trigger = { scope:omegaverse_spouse_knows = yes }
+            animation = anger
+        }
+        triggered_animation = {
+            trigger = { exists = scope:omegaverse_spouse_suspects }
+            animation = thinking
+        }
+        animation = happiness
+    }
+    lower_center_portrait = {
+        trigger = { scope:omegaverse_spouse_knows = yes }
+        character = scope:real_father
+    }
+
+    trigger = {
+        is_alive = yes
+        exists = scope:omegaverse_bearer
+        scope:omegaverse_bearer = { has_trait = omegaverse_carrying_child }
+    }
+
+    immediate = {
+        # cant be mine -> knows
+        if = {
+            limit = {
+                scope:omegaverse_confessed = no
+                omegaverse_could_be_sire_trigger = no
+            }
+            save_scope_value_as = { name = omegaverse_spouse_knows value = yes }
+        }
+        else_if = {
+            limit = { scope:omegaverse_confessed = yes }
+            save_scope_value_as = { name = omegaverse_spouse_knows value = yes }
+        }
+        else = {
+            save_scope_value_as = { name = omegaverse_spouse_knows value = no }
+            random = {
+                chance = 25
+                save_scope_value_as = { name = omegaverse_spouse_suspects value = yes }
+            }
+        }
+    }
+
+    # known betrayal
+    option = {
+        name = omegaverse_pregnancy.1003.a.angry
+        trigger = { scope:omegaverse_spouse_knows = yes }
+        # confessed -> known bastard, lists show the real sire
+        if = {
+            limit = {
+                OR = {
+                    scope:omegaverse_confessed = yes
+                    # cant be mine -> cant be hidden either
+                    omegaverse_could_be_sire_trigger = no
+                }
+            }
+            custom_tooltip = omegaverse_pregnancy.1003.a.angry.tt
+        }
+        # confessed -> bearer already took the hit
+        if = {
+            limit = { scope:omegaverse_confessed = no }
+            add_opinion = {
+                target = scope:omegaverse_bearer
+                modifier = unfaithful_spouse_exposed_opinion
+            }
+        }
+        stress_impact = {
+            vengeful = minor_stress_impact_gain
+            wrathful = minor_stress_impact_gain
+        }
+    }
+    # suspicion, like vanilla 3001
+    option = {
+        name = pregnancy.3001.b
+        trigger = { exists = scope:omegaverse_spouse_suspects }
+        stress_impact = {
+            paranoid = minor_stress_impact_gain
+        }
+    }
+
+    # thinks its theirs
+    option = {
+        name = pregnancy.1002.a
+        trigger = {
+            scope:omegaverse_spouse_knows = no
+            NOT = { exists = scope:omegaverse_spouse_suspects }
+        }
     }
 }
 
@@ -501,8 +899,6 @@ omegaverse_pregnancy.1002 = {
 
 # ==========================================
 # PREMATURE BIRTH
-#
-# WIP: tell sire
 # ==========================================
 omegaverse_pregnancy.2101 = {
     type = character_event
@@ -537,6 +933,18 @@ omegaverse_pregnancy.2101 = {
     }
 
     immediate = {
+        save_scope_as = mother
+
+        if = {
+            limit = { exists = primary_partner }
+            primary_partner = { save_scope_as = spouse }
+        }
+
+        if = {
+            limit = { exists = var:omegaverse_sire }
+            var:omegaverse_sire = { save_scope_as = omegaverse_sire }
+        }
+
         create_character_memory = {
             type = child_premature
             participants = { mother = root }
@@ -547,7 +955,49 @@ omegaverse_pregnancy.2101 = {
 
     option = {
         name = pregnancy.2101.a
- 
-        # TODO: Tell sire
+
+        # tell spouse, like vanilla
+        if = {
+            limit = { exists = scope:spouse }
+            scope:spouse = { trigger_event = omegaverse_pregnancy.2102 }
+        }
+
+        # tell sire if they arent the spouse
+        if = {
+            limit = {
+                exists = scope:omegaverse_sire
+                scope:omegaverse_sire = { is_alive = yes }
+                NOT = { scope:spouse ?= scope:omegaverse_sire }
+            }
+            scope:omegaverse_sire = { trigger_event = omegaverse_pregnancy.2102 }
+        }
+    }
+}
+
+# ==========================================
+# PREMATURE BIRTH - SIRE/SPOUSE
+#
+# copy of vanilla pregnancy.2102
+# ==========================================
+omegaverse_pregnancy.2102 = {
+    type = character_event
+    title = pregnancy.2101.t
+    desc = pregnancy.2102.desc
+    theme = pregnancy
+
+    right_portrait = {
+        character = scope:mother
+        animation = personality_cynical
+    }
+
+    immediate = {
+        create_character_memory = {
+            type = child_premature
+            participants = { mother = scope:mother }
+        }
+    }
+
+    option = {
+        name = pregnancy.2102.a
     }
 }

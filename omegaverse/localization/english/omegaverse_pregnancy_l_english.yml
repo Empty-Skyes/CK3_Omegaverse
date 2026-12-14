@@ -1,3 +1,40 @@
 ﻿l_english:
  omegaverse_pregnancy.1001.d:0 "A child is growing in my womb."
+ omegaverse_pregnancy.1001.t.other:0 "By Another"
+ omegaverse_pregnancy.1001.d.mate:0 "A child is growing in me. [real_father.GetFirstName] marked me as [real_father.GetHerHis] mate and now [real_father.GetSheHe] has given me a child too. We are not wed, but the bond between us is stronger than any vow."
+ omegaverse_pregnancy.1001.d.fated:0 "A child is growing in me. I felt it before any sign showed, the bond with [real_father.GetFirstName] humming louder than ever. Fate brought us together and now it has given us a child."
+ omegaverse_pregnancy.1001.d.stranger:0 "I have agonized over it and the signs are clear. I am with child!\n\nThe father is [real_father.Custom2('MyCharacterIntroductionNoComma', ROOT.Char)], someone I barely know. Without the bonds of marriage, what will people say of my child?"
+ omegaverse_pregnancy.1001.d.family:0 "I have agonized over it and the signs are clear. I am with child!\n\nThe father is [real_father.GetTitledFirstName], my own blood."
+ omegaverse_pregnancy.1001.d.family_end:0 " Without the bonds of marriage, what will people say of my child?"
+ omegaverse_pregnancy.1001.a.other:0 "This will be difficult to explain..."
+ omegaverse_pregnancy.1001.a.wedlock:0 "What is done is done."
+ omegaverse_pregnancy.1001.d.obvious:0 "\n\nYet there is no lie to tell. [spouse.GetFirstName] cannot have given me this child. [spouse.GetSheHe|U] will know the truth the moment [spouse.GetSheHe] hears of it."
+ omegaverse_pregnancy.1001.a.obvious:0 "There is no hiding this..."
+ omegaverse_pregnancy.1001.obvious.tt:0 "[spouse.GetFirstName] cannot be the parent"
+ omegaverse_pregnancy.1001.confess.tt:0 "The child will be born a known bastard with [real_father.GetFirstName] listed as its parent"
+ omegaverse_pregnancy.1001.secret.tt:0 "[spouse.GetFirstName] will be listed as the child's parent while the truth stays hidden"
+
+ omegaverse_pregnancy.1003.t.known:0 "Betrayed"
+ omegaverse_pregnancy.1003.d.confessed:0 "[omegaverse_bearer.GetFirstName] came to me with tears in [omegaverse_bearer.GetHerHis] eyes. [omegaverse_bearer.GetSheHe|U] is with child and it is not mine.\n\n[omegaverse_bearer.GetSheHe|U] has confessed that [real_father.Custom2('MyCharacterIntroduction', ROOT.Char)] is the father."
+ omegaverse_pregnancy.1003.d.cant_be_mine:0 "[omegaverse_bearer.GetFirstName] is with child. [omegaverse_bearer.GetSheHe|U] has said nothing about the father, but there is no need. We both know it cannot be mine."
+ omegaverse_pregnancy.1003.d.suspects:0 "[omegaverse_bearer.GetFirstName] is with child and [omegaverse_bearer.GetSheHe] says it is mine. Yet something about [omegaverse_bearer.GetHerHis] scent has changed and the timing does not sit right with me..."
+ omegaverse_pregnancy.1003.d.mine:0 "Fate smiles upon me! My [omegaverse_bearer.Custom2('RelationToMe', ROOT.Char)], [omegaverse_bearer.GetTitledFirstNameNoTooltip], is bearing my child!"
+ omegaverse_pregnancy.1003.a.angry:0 "How could you!"
+ omegaverse_pregnancy.1003.a.angry.tt:0 "The child will be born a known bastard with [real_father.GetFirstName] listed as its parent"
  omegaverse_pregnancy.1002.d:0 "Fate smiles upon me! [omegaverse_bearer.GetFirstName] is bearing my child!"
+
+ # ==========================================
+ # PREGNANCY SUPPRESSION
+ # ==========================================
+ omegaverse_pregnancy_suppression:0 "Omegaverse Biology"
+ omegaverse_pregnancy_suppression_desc:0 "Conception for this character follows the rules of their secondary gender."
+
+ # hidden sire secret
+ omegaverse_secret_hidden_sire:0 "Hidden Sire"
+ omegaverse_secret_hidden_sire_desc:0 "[TARGET_CHARACTER.GetShortUIName] is almost certainly [TARGET_CHARACTER.MakeScope.Var('omegaverse_sire').Char.GetShortUINamePossessive] child, not [TARGET_CHARACTER.MakeScope.Var('omegaverse_presumed_parent').Char.GetShortUINamePossessive]"
+ omegaverse_secret_hidden_sire_tooltip_desc:0 "This character's true sire is hidden."
+ omegaverse_secret_hidden_sire_type_desc:0 "$omegaverse_secret_hidden_sire_tooltip_desc$"
+ omegaverse_heritage_revealed_t:0 "Heritage Revealed"
+ omegaverse_heritage_revealed_sire_tt:0 "It is now known that [omegaverse_revealed_kid.GetShortUIName] is your child."
+ omegaverse_heritage_revealed_presumed_tt:0 "[omegaverse_revealed_kid.GetShortUIName] is not your child after all."
+ omegaverse_heritage_revealed_bearer_tt:0 "The truth about who sired [omegaverse_revealed_kid.GetShortUIName] is out."

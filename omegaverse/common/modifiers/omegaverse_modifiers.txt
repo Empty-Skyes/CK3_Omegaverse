@@ -1,4 +1,50 @@
-﻿omegaverse_pregnancy_suppression = {
+﻿# ==========================================
+# PREGNANCY SUPPRESSION
+#
+# male omegas n female alphas, vanilla
+# pregnancy is off bc omegaverse handles it
+# ==========================================
+omegaverse_pregnancy_suppression = {
+    icon = fertility_negative
     fertility = -10.0
     hide_effects = yes
+}
+
+# ==========================================
+# CLAIM MATE SCHEME
+# ==========================================
+# like vanilla befriend scheme modifiers
+omegaverse_claim_mate_scent_modifier = {
+    icon = intrigue_positive
+    scheme_success_chance = 10
+}
+
+omegaverse_claim_mate_gift_modifier = {
+    icon = intrigue_positive
+    scheme_success_chance = 10
+}
+
+omegaverse_claim_mate_patience_modifier = {
+    icon = intrigue_positive
+    scheme_success_chance = 15
+}
+
+omegaverse_claim_mate_eager_modifier = {
+    icon = intrigue_positive
+    scheme_phase_duration = medium_scheme_phase_duration_bonus_value
+}
+
+omegaverse_claim_mate_rebuffed_modifier = {
+    icon = intrigue_negative
+    scheme_success_chance = -10
+}
+
+# ==========================================
+# SEVERED MATE BOND
+# ==========================================
+# old mate cast aside for a fated (5 years)
+omegaverse_severed_bond_modifier = {
+    icon = stress_negative
+    stress_gain_mult = 0.25
+    diplomacy = -2
 }

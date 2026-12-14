@@ -7,6 +7,7 @@
  omegaverse_induce_cycle_interaction:0 "Induce Cycle"
  omegaverse_induce_cycle_interaction_desc:0 "Attempt to induce the natural secondary gender cycle of [recipient.GetShortUINameNoTooltip]."
  omegaverse_induce_cycle_desc:0 "Influence another character's natural secondary gender cycle."
+ omegaverse_induce_cycle_desc_general:0 "$omegaverse_induce_cycle$ is a [scheme|E] that aims to force the [scheme_target|E] into an early heat or rut. A successful scheme starts their cycle right away. It takes about a year, less if you are close to them."
  omegaverse_induce_cycle_success_desc:0 "The target enters an induced heat or rut."
  omegaverse_induce_cycle_invalid:0 "The target is no longer eligible for cycle induction."
 
@@ -14,7 +15,7 @@
  # SUCCESSFUL INDUCTION
  # ==========================================
  omegaverse_scheme.0002.t:0 "A Cycle Awakened"
- omegaverse_scheme.0002.d:0 "My efforts have finally borne fruit. \n\nThe familiar signs of an approaching cycle are unmistakable, and [target.GetFirstNamePossessive] natural rhythm has shifted sooner than expected. \n\nWhat I choose to do now is entirely up to me."
+ omegaverse_scheme.0002.d:0 "My efforts have finally borne fruit. \n\nThe familiar signs of an approaching cycle are unmistakable and [target.GetFirstNamePossessive] natural rhythm has shifted sooner than expected. \n\nWhat I choose to do now is entirely up to me."
  omegaverse_scheme.0002.a:0 "Perhaps we could spend the night together."
  omegaverse_scheme.0002.b:0 "I should offer my assistance."
  omegaverse_scheme.0002.c:0 "My work here is done."

@@ -36,7 +36,6 @@
         }
     }
 
-    ai_potential = {
-        always = no
-    }
+    # no ai_frequency -> ai never uses it
+    # (ai_potential w/o frequency only logged an error)
 }

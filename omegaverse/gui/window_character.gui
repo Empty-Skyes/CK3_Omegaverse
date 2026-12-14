@@ -2325,9 +2325,51 @@ window = {
 							# OMEGAVERSE END
 							############################
 
+							# OMEGAVERSE_GRANDPARENTS
+							vbox_character_row_item = {
+								name = "omegaverse_grandparents"
+								visible = "[And(Not(Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' ))), Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents'))))]"
+								layoutpolicy_vertical = expanding
+
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')]"
+								}
+
+								blockoverride "header_text" {
+									text = "GRANDPARENTS"
+								}
+
+								blockoverride "expand_button" {}
+
+								blockoverride "gridbox" {
+									fixedgridbox = {
+										flipdirection = yes
+										addcolumn = 85
+										addrow = 90
+										datamodel_wrap = 7
+										datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')]"
+
+										item = {
+											portrait_head_small = {
+												datacontext = "[Scope.Char]"
+
+												blockoverride "portrait_button" {
+													using = tooltip_ne
+												}
+
+												blockoverride "glow_visible" {
+													visible = no
+												}
+											}
+										}
+									}
+								}
+							}
+
 							vbox_character_row_item = {
 								name = "grandparents"
-								visible = "[Not(Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' )))]"
+								# Only display regular grandparents if no omegaverse grandparents exist
+								visible = "[And(Not(Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' ))), IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')))]"
 								layoutpolicy_vertical = expanding
 
 								blockoverride "portrait_datamodel" {
@@ -2342,9 +2384,44 @@ window = {
 								blockoverride "expand_button" {}
 							}
 
+							# OMEGAVERSE_GRANDPARENTS (contracted)
+							vbox_character_row_item = {
+								name = "omegaverse_grandparents_contracted"
+								visible = "[And(Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' )), Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents'))))]"
+								layoutpolicy_vertical = expanding
+
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')]"
+								}
+
+								blockoverride "header_text" {
+									text = "GRANDPARENTS"
+								}
+
+								blockoverride "expand_button" {}
+
+								blockoverride "gridbox" {
+									overlappingitembox = {
+										size = { 170 90 }
+										datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')]"
+
+										item = {
+											portrait_head_small = {
+												datacontext = "[Scope.Char]"
+
+												blockoverride "portrait_button" {
+													using = tooltip_ne
+												}
+											}
+										}
+									}
+								}
+							}
+
 							vbox_character_row_item = {
 								name = "grandparents_contracted"
-								visible = "[Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' ))]"
+								# Only display regular grandparents if no omegaverse grandparents exist
+								visible = "[And(Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' )), IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')))]"
 								layoutpolicy_vertical = expanding
 
 								blockoverride "portrait_datamodel" {
@@ -2615,8 +2692,51 @@ window = {
 						maximumsize = { -1 110 }
 						scissor = yes
 
+						# OMEGAVERSE_CHILDREN
+						vbox_character_row_item = {
+							name = "omegaverse_children"
+							visible = "[Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')))]"
+
+							blockoverride "portrait_datamodel" {
+								datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')]"
+							}
+
+							blockoverride "header_text"
+							{
+								text = "CV_CHILDREN_HEADING"
+							}
+
+							blockoverride "remaining_items"
+							{
+								visible = "[GreaterThan_int32( GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')), '(int32)7' )]"
+								text = "[GetNumberAbove_int32( GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')), '(int32)7' )|=]"
+							}
+
+							blockoverride "expand_button_inside" {
+								visible = "[GreaterThan_int32( GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')), '(int32)7' )]"
+								onclick = "[CharacterWindow.ToggleExpandedRelation( 'children' )]"
+							}
+
+							blockoverride "portrait_head_widget" {
+								portrait_head_small = {
+									datacontext = "[Scope.Char]"
+
+									blockoverride "portrait_button"
+									{
+										using = tooltip_ne
+									}
+									blockoverride "glow_visible"
+									{
+										visible = no
+									}
+								}
+							}
+						}
+
+						# Only display regular children if no omegaverse children exist
 						vbox_character_row_item = {
 							name = "children"
+							visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children'))]"
 
 							blockoverride "portrait_datamodel" {
 								datamodel = "[CharacterWindow.GetChildren]"
@@ -2647,8 +2767,51 @@ window = {
 						maximumsize = { -1 110 }
 						scissor = yes
 
+# OMEGAVERSE_SIBLINGS
+						vbox_character_row_item = {
+							name = "omegaverse_siblings"
+							visible = "[Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')))]"
+
+							blockoverride "portrait_datamodel" {
+								datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')]"
+							}
+
+							blockoverride "header_text"
+							{
+								text = "CV_SIBLINGS_HEADING"
+							}
+
+							blockoverride "remaining_items"
+							{
+								visible = "[GreaterThan_int32( GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')), '(int32)7' )]"
+								text = "[GetNumberAbove_int32( GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')), '(int32)7' )|=]"
+							}
+
+							blockoverride "expand_button_inside" {
+								visible = "[GreaterThan_int32( GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')), '(int32)7' )]"
+								onclick = "[CharacterWindow.ToggleExpandedRelation( 'siblings' )]"
+							}
+
+							blockoverride "portrait_head_widget" {
+								portrait_head_small = {
+									datacontext = "[Scope.Char]"
+
+									blockoverride "portrait_button"
+									{
+										using = tooltip_ne
+									}
+									blockoverride "glow_visible"
+									{
+										visible = no
+									}
+								}
+							}
+						}
+
+						# Only display regular siblings if no omegaverse siblings exist
 						vbox_character_row_item = {
 							name = "siblings"
+							visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings'))]"
 
 							blockoverride "portrait_datamodel" {
 								datamodel = "[CharacterWindow.GetSiblings]"
@@ -2682,27 +2845,73 @@ window = {
 					size = { 100% 100% }
 
 					blockoverride "scrollbox_replace_vbox" {
-						vbox_character_row_item = {
-							name = "siblings"
-							margin_top = 10
-							spacing = 5
+						# Omegaverse: scrollwidget only takes one child
+						vbox = {
+							layoutpolicy_horizontal = expanding
 
+							# OMEGAVERSE_SIBLINGS (expanded)
+							vbox_character_row_item = {
+								name = "omegaverse_siblings"
+								visible = "[Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')))]"
+								margin_top = 10
+								spacing = 5
 
-							blockoverride "portrait_datamodel" {
-								datamodel = "[CharacterWindow.GetSiblings]"
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings')]"
+								}
+
+								blockoverride "header_text"
+								{
+									text = "CV_SIBLINGS_HEADING"
+								}
+
+								blockoverride "expand_button_inside" {
+									onclick = "[CharacterWindow.ToggleExpandedRelation( 'siblings' )]"
+									down = "[CharacterWindow.IsRelationExpanded( 'siblings' )]"
+								}
+
+								blockoverride "gridbox_slots" {}
+
+								blockoverride "portrait_head_widget" {
+									portrait_head_small = {
+										datacontext = "[Scope.Char]"
+
+										blockoverride "portrait_button"
+										{
+											using = tooltip_ne
+										}
+										blockoverride "glow_visible"
+										{
+											visible = no
+										}
+									}
+								}
 							}
 
-							blockoverride "header_text"
-							{
-								text = "CV_SIBLINGS_HEADING"
-							}
+							# Only display regular siblings if no omegaverse siblings exist
+							vbox_character_row_item = {
+								name = "siblings"
+								visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings'))]"
+								margin_top = 10
+								spacing = 5
 
-							blockoverride "expand_button_inside" {
-								onclick = "[CharacterWindow.ToggleExpandedRelation( 'siblings' )]"
-								down = "[CharacterWindow.IsRelationExpanded( 'siblings' )]"
-							}
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetSiblings]"
+								}
 
-							blockoverride "gridbox_slots" {}
+								blockoverride "header_text"
+								{
+									text = "CV_SIBLINGS_HEADING"
+								}
+
+								blockoverride "expand_button_inside" {
+									onclick = "[CharacterWindow.ToggleExpandedRelation( 'siblings' )]"
+									down = "[CharacterWindow.IsRelationExpanded( 'siblings' )]"
+								}
+
+								blockoverride "gridbox_slots" {}
+							}
+					
 						}
 					}
 				}
@@ -2714,26 +2923,73 @@ window = {
 					size = { 100% 100% }
 
 					blockoverride "scrollbox_replace_vbox" {
-						vbox_character_row_item = {
-							name = "children"
-							margin_top = 10
-							spacing = 5
+						# Omegaverse: scrollwidget only takes one child
+						vbox = {
+							layoutpolicy_horizontal = expanding
 
-							blockoverride "portrait_datamodel" {
-								datamodel = "[CharacterWindow.GetChildren]"
+							# OMEGAVERSE_CHILDREN (expanded)
+							vbox_character_row_item = {
+								name = "omegaverse_children"
+								visible = "[Not(IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')))]"
+								margin_top = 10
+								spacing = 5
+
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children')]"
+								}
+
+								blockoverride "header_text"
+								{
+									text = "CV_CHILDREN_HEADING"
+								}
+
+								blockoverride "expand_button_inside" {
+									onclick = "[CharacterWindow.ToggleExpandedRelation( 'children' )]"
+									down = "[CharacterWindow.IsRelationExpanded( 'children' )]"
+								}
+
+								blockoverride "gridbox_slots" {}
+
+								blockoverride "portrait_head_widget" {
+									portrait_head_small = {
+										datacontext = "[Scope.Char]"
+
+										blockoverride "portrait_button"
+										{
+											using = tooltip_ne
+										}
+										blockoverride "glow_visible"
+										{
+											visible = no
+										}
+									}
+								}
 							}
 
-							blockoverride "header_text"
-							{
-								text = "CV_CHILDREN_HEADING"
-							}
+							# Only display regular children if no omegaverse children exist
+							vbox_character_row_item = {
+								name = "children"
+								visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children'))]"
+								margin_top = 10
+								spacing = 5
 
-							blockoverride "expand_button_inside" {
-								onclick = "[CharacterWindow.ToggleExpandedRelation( 'children' )]"
-								down = "[CharacterWindow.IsRelationExpanded( 'children' )]"
-							}
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetChildren]"
+								}
 
-							blockoverride "gridbox_slots" {}
+								blockoverride "header_text"
+								{
+									text = "CV_CHILDREN_HEADING"
+								}
+
+								blockoverride "expand_button_inside" {
+									onclick = "[CharacterWindow.ToggleExpandedRelation( 'children' )]"
+									down = "[CharacterWindow.IsRelationExpanded( 'children' )]"
+								}
+
+								blockoverride "gridbox_slots" {}
+							}
+					
 						}
 					}
 				}
@@ -3162,10 +3418,47 @@ window = {
 						scissor = yes
 
 						hbox = {
+							# Code added by 'Omegaverse' mod
+							# FATED (only while unclaimed) + MATE, next to friends
+							vbox_character_row_item = {
+								name = "omegaverse_fated_mate"
+								visible = "[GetScriptedGui( 'omegaverse_show_fated_row' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End )]"
+								layoutpolicy_vertical = expanding
+
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_fated_mate' ) )]"
+								}
+
+								blockoverride "header_text"
+								{
+									text = "OMEGAVERSE_FATED_MATE_LABEL"
+								}
+
+								blockoverride "expand_button" {}
+							}
+							vbox_character_row_item = {
+								name = "omegaverse_mate"
+								visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_mate' ) ) ), '(int32)0' )]"
+								layoutpolicy_vertical = expanding
+
+								blockoverride "portrait_datamodel" {
+									datamodel = "[CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_mate' ) )]"
+								}
+
+								blockoverride "header_text"
+								{
+									text = "OMEGAVERSE_MATE_LABEL"
+								}
+
+								blockoverride "expand_button" {}
+							}
+							# OMEGAVERSE END
+
 							### FRIENDS 7 PORTRAITS
 							vbox_character_row_relationship_item = {
 								name = "friends"
-								visible = "[Not( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ) )]"
+								# omegaverse: also 4 slots when a mate or fated row shows
+								visible = "[And( Not( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ) ), Not( Or( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_mate' ) ) ), '(int32)0' ), GetScriptedGui( 'omegaverse_show_fated_row' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) ) ) )]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
 
@@ -3192,7 +3485,8 @@ window = {
 							### FRIENDS 4 PORTRAITS
 							vbox_character_row_relationship_item = {
 								name = "friends_with_disciples"
-								visible = "[GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' )]"
+								# omegaverse: also 4 slots when a mate or fated row shows
+								visible = "[Or( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ), Or( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_mate' ) ) ), '(int32)0' ), GetScriptedGui( 'omegaverse_show_fated_row' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) ) )]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
 

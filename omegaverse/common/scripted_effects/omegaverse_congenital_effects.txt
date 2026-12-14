@@ -1,553 +1,292 @@
 ﻿# ==========================================
 # TRAIT INHERITANCE
-# 
-# wip bc wtf are those % ???!!!111
+#
+# scope: newborn
+# needs scope:omegaverse_bearer, sire optional
+# create_character doesnt run vanillas genetics,
+# so this copies it w bearer + sire as parents
+# chances = vanilla defines (NCharacter):
+#   active   both 80, act+rec 50, one 25,
+#            rec+rec 10, one rec 2
+#   recessive (if active failed)
+#            both 150, act+rec 100, one 75,
+#            rec+rec 50, one rec 25
+# tiered (intellect etc): highest tier first,
+#   lower tiers of the other parent count as
+#   recessive, both active -> 50% one tier up
+#   (TRAIT_REINFORCEMENT_CHANCE)
+# not done: inbred/pure blooded (relatedness),
+#   vanillas small per tier reduction mults
 # ==========================================
 omegaverse_inherit_congenital_traits_effect = {
-    omegaverse_inherit_intellect_effect = yes
-    omegaverse_inherit_beauty_effect = yes
-    omegaverse_inherit_physique_effect = yes
+    omegaverse_inherit_tiered_trait_effect = { T1 = intellect_good_1 T2 = intellect_good_2 T3 = intellect_good_3 }
+    omegaverse_inherit_tiered_trait_effect = { T1 = intellect_bad_1 T2 = intellect_bad_2 T3 = intellect_bad_3 }
+    omegaverse_inherit_tiered_trait_effect = { T1 = beauty_good_1 T2 = beauty_good_2 T3 = beauty_good_3 }
+    omegaverse_inherit_tiered_trait_effect = { T1 = beauty_bad_1 T2 = beauty_bad_2 T3 = beauty_bad_3 }
+    omegaverse_inherit_tiered_trait_effect = { T1 = physique_good_1 T2 = physique_good_2 T3 = physique_good_3 }
+    omegaverse_inherit_tiered_trait_effect = { T1 = physique_bad_1 T2 = physique_bad_2 T3 = physique_bad_3 }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = fecund }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = infertile }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = clubfooted }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = hunchbacked }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = lisping }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = stuttering }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = dwarf }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = giant }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = spindly }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = scaly }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = albino }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = wheezing }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = bleeder }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = depressed_genetic }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = lunatic_genetic }
+    omegaverse_inherit_genetic_trait_effect = { TRAIT = possessed_genetic }
 }
 
 # ==========================================
-# INTELLECT
+# SINGLE TRAIT
+#
+# scope: newborn, TRAIT = genetic trait
 # ==========================================
-omegaverse_inherit_intellect_effect = {
+omegaverse_inherit_genetic_trait_effect = {
+    set_variable = { name = omegaverse_gen_a value = 0 }
+    set_variable = { name = omegaverse_gen_i value = 0 }
+
+    omegaverse_count_genetic_parent_effect = { PARENT = scope:omegaverse_bearer TRAIT = $TRAIT$ }
+    if = {
+        limit = { exists = scope:omegaverse_sire }
+        omegaverse_count_genetic_parent_effect = { PARENT = scope:omegaverse_sire TRAIT = $TRAIT$ }
+    }
+
     if = {
         limit = {
             OR = {
-                scope:omegaverse_bearer = { has_trait = intellect_good }
-                scope:omegaverse_sire = { has_trait = intellect_good }
+                var:omegaverse_gen_a > 0
+                var:omegaverse_gen_i > 0
             }
         }
-
-        # tier 3
-        set_variable = {
-            name = omegaverse_inheritance_chance
-            value = 0
-        }
-
-        if = {
-            limit = {
-                scope:omegaverse_bearer = { has_trait = intellect_good_3 }
-                scope:omegaverse_sire = { has_trait = intellect_good_3 }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 80 }
-        }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = intellect_good_3 }
-                    scope:omegaverse_sire = { has_trait = intellect_good_3 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 40 }
-        }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = intellect_good_2 }
-                    scope:omegaverse_sire = { has_trait = intellect_good_2 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 15 }
-        }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = intellect_good_1 }
-                    scope:omegaverse_sire = { has_trait = intellect_good_1 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 5 }
-        }
-
-        random = {
-            chance = var:omegaverse_inheritance_chance
-            add_trait = intellect_good_3
-        }
-
-        # tier 2
-        if = {
-            limit = { NOT = { has_trait = intellect_good_3 } }
-
-            set_variable = {
-                name = omegaverse_inheritance_chance
-                value = 0
-            }
-
-            if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_3 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_3 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    AND = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_2 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 60 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_2 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_1 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_1 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 10 }
-            }
-
-            random = {
-                chance = var:omegaverse_inheritance_chance
-                add_trait = intellect_good_2
-            }
-        }
-
-        # tier 1
-        if = {
-            limit = {
-                NOT = { has_trait = intellect_good_3 }
-                NOT = { has_trait = intellect_good_2 }
-            }
-
-            set_variable = {
-                name = omegaverse_inheritance_chance
-                value = 0
-            }
-
-            if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_3 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_3 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 15 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_2 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = intellect_good_1 }
-                        scope:omegaverse_sire = { has_trait = intellect_good_1 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 60 }
-            }
-
-            random = {
-                chance = var:omegaverse_inheritance_chance
-                add_trait = intellect_good_1
-            }
-        }
-
-        remove_variable = omegaverse_inheritance_chance
+        omegaverse_roll_genetic_trait_effect = { TRAIT = $TRAIT$ }
     }
 
-    # bad branch
-    else_if = {
-        limit = {
-            OR = {
-                scope:omegaverse_bearer = { has_trait = intellect_bad }
-                scope:omegaverse_sire = { has_trait = intellect_bad }
-            }
-        }
+    remove_variable = omegaverse_gen_a
+    remove_variable = omegaverse_gen_i
+}
 
-        random = {
-            chance = 20
-            add_trait = intellect_bad_3
-        }
-        else = {
-            random = {
-                chance = 25
-                add_trait = intellect_bad_2
-            }
-            else = {
-                random = {
-                    chance = 33
-                    add_trait = intellect_bad_1
-                }
-            }
-        }
+# scope: newborn
+omegaverse_count_genetic_parent_effect = {
+    if = {
+        limit = { $PARENT$ = { has_trait = $TRAIT$ } }
+        change_variable = { name = omegaverse_gen_a add = 1 }
+    }
+    else_if = {
+        limit = { $PARENT$ = { has_inactive_trait = $TRAIT$ } }
+        change_variable = { name = omegaverse_gen_i add = 1 }
     }
 }
 
-# ==========================================
-# BEAUTY
-# ==========================================
-omegaverse_inherit_beauty_effect = {
+# scope: newborn, needs var gen_a n gen_i
+# active roll, if that fails recessive roll
+omegaverse_roll_genetic_trait_effect = {
+    random = {
+        chance = omegaverse_genetic_active_chance
+        add_trait = $TRAIT$
+        add_character_flag = omegaverse_gen_rolled
+    }
     if = {
-        limit = {
-            OR = {
-                scope:omegaverse_bearer = { has_trait = beauty_good }
-                scope:omegaverse_sire = { has_trait = beauty_good }
-            }
-        }
-
-        # tier 3
-        set_variable = { name = omegaverse_inheritance_chance value = 0 }
-
-        if = {
-            limit = {
-                scope:omegaverse_bearer = { has_trait = beauty_good_3 }
-                scope:omegaverse_sire = { has_trait = beauty_good_3 }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 80 }
-        }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = beauty_good_3 }
-                    scope:omegaverse_sire = { has_trait = beauty_good_3 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 40 }
-        }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = beauty_good_2 }
-                    scope:omegaverse_sire = { has_trait = beauty_good_2 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 15 }
-        }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = beauty_good_1 }
-                    scope:omegaverse_sire = { has_trait = beauty_good_1 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 5 }
-        }
-
+        limit = { NOT = { has_character_flag = omegaverse_gen_rolled } }
         random = {
-            chance = var:omegaverse_inheritance_chance
-            add_trait = beauty_good_3
-        }
-
-        # tier 2
-        if = {
-            limit = { NOT = { has_trait = beauty_good_3 } }
-
-            set_variable = { name = omegaverse_inheritance_chance value = 0 }
-
-            if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_3 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_3 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    AND = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_2 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 60 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_2 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_1 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_1 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 10 }
-            }
-
-            random = {
-                chance = var:omegaverse_inheritance_chance
-                add_trait = beauty_good_2
-            }
-        }
-
-        # tier 1
-        if = {
-            limit = {
-                NOT = { has_trait = beauty_good_3 }
-                NOT = { has_trait = beauty_good_2 }
-            }
-
-            set_variable = { name = omegaverse_inheritance_chance value = 0 }
-
-            if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_3 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_3 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 15 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_2 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = beauty_good_1 }
-                        scope:omegaverse_sire = { has_trait = beauty_good_1 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 60 }
-            }
-
-            random = {
-                chance = var:omegaverse_inheritance_chance
-                add_trait = beauty_good_1
-            }
-        }
-
-        remove_variable = omegaverse_inheritance_chance
-    }
-
-    # bad branch
-    else_if = {
-        limit = {
-            OR = {
-                scope:omegaverse_bearer = { has_trait = beauty_bad }
-                scope:omegaverse_sire = { has_trait = beauty_bad }
-            }
-        }
-
-        random = {
-            chance = 20
-            add_trait = beauty_bad_3
-        }
-        else = {
-            random = {
-                chance = 25
-                add_trait = beauty_bad_2
-            }
-            else = {
-                random = {
-                    chance = 33
-                    add_trait = beauty_bad_1
-                }
-            }
+            chance = omegaverse_genetic_inactive_chance
+            add_trait = $TRAIT$
+            make_trait_inactive = $TRAIT$
         }
     }
+    remove_character_flag = omegaverse_gen_rolled
 }
 
 # ==========================================
-# PHYSIQUE
+# TIERED TRAIT
+#
+# scope: newborn, T1-T3 = the 3 tiers
+# per tier: higher tier of a parent = active,
+# lower tier or recessive = recessive
+# only tiers a parent actually has get rolled
 # ==========================================
-omegaverse_inherit_physique_effect = {
+omegaverse_inherit_tiered_trait_effect = {
+    # tier 3
     if = {
         limit = {
             OR = {
-                scope:omegaverse_bearer = { has_trait = physique_good }
-                scope:omegaverse_sire = { has_trait = physique_good }
+                scope:omegaverse_bearer = { OR = { has_trait = $T3$ has_inactive_trait = $T3$ } }
+                scope:omegaverse_sire ?= { OR = { has_trait = $T3$ has_inactive_trait = $T3$ } }
             }
         }
-
-        # tier 3
-        set_variable = { name = omegaverse_inheritance_chance value = 0 }
-
+        set_variable = { name = omegaverse_gen_a value = 0 }
+        set_variable = { name = omegaverse_gen_i value = 0 }
         if = {
-            limit = {
-                scope:omegaverse_bearer = { has_trait = physique_good_3 }
-                scope:omegaverse_sire = { has_trait = physique_good_3 }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 80 }
+            limit = { scope:omegaverse_bearer = { has_trait = $T3$ } }
+            change_variable = { name = omegaverse_gen_a add = 1 }
         }
         else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = physique_good_3 }
-                    scope:omegaverse_sire = { has_trait = physique_good_3 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 40 }
+            limit = { scope:omegaverse_bearer = { OR = { has_trait = $T2$ has_trait = $T1$ has_inactive_trait = $T3$ } } }
+            change_variable = { name = omegaverse_gen_i add = 1 }
+        }
+        if = {
+            limit = { scope:omegaverse_sire ?= { has_trait = $T3$ } }
+            change_variable = { name = omegaverse_gen_a add = 1 }
         }
         else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = physique_good_2 }
-                    scope:omegaverse_sire = { has_trait = physique_good_2 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 15 }
+            limit = { scope:omegaverse_sire ?= { OR = { has_trait = $T2$ has_trait = $T1$ has_inactive_trait = $T3$ } } }
+            change_variable = { name = omegaverse_gen_i add = 1 }
         }
-        else_if = {
-            limit = {
-                OR = {
-                    scope:omegaverse_bearer = { has_trait = physique_good_1 }
-                    scope:omegaverse_sire = { has_trait = physique_good_1 }
-                }
-            }
-            set_variable = { name = omegaverse_inheritance_chance value = 5 }
-        }
-
         random = {
-            chance = var:omegaverse_inheritance_chance
-            add_trait = physique_good_3
+            chance = omegaverse_genetic_active_chance
+            add_trait = $T3$
+            add_character_flag = omegaverse_gen_rolled
         }
-
-        # tier 2
         if = {
-            limit = { NOT = { has_trait = physique_good_3 } }
-
-            set_variable = { name = omegaverse_inheritance_chance value = 0 }
-
-            if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_3 }
-                        scope:omegaverse_sire = { has_trait = physique_good_3 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    AND = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_2 }
-                        scope:omegaverse_sire = { has_trait = physique_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 60 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_2 }
-                        scope:omegaverse_sire = { has_trait = physique_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_1 }
-                        scope:omegaverse_sire = { has_trait = physique_good_1 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 10 }
-            }
-
-            random = {
-                chance = var:omegaverse_inheritance_chance
-                add_trait = physique_good_2
-            }
+            limit = { NOT = { has_character_flag = omegaverse_gen_rolled } }
+            add_character_flag = omegaverse_gen_rec_tier_3
+            set_variable = { name = omegaverse_gen_rec_a value = var:omegaverse_gen_a }
+            set_variable = { name = omegaverse_gen_rec_i value = var:omegaverse_gen_i }
         }
-
-        # tier 1
-        if = {
-            limit = {
-                NOT = { has_trait = physique_good_3 }
-                NOT = { has_trait = physique_good_2 }
-            }
-
-            set_variable = { name = omegaverse_inheritance_chance value = 0 }
-
-            if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_3 }
-                        scope:omegaverse_sire = { has_trait = physique_good_3 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 15 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_2 }
-                        scope:omegaverse_sire = { has_trait = physique_good_2 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 30 }
-            }
-            else_if = {
-                limit = {
-                    OR = {
-                        scope:omegaverse_bearer = { has_trait = physique_good_1 }
-                        scope:omegaverse_sire = { has_trait = physique_good_1 }
-                    }
-                }
-                set_variable = { name = omegaverse_inheritance_chance value = 60 }
-            }
-
-            random = {
-                chance = var:omegaverse_inheritance_chance
-                add_trait = physique_good_1
-            }
-        }
-
-        remove_variable = omegaverse_inheritance_chance
     }
 
-    # bad branch
-    else_if = {
+    # tier 2
+    if = {
         limit = {
+            NOT = { has_character_flag = omegaverse_gen_rolled }
             OR = {
-                scope:omegaverse_bearer = { has_trait = physique_bad }
-                scope:omegaverse_sire = { has_trait = physique_bad }
+                scope:omegaverse_bearer = { OR = { has_trait = $T3$ has_trait = $T2$ has_inactive_trait = $T3$ has_inactive_trait = $T2$ } }
+                scope:omegaverse_sire ?= { OR = { has_trait = $T3$ has_trait = $T2$ has_inactive_trait = $T3$ has_inactive_trait = $T2$ } }
             }
         }
-
-        random = {
-            chance = 20
-            add_trait = physique_bad_3
+        set_variable = { name = omegaverse_gen_a value = 0 }
+        set_variable = { name = omegaverse_gen_i value = 0 }
+        if = {
+            limit = { scope:omegaverse_bearer = { OR = { has_trait = $T3$ has_trait = $T2$ } } }
+            change_variable = { name = omegaverse_gen_a add = 1 }
         }
-        else = {
-            random = {
-                chance = 25
-                add_trait = physique_bad_2
+        else_if = {
+            limit = { scope:omegaverse_bearer = { OR = { has_trait = $T1$ has_inactive_trait = $T3$ has_inactive_trait = $T2$ } } }
+            change_variable = { name = omegaverse_gen_i add = 1 }
+        }
+        if = {
+            limit = { scope:omegaverse_sire ?= { OR = { has_trait = $T3$ has_trait = $T2$ } } }
+            change_variable = { name = omegaverse_gen_a add = 1 }
+        }
+        else_if = {
+            limit = { scope:omegaverse_sire ?= { OR = { has_trait = $T1$ has_inactive_trait = $T3$ has_inactive_trait = $T2$ } } }
+            change_variable = { name = omegaverse_gen_i add = 1 }
+        }
+        random = {
+            chance = omegaverse_genetic_active_chance
+            add_character_flag = omegaverse_gen_rolled
+            # both active -> reinforced
+            if = {
+                limit = { var:omegaverse_gen_a >= 2 }
+                random_list = {
+                    50 = { add_trait = $T3$ }
+                    50 = { add_trait = $T2$ }
+                }
+            }
+            else = { add_trait = $T2$ }
+        }
+        if = {
+            limit = {
+                NOT = { has_character_flag = omegaverse_gen_rolled }
+                NOT = { has_character_flag = omegaverse_gen_rec_tier_3 }
+            }
+            add_character_flag = omegaverse_gen_rec_tier_2
+            set_variable = { name = omegaverse_gen_rec_a value = var:omegaverse_gen_a }
+            set_variable = { name = omegaverse_gen_rec_i value = var:omegaverse_gen_i }
+        }
+    }
+
+    # tier 1
+    if = {
+        limit = {
+            NOT = { has_character_flag = omegaverse_gen_rolled }
+            OR = {
+                scope:omegaverse_bearer = { OR = { has_trait = $T3$ has_trait = $T2$ has_trait = $T1$ has_inactive_trait = $T3$ has_inactive_trait = $T2$ has_inactive_trait = $T1$ } }
+                scope:omegaverse_sire ?= { OR = { has_trait = $T3$ has_trait = $T2$ has_trait = $T1$ has_inactive_trait = $T3$ has_inactive_trait = $T2$ has_inactive_trait = $T1$ } }
+            }
+        }
+        set_variable = { name = omegaverse_gen_a value = 0 }
+        set_variable = { name = omegaverse_gen_i value = 0 }
+        if = {
+            limit = { scope:omegaverse_bearer = { OR = { has_trait = $T3$ has_trait = $T2$ has_trait = $T1$ } } }
+            change_variable = { name = omegaverse_gen_a add = 1 }
+        }
+        else_if = {
+            limit = { scope:omegaverse_bearer = { OR = { has_inactive_trait = $T3$ has_inactive_trait = $T2$ has_inactive_trait = $T1$ } } }
+            change_variable = { name = omegaverse_gen_i add = 1 }
+        }
+        if = {
+            limit = { scope:omegaverse_sire ?= { OR = { has_trait = $T3$ has_trait = $T2$ has_trait = $T1$ } } }
+            change_variable = { name = omegaverse_gen_a add = 1 }
+        }
+        else_if = {
+            limit = { scope:omegaverse_sire ?= { OR = { has_inactive_trait = $T3$ has_inactive_trait = $T2$ has_inactive_trait = $T1$ } } }
+            change_variable = { name = omegaverse_gen_i add = 1 }
+        }
+        random = {
+            chance = omegaverse_genetic_active_chance
+            add_character_flag = omegaverse_gen_rolled
+            if = {
+                limit = { var:omegaverse_gen_a >= 2 }
+                random_list = {
+                    50 = { add_trait = $T2$ }
+                    50 = { add_trait = $T1$ }
+                }
+            }
+            else = { add_trait = $T1$ }
+        }
+        if = {
+            limit = {
+                NOT = { has_character_flag = omegaverse_gen_rolled }
+                NOT = { has_character_flag = omegaverse_gen_rec_tier_3 }
+                NOT = { has_character_flag = omegaverse_gen_rec_tier_2 }
+            }
+            add_character_flag = omegaverse_gen_rec_tier_1
+            set_variable = { name = omegaverse_gen_rec_a value = var:omegaverse_gen_a }
+            set_variable = { name = omegaverse_gen_rec_i value = var:omegaverse_gen_i }
+        }
+    }
+
+    # nothing active -> recessive roll at the highest tier tried
+    if = {
+        limit = {
+            NOT = { has_character_flag = omegaverse_gen_rolled }
+            exists = var:omegaverse_gen_rec_a
+        }
+        set_variable = { name = omegaverse_gen_a value = var:omegaverse_gen_rec_a }
+        set_variable = { name = omegaverse_gen_i value = var:omegaverse_gen_rec_i }
+        random = {
+            chance = omegaverse_genetic_inactive_chance
+            if = {
+                limit = { has_character_flag = omegaverse_gen_rec_tier_3 }
+                add_trait = $T3$
+                make_trait_inactive = $T3$
+            }
+            else_if = {
+                limit = { has_character_flag = omegaverse_gen_rec_tier_2 }
+                add_trait = $T2$
+                make_trait_inactive = $T2$
             }
             else = {
-                random = {
-                    chance = 33
-                    add_trait = physique_bad_1
-                }
+                add_trait = $T1$
+                make_trait_inactive = $T1$
             }
         }
     }
+
+    # cleanup
+    remove_character_flag = omegaverse_gen_rolled
+    remove_character_flag = omegaverse_gen_rec_tier_3
+    remove_character_flag = omegaverse_gen_rec_tier_2
+    remove_character_flag = omegaverse_gen_rec_tier_1
+    remove_variable = omegaverse_gen_a
+    remove_variable = omegaverse_gen_i
+    remove_variable = omegaverse_gen_rec_a
+    remove_variable = omegaverse_gen_rec_i
 }

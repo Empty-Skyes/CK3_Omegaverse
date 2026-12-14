@@ -1,0 +1,21 @@
+﻿# ==========================================
+# SCENT
+#
+# scope: the one smelling it
+# needs scope:omegaverse_scent_source
+# ==========================================
+omegaverse_scent_affects_trigger = {
+    NOT = { this = scope:omegaverse_scent_source }
+    is_adult = yes
+    is_attracted_to_gender_of = scope:omegaverse_scent_source
+    OR = {
+        AND = {
+            has_trait_with_flag = omegaverse_alpha_gender
+            scope:omegaverse_scent_source = { has_trait_with_flag = omegaverse_omega_gender }
+        }
+        AND = {
+            has_trait_with_flag = omegaverse_omega_gender
+            scope:omegaverse_scent_source = { has_trait_with_flag = omegaverse_alpha_gender }
+        }
+    }
+}

@@ -2,8 +2,9 @@
 
 # ==========================================
 # EXISTING SAVE INITIALIZATION
+# was 0000, ids cant be 0 (error.log)
 # ==========================================
-omegaverse_setup.0000 = {
+omegaverse_setup.0002 = {
     type = character_event
     hidden = yes
 
@@ -23,6 +24,7 @@ omegaverse_setup.0000 = {
 omegaverse_setup.0001 = {
     type = character_event
     title = omegaverse_setup.0001.t
+    theme = learning
 
     right_portrait = {
         character = root

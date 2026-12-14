@@ -10,13 +10,13 @@
  # ALPHAS
  # ==========================================
  trait_omegaverse_dominant_alpha:0 "Dominant Alpha"
- trait_omegaverse_dominant_alpha_desc:0 "Possessing an intense aura, [ROOT.Char.GetFirstNameNoTooltip] naturally dominates social hierarchies."
+ trait_omegaverse_dominant_alpha_desc:0 "Possessing an intense aura, [ROOT.Char.GetFirstNameNoTooltip] naturally dominates social hierarchies.[ROOT.Char.Custom('OmegaverseScentLine')]"
 
  trait_omegaverse_standard_alpha:0 "Alpha"
- trait_omegaverse_standard_alpha_desc:0 "Assertive and naturally driven to protect and lead, [ROOT.Char.GetFirstNameNoTooltip] displays classic Alpha traits."
+ trait_omegaverse_standard_alpha_desc:0 "Assertive and naturally driven to protect and lead, [ROOT.Char.GetFirstNameNoTooltip] displays classic Alpha traits.[ROOT.Char.Custom('OmegaverseScentLine')]"
 
  trait_omegaverse_recessive_alpha:0 "Recessive Alpha"
- trait_omegaverse_recessive_alpha_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] possesses Alpha instincts, but lacks an overwhelming presence."
+ trait_omegaverse_recessive_alpha_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] possesses Alpha instincts, but lacks an overwhelming presence.[ROOT.Char.Custom('OmegaverseScentLine')]"
 
  # ==========================================
  # BETAS
@@ -31,13 +31,13 @@
  # OMEGAS
  # ==========================================
  trait_omegaverse_dominant_omega:0 "Dominant Omega"
- trait_omegaverse_dominant_omega_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] commands an irresistible presence."
+ trait_omegaverse_dominant_omega_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] commands an irresistible presence.[ROOT.Char.Custom('OmegaverseScentLine')]"
 
  trait_omegaverse_standard_omega:0 "Omega"
- trait_omegaverse_standard_omega_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] possesses standard Omega traits, including high fertility and sensitivity to Alphas."
+ trait_omegaverse_standard_omega_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] possesses standard Omega traits, including high fertility and sensitivity to Alphas.[ROOT.Char.Custom('OmegaverseScentLine')]"
 
  trait_omegaverse_recessive_omega:0 "Recessive Omega"
- trait_omegaverse_recessive_omega_desc:0 "Carrying only subtle Omega traits, [ROOT.Char.GetHerHis] secondary gender is less obvious to the casual observer."
+ trait_omegaverse_recessive_omega_desc:0 "Carrying only subtle Omega traits, [ROOT.Char.GetHerHis] secondary gender is less obvious to the casual observer.[ROOT.Char.Custom('OmegaverseScentLine')]"
 
  # ==========================================
  # UNREVEALED SECONDARY GENDER
@@ -74,11 +74,11 @@
  trait_omegaverse_in_rut_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] is experiencing rut, a recurring physiological state accompanied by heightened instincts and restlessness. [ROOT.Char.Custom('omegaverse_rut_stage_desc')]"
 
  omegaverse_heat_stage_start:0 "\n\n[ROOT.Char.GetHerHis|U] heat is just beginning to take hold."
- omegaverse_heat_stage_peak:0 "\n\n[ROOT.Char.GetHerHis|U] heat has reached its peak, and its effects are at their strongest."
+ omegaverse_heat_stage_peak:0 "\n\n[ROOT.Char.GetHerHis|U] heat has reached its peak and its effects are at their strongest."
  omegaverse_heat_stage_ebb:0 "\n\n[ROOT.Char.GetHerHis|U] heat is subsiding as the cycle draws to a close."
  omegaverse_heat_stage_fallback:0 ""
 
  omegaverse_rut_stage_start:0 "\n\n[ROOT.Char.GetHerHis|U] rut is just beginning to take hold."
- omegaverse_rut_stage_peak:0 "\n\n[ROOT.Char.GetHerHis|U] rut has reached its peak, and its effects are at their strongest."
+ omegaverse_rut_stage_peak:0 "\n\n[ROOT.Char.GetHerHis|U] rut has reached its peak and its effects are at their strongest."
  omegaverse_rut_stage_ebb:0 "\n\n[ROOT.Char.GetHerHis|U] rut is subsiding as the cycle draws to a close."
  omegaverse_rut_stage_fallback:0 ""

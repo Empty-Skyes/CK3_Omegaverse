@@ -1,0 +1,40 @@
+﻿# ==========================================
+# OMEGA NO BEARD
+#
+# like vanilla special_beardless_eunuch
+# (99_special.txt), own group w higher
+# priority so it beats beards, historical
+# n situational beard groups
+# ==========================================
+omegaverse_beardless_omega = {
+
+    usage = game
+    selection_behavior = weighted_random
+    priority = 12
+
+    omegaverse_no_beard = {
+        dna_modifiers = {
+            accessory = {
+                mode = add
+                gene = beards
+                template = no_beard
+                range = { 0 1 } # vanilla: for the randomness to work
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 999
+                # plain has_trait like vanilla, trait flags
+                # might not work in portrait context
+                exists = this
+                is_male = yes
+                OR = {
+                    has_trait = omegaverse_dominant_omega
+                    has_trait = omegaverse_standard_omega
+                    has_trait = omegaverse_recessive_omega
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,54 @@
+﻿# ==========================================
+# GENETIC INHERITANCE CHANCES
+#
+# scope: newborn w var omegaverse_gen_a (parents
+# w the trait) n omegaverse_gen_i (parents
+# carrying it recessive), vanilla defines
+# ==========================================
+omegaverse_genetic_active_chance = {
+    value = 0
+    if = {
+        limit = { var:omegaverse_gen_a >= 2 }
+        value = 80
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_a = 1 var:omegaverse_gen_i >= 1 }
+        value = 50
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_a = 1 }
+        value = 25
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_i >= 2 }
+        value = 10
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_i = 1 }
+        value = 2
+    }
+}
+
+omegaverse_genetic_inactive_chance = {
+    value = 0
+    if = {
+        limit = { var:omegaverse_gen_a >= 2 }
+        value = 150
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_a = 1 var:omegaverse_gen_i >= 1 }
+        value = 100
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_a = 1 }
+        value = 75
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_i >= 2 }
+        value = 50
+    }
+    else_if = {
+        limit = { var:omegaverse_gen_i = 1 }
+        value = 25
+    }
+}

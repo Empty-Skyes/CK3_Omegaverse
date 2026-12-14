@@ -1,0 +1,519 @@
+﻿namespace = omegaverse_mate
+
+# ==========================================
+# EVENT INDEX
+#
+# 0001 - hidden: claim mate scheme done, roll or ask
+# 0002 - target (player): accept or refuse
+# 0003 - bonded (players, both sides)
+# 0004 - owner (player): seal the bond or back out
+# 1001 - ongoing: their scent
+# 1002 - ongoing: a gift
+# 1003 - ongoing: time together
+# 2001 - old mate cast aside for a fated
+# ==========================================
+# SCOPES
+#
+# scope:scheme, scope:owner, scope:target
+# ==========================================
+
+# ==========================================
+# CLAIM MATE - OUTCOME
+#
+# root = owner
+# player target decides themselves,
+# ai target rolls the scheme success chance
+# ==========================================
+omegaverse_mate.0001 = {
+    type = character_event
+    hidden = yes
+
+    trigger = {
+        exists = scope:scheme
+        exists = scope:target
+    }
+
+    immediate = {
+        if = {
+            limit = { scope:target = { is_ai = no } }
+            scope:target = { trigger_event = omegaverse_mate.0002 }
+        }
+        else = {
+            random = {
+                chance = scope:scheme.scheme_success_chance
+                save_scope_value_as = { name = omegaverse_claim_success value = yes }
+            }
+            if = {
+                limit = {
+                    exists = scope:omegaverse_claim_success
+                    scope:owner = { is_ai = no }
+                }
+                # player owner gets the last word (seal or back out)
+                scope:owner = { trigger_event = omegaverse_mate.0004 }
+            }
+            else_if = {
+                limit = { exists = scope:omegaverse_claim_success }
+                omegaverse_seal_mate_bond_effect = {
+                    ACTOR = scope:owner
+                    RECIPIENT = scope:target
+                }
+            }
+            else = {
+                send_interface_toast = {
+                    type = event_toast_effect_bad
+                    title = omegaverse_claim_mate_declined_notification
+                    left_icon = scope:target
+                }
+            }
+        }
+        scope:scheme = { end_scheme = yes }
+    }
+}
+
+# ==========================================
+# CLAIM MATE - PLAYER TARGET
+#
+# root = target, scope:owner wants to claim
+# ==========================================
+omegaverse_mate.0002 = {
+    type = character_event
+    title = omegaverse_mate.0002.t
+    desc = omegaverse_mate.0002.desc
+    theme = love
+    override_background = { reference = bedchamber }
+
+    left_portrait = {
+        character = scope:owner
+        animation = love
+    }
+    right_portrait = {
+        character = root
+        animation = thinking
+    }
+
+    trigger = {
+        exists = scope:owner
+        omegaverse_can_claim_mate_trigger = {
+            OWNER = scope:owner
+            TARGET = root
+        }
+    }
+
+    # accept
+    option = {
+        name = omegaverse_mate.0002.a
+        omegaverse_seal_mate_bond_effect = {
+            ACTOR = scope:owner
+            RECIPIENT = root
+        }
+    }
+
+    # refuse
+    option = {
+        name = omegaverse_mate.0002.b
+        scope:owner = {
+            send_interface_toast = {
+                type = event_toast_effect_bad
+                title = omegaverse_claim_mate_declined_notification
+                left_icon = root
+            }
+        }
+    }
+}
+
+# ==========================================
+# BONDED
+#
+# root = a player who just became mates
+# scope:omegaverse_bonded_partner
+# ==========================================
+omegaverse_mate.0003 = {
+    type = character_event
+    title = omegaverse_mate.0003.t
+    desc = {
+        desc = omegaverse_mate.0003.desc
+        triggered_desc = {
+            trigger = { has_relation_omegaverse_fated_mate = scope:omegaverse_bonded_partner }
+            desc = omegaverse_mate.0003.desc.fated
+        }
+    }
+    theme = love
+    override_background = { reference = bedchamber }
+
+    left_portrait = {
+        character = root
+        animation = love
+    }
+    right_portrait = {
+        character = scope:omegaverse_bonded_partner
+        animation = love
+    }
+
+    trigger = {
+        exists = scope:omegaverse_bonded_partner
+        has_relation_omegaverse_mate = scope:omegaverse_bonded_partner
+    }
+
+    option = {
+        name = omegaverse_mate.0003.a
+        stress_impact = {
+            base = minor_stress_impact_loss
+        }
+    }
+}
+
+# ==========================================
+# SEAL OR BACK OUT
+#
+# root = owner (player), scope:target agreed
+# shows who gets cast aside for a fated
+# back out -> no bond, old mate unharmed
+# ==========================================
+omegaverse_mate.0004 = {
+    type = character_event
+    title = omegaverse_mate.0004.t
+    desc = {
+        desc = omegaverse_mate.0004.desc
+        triggered_desc = {
+            trigger = { exists = scope:omegaverse_claim_old_mate }
+            desc = omegaverse_mate.0004.desc.cast_aside
+        }
+    }
+    theme = love
+    override_background = { reference = bedchamber }
+
+    left_portrait = {
+        character = root
+        animation = thinking
+    }
+    right_portrait = {
+        character = scope:target
+        animation = love
+    }
+    lower_right_portrait = {
+        character = scope:omegaverse_claim_old_mate
+        trigger = { exists = scope:omegaverse_claim_old_mate }
+    }
+
+    trigger = {
+        exists = scope:target
+        omegaverse_can_claim_mate_trigger = {
+            OWNER = root
+            TARGET = scope:target
+        }
+    }
+
+    immediate = {
+        # own mate thats left behind (fated only)
+        if = {
+            limit = { has_relation_omegaverse_fated_mate = scope:target }
+            random_relation = {
+                type = omegaverse_mate
+                limit = { NOT = { this = scope:target } }
+                save_scope_as = omegaverse_claim_old_mate
+            }
+        }
+    }
+
+    # seal
+    option = {
+        name = omegaverse_mate.0004.a
+        omegaverse_claim_mate_cast_aside_preview_effect = {
+            ACTOR = root
+            RECIPIENT = scope:target
+        }
+        show_as_tooltip = { set_relation_omegaverse_mate = scope:target }
+        custom_tooltip = omegaverse_claim_mate_sex_tt
+        hidden_effect = {
+            omegaverse_seal_mate_bond_effect = {
+                ACTOR = root
+                RECIPIENT = scope:target
+            }
+        }
+    }
+
+    # back out
+    option = {
+        name = omegaverse_mate.0004.b
+        scope:target = {
+            add_opinion = {
+                target = root
+                modifier = omegaverse_backed_out_of_claim_opinion
+            }
+        }
+    }
+}
+
+# ==========================================
+# ONGOING EVENTS
+#
+# like vanilla befriend_ongoing, root = owner
+# each only once per scheme (scheme var)
+# options give scheme modifiers for a year
+# ==========================================
+
+# ==========================================
+# THEIR SCENT
+# ==========================================
+omegaverse_mate.1001 = {
+    type = character_event
+    title = omegaverse_mate.1001.t
+    desc = omegaverse_mate.1001.desc
+    theme = romance_scheme
+    left_portrait = {
+        character = root
+        animation = flirtation
+    }
+    right_portrait = {
+        character = scope:target
+        animation = flirtation_left
+    }
+    widget = {
+        gui = "event_window_widget_scheme"
+        container = "custom_widgets_container"
+    }
+
+    trigger = {
+        NOT = { exists = scope:scheme.var:omegaverse_had_mate_scent_event }
+    }
+
+    immediate = {
+        scope:scheme = {
+            set_variable = { name = omegaverse_had_mate_scent_event value = yes }
+        }
+    }
+
+    # follow the instinct
+    option = {
+        name = omegaverse_mate.1001.a
+        scope:scheme = {
+            add_scheme_modifier = { type = omegaverse_claim_mate_scent_modifier days = 365 }
+        }
+        stress_impact = {
+            chaste = minor_stress_impact_gain
+            shy = minor_stress_impact_gain
+        }
+        ai_chance = { base = 60 }
+    }
+
+    # temperate/patient: hold back, let it build
+    option = {
+        name = omegaverse_mate.1001.b
+        trigger = {
+            OR = {
+                has_trait = temperate
+                has_trait = patient
+            }
+        }
+        trait = temperate
+        trait = patient
+        scope:scheme = {
+            add_scheme_modifier = { type = omegaverse_claim_mate_patience_modifier days = 365 }
+        }
+        ai_chance = { base = 40 }
+    }
+
+    # ignore it
+    option = {
+        name = omegaverse_mate.1001.c
+        ai_chance = { base = 10 }
+    }
+}
+
+# ==========================================
+# A GIFT
+# ==========================================
+omegaverse_mate.1002 = {
+    type = character_event
+    title = omegaverse_mate.1002.t
+    desc = omegaverse_mate.1002.desc
+    theme = romance_scheme
+    left_portrait = {
+        character = root
+        animation = personality_compassionate
+    }
+    right_portrait = {
+        character = scope:target
+        animation = happiness
+    }
+    widget = {
+        gui = "event_window_widget_scheme"
+        container = "custom_widgets_container"
+    }
+
+    trigger = {
+        NOT = { exists = scope:scheme.var:omegaverse_had_mate_gift_event }
+    }
+
+    immediate = {
+        scope:scheme = {
+            set_variable = { name = omegaverse_had_mate_gift_event value = yes }
+        }
+    }
+
+    # buy something fine
+    option = {
+        name = omegaverse_mate.1002.a
+        trigger = { gold >= minor_gold_value }
+        remove_short_term_gold = minor_gold_value
+        scope:scheme = {
+            add_scheme_modifier = { type = omegaverse_claim_mate_gift_modifier days = 365 }
+        }
+        stress_impact = {
+            greedy = minor_stress_impact_gain
+            generous = minor_stress_impact_loss
+        }
+        ai_chance = { base = 50 }
+    }
+
+    # write something, diplomacy decides how it lands
+    option = {
+        name = omegaverse_mate.1002.b
+        skill = diplomacy
+        if = {
+            limit = { diplomacy >= decent_skill_rating }
+            scope:scheme = {
+                add_scheme_modifier = { type = omegaverse_claim_mate_gift_modifier days = 365 }
+            }
+        }
+        else = {
+            random_list = {
+                50 = {
+                    desc = omegaverse_mate.1002.b.good
+                    scope:scheme = {
+                        add_scheme_modifier = { type = omegaverse_claim_mate_gift_modifier days = 365 }
+                    }
+                }
+                50 = {
+                    desc = omegaverse_mate.1002.b.bad
+                    scope:scheme = {
+                        add_scheme_modifier = { type = omegaverse_claim_mate_rebuffed_modifier days = 365 }
+                    }
+                }
+            }
+        }
+        ai_chance = { base = 40 }
+    }
+
+    option = {
+        name = omegaverse_mate.1002.c
+        ai_chance = { base = 10 }
+    }
+}
+
+# ==========================================
+# TIME TOGETHER
+# ==========================================
+omegaverse_mate.1003 = {
+    type = character_event
+    title = omegaverse_mate.1003.t
+    desc = omegaverse_mate.1003.desc
+    theme = romance_scheme
+    left_portrait = {
+        character = root
+        animation = happiness
+    }
+    right_portrait = {
+        character = scope:target
+        animation = flirtation_left
+    }
+    widget = {
+        gui = "event_window_widget_scheme"
+        container = "custom_widgets_container"
+    }
+
+    trigger = {
+        NOT = { exists = scope:scheme.var:omegaverse_had_mate_time_event }
+    }
+
+    immediate = {
+        scope:scheme = {
+            set_variable = { name = omegaverse_had_mate_time_event value = yes }
+        }
+    }
+
+    # gregarious: charm them, goes faster
+    option = {
+        name = omegaverse_mate.1003.a
+        trigger = { has_trait = gregarious }
+        trait = gregarious
+        scope:scheme = {
+            add_scheme_modifier = { type = omegaverse_claim_mate_eager_modifier days = 365 }
+        }
+        ai_chance = { base = 50 }
+    }
+
+    # press them, might work, might put them off
+    option = {
+        name = omegaverse_mate.1003.b
+        random_list = {
+            60 = {
+                modifier = {
+                    add = 20
+                    has_trait = arrogant
+                }
+                modifier = {
+                    add = -20
+                    has_trait = shy
+                }
+                desc = omegaverse_mate.1003.b.good
+                scope:scheme = {
+                    add_scheme_modifier = { type = omegaverse_claim_mate_eager_modifier days = 365 }
+                }
+            }
+            40 = {
+                desc = omegaverse_mate.1003.b.bad
+                scope:scheme = {
+                    add_scheme_modifier = { type = omegaverse_claim_mate_rebuffed_modifier days = 365 }
+                }
+            }
+        }
+        stress_impact = {
+            shy = minor_stress_impact_gain
+        }
+        ai_chance = { base = 30 }
+    }
+
+    # just enjoy it
+    option = {
+        name = omegaverse_mate.1003.c
+        stress_impact = {
+            base = minor_stress_impact_loss
+        }
+        ai_chance = { base = 20 }
+    }
+}
+
+# ==========================================
+# CAST ASIDE
+#
+# root = old mate, left for a fated
+# scope:omegaverse_abandoner, scope:omegaverse_abandoner_fated
+# sent by omegaverse_cast_aside_mate_effect
+# ==========================================
+omegaverse_mate.2001 = {
+    type = character_event
+    title = omegaverse_mate.2001.t
+    desc = omegaverse_mate.2001.desc
+    theme = love
+
+    left_portrait = {
+        character = root
+        animation = grief
+    }
+    right_portrait = {
+        character = scope:omegaverse_abandoner
+        animation = shame
+    }
+
+    trigger = {
+        is_alive = yes
+        exists = scope:omegaverse_abandoner
+        exists = scope:omegaverse_abandoner_fated
+    }
+
+    option = {
+        name = omegaverse_mate.2001.a
+        omegaverse_cast_aside_consequences_effect = yes
+    }
+}

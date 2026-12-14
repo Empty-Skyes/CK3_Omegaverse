@@ -5,21 +5,16 @@ omegaverse_update_pregnancy_suppression = {
     remove_character_modifier = omegaverse_pregnancy_suppression
 
     if = {
-        limit = {
-            OR = {
-                AND = {
-                    is_male = yes
-                    has_trait_with_flag = omegaverse_omega_gender
-                }
-
-                AND = {
-                    is_female = yes
-                    has_trait_with_flag = omegaverse_alpha_gender
-                }
-            }
-        }
+        limit = { omegaverse_needs_pregnancy_suppression_trigger = yes }
 
         add_character_modifier = omegaverse_pregnancy_suppression
+
+        # vanilla pregnancy slipped through (make_pregnant
+        # ignores fertility, or it started before reveal)
+        if = {
+            limit = { is_pregnant = yes }
+            end_pregnancy = yes
+        }
     }
 }
 
@@ -187,6 +182,34 @@ omegaverse_calculate_pregnancy_chance = {
             }
         }
 
+        # fated mates, same as relation fertility
+        if = {
+            limit = {
+                scope:omegaverse_conception_bearer = {
+                    has_relation_omegaverse_fated_mate = scope:omegaverse_conception_sire
+                }
+            }
+
+            change_variable = {
+                name = omegaverse_pregnancy_chance
+                multiply = 1.25
+            }
+        }
+
+        # normal mates, same as relation fertility
+        if = {
+            limit = {
+                scope:omegaverse_conception_bearer = {
+                    has_relation_omegaverse_mate = scope:omegaverse_conception_sire
+                }
+            }
+
+            change_variable = {
+                name = omegaverse_pregnancy_chance
+                multiply = 1.15
+            }
+        }
+
         # cap
         if = {
             limit = {
@@ -215,4 +238,354 @@ omegaverse_clear_pregnancy = {
     remove_character_flag = omegaverse_bearer_will_become_ill
 
     remove_variable = omegaverse_conception_date
+    remove_character_flag = omegaverse_bastard_known
+
+    # sex during the pregnancy doesnt count after
+    omegaverse_mark_sex_memories_checked_effect = yes
 }
+
+# ==========================================
+# SEX MEMORIES
+#
+# scope: char
+# marks every had_sex memory as checked so
+# the conception pulse skips them
+# ==========================================
+omegaverse_mark_sex_memories_checked_effect = {
+    every_memory = {
+        limit = {
+            has_memory_type = had_sex
+            NOT = { has_variable = omegaverse_conception_checked }
+        }
+        set_variable = {
+            name = omegaverse_conception_checked
+            value = yes
+        }
+    }
+}
+
+# scope: char
+# unchecked had_sex memories older than 30 days
+# get marked, date math only works in effects
+omegaverse_expire_old_sex_memories_effect = {
+    every_memory = {
+        limit = {
+            has_memory_type = had_sex
+            NOT = { has_variable = omegaverse_conception_checked }
+        }
+        set_variable = {
+            name = omegaverse_memory_age
+            value = {
+                value = current_date
+                subtract = memory_creation_date
+            }
+        }
+        if = {
+            limit = { var:omegaverse_memory_age > 30 }
+            set_variable = {
+                name = omegaverse_conception_checked
+                value = yes
+            }
+        }
+        remove_variable = omegaverse_memory_age
+    }
+}
+
+# ==========================================
+# NEWBORN SETUP
+#
+# scope: bearer (event root)
+# needs scope:child, scope:omegaverse_bearer
+# scope:omegaverse_sire optional
+# split out of omegaverse_birth.1000 for twins
+# ==========================================
+omegaverse_setup_newborn_effect = {
+    # parentage
+    scope:child = {
+
+        add_character_flag = omegaverse_child
+
+        set_variable = {
+            name = omegaverse_bearer
+            value = scope:omegaverse_bearer
+        }
+
+        if = {
+            limit = {
+                exists = scope:omegaverse_sire
+            }
+
+            set_variable = {
+                name = omegaverse_sire
+                value = scope:omegaverse_sire
+            }
+        }
+
+        # vanilla parentage
+        # bearer always gets a slot, sire too if other sex
+        # same sex -> only bearer bc only one slot
+        if = {
+            limit = {
+                scope:omegaverse_bearer = {
+                    is_female = yes
+                }
+            }
+
+            set_mother = scope:omegaverse_bearer
+
+            if = {
+                limit = {
+                    exists = scope:omegaverse_sire
+                    scope:omegaverse_sire = { is_male = yes }
+                }
+
+                set_father = scope:omegaverse_sire
+            }
+        }
+
+        else = {
+            set_father = scope:omegaverse_bearer
+
+            if = {
+                limit = {
+                    exists = scope:omegaverse_sire
+                    scope:omegaverse_sire = { is_female = yes }
+                }
+
+                set_mother = scope:omegaverse_sire
+            }
+        }
+
+        clear_variable_list = omegaverse_parents
+
+        # for gui
+        add_to_variable_list = {
+            name = omegaverse_parents
+            target = scope:omegaverse_bearer
+        }
+
+        if = {
+            limit = {
+                exists = scope:omegaverse_sire
+            }
+
+            add_to_variable_list = {
+                name = omegaverse_parents
+                target = scope:omegaverse_sire
+            }
+        }
+
+        # for gui
+        omegaverse_set_grandparents_list_effect = yes
+    }
+
+    set_variable = {
+        name = omegaverse_child
+        value = scope:child
+    }
+
+    # give parents access to child
+    scope:omegaverse_bearer = {
+        omegaverse_sync_children_list_effect = yes
+        omegaverse_add_child_to_list_effect = { CHILD = scope:child }
+    }
+
+    if = {
+        limit = {
+            exists = scope:omegaverse_sire
+        }
+
+        scope:omegaverse_sire = {
+            omegaverse_sync_children_list_effect = yes
+            omegaverse_add_child_to_list_effect = { CHILD = scope:child }
+        }
+    }
+
+    # cheated? like vanilla secret bastards
+    scope:child = {
+        omegaverse_set_newborn_adultery_effect = yes
+    }
+
+    # house, like vanilla
+    scope:child = {
+        omegaverse_set_newborn_house_effect = yes
+    }
+
+    # court
+    scope:child = {
+        omegaverse_place_newborn_effect = yes
+    }
+
+    # siblings, after parents got their kids
+    scope:child = {
+        omegaverse_set_siblings_list_effect = yes
+    }
+
+    # genetics
+    scope:child = {
+
+        omegaverse_determine_abo = yes
+
+        add_trait = omegaverse_unrevealed_secondary_gender
+        add_character_flag = omegaverse_secondary_gender_hidden
+    
+        # trait families like beauty
+        omegaverse_inherit_congenital_traits_effect = yes
+    }
+}
+
+# ==========================================
+# TWINS
+#
+# scope: bearer, after the first child is set up
+# vanilla chances from TWIN_* defines
+#   base 2%, +2% if bearer 25-35,
+#   +5% bearer is a twin, +3% bearers parent is a twin
+# identical (1.3% of twins) -> same sex
+# first child stays scope:child for naming
+# ==========================================
+omegaverse_roll_twins_effect = {
+    scope:child = { save_scope_as = omegaverse_twin_1 }
+
+    random = {
+        chance = 2
+
+        modifier = {
+            add = 2
+            age >= 25
+            age <= 35
+        }
+
+        modifier = {
+            add = 5
+            has_trait = twin
+        }
+
+        modifier = {
+            add = 3
+            any_in_list = {
+                variable = omegaverse_parents
+                has_trait = twin
+            }
+        }
+
+        # debug: force twins
+        modifier = {
+            add = 100
+            has_character_flag = omegaverse_debug_force_twins
+        }
+
+        # identical -> same sex
+        random_list = {
+            13 = {
+                trigger = { scope:omegaverse_twin_1 = { is_female = yes } }
+                create_character = {
+                    age = 0
+                    gender = female
+                    faith = root.faith
+                    culture = root.culture
+                    location = root.location
+                    save_scope_as = child
+                    # no generated dynasty, house is set after
+                    dynasty = none
+                }
+            }
+            13 = {
+                trigger = { scope:omegaverse_twin_1 = { is_male = yes } }
+                create_character = {
+                    age = 0
+                    gender = male
+                    faith = root.faith
+                    culture = root.culture
+                    location = root.location
+                    save_scope_as = child
+                    # no generated dynasty, house is set after
+                    dynasty = none
+                }
+            }
+            # fraternal, 50/50
+            987 = {
+                random_list = {
+                    50 = {
+                        create_character = {
+                            age = 0
+                            gender = female
+                            faith = root.faith
+                            culture = root.culture
+                            location = root.location
+                            save_scope_as = child
+                            # no generated dynasty, house is set after
+                            dynasty = none
+                        }
+                    }
+                    50 = {
+                        create_character = {
+                            age = 0
+                            gender = male
+                            faith = root.faith
+                            culture = root.culture
+                            location = root.location
+                            save_scope_as = child
+                            # no generated dynasty, house is set after
+                            dynasty = none
+                        }
+                    }
+                }
+            }
+        }
+
+        omegaverse_setup_newborn_effect = yes
+
+        scope:child = { add_trait = twin }
+        scope:omegaverse_twin_1 = { add_trait = twin }
+
+        # identical twins, same as vanilla (50% look alike)
+        if = {
+            limit = { scope:child = { sex_same_as = scope:omegaverse_twin_1 } }
+            random = {
+                chance = 50
+                scope:child = { copy_inheritable_appearance_from = scope:omegaverse_twin_1 }
+            }
+        }
+
+        scope:child = { save_scope_as = omegaverse_twin_2 }
+    }
+
+    remove_character_flag = omegaverse_debug_force_twins
+
+    # naming window + complication events use the first one
+    scope:omegaverse_twin_1 = { save_scope_as = child }
+
+    set_variable = {
+        name = omegaverse_child
+        value = scope:omegaverse_twin_1
+    }
+}
+
+# ==========================================
+# TELL SPOUSE
+#
+# scope: bearer, married to someone who
+# isnt the sire, needs scope:real_father
+# $CONFESSED$ yes/no
+# ==========================================
+omegaverse_pregnancy_tell_spouse_effect = {
+    save_scope_as = omegaverse_bearer
+    save_scope_value_as = {
+        name = omegaverse_confessed
+        value = $CONFESSED$
+    }
+    # like vanilla set_known_bastard_on_pregnancy
+    if = {
+        limit = { scope:omegaverse_confessed = yes }
+        add_character_flag = omegaverse_bastard_known
+    }
+    every_spouse = {
+        limit = { NOT = { this = scope:real_father } }
+        trigger_event = {
+            id = omegaverse_pregnancy.1003
+            days = { 1 3 }
+        }
+    }
+}
+

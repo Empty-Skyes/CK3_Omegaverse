@@ -1,0 +1,103 @@
+﻿# ==========================================
+# MATES - CLAIM
+#
+# alpha <-> omega, one mate for life
+# starts the claim mate scheme (like befriend)
+# fated = destined, claiming them lets any
+# other mate go
+# ==========================================
+omegaverse_claim_mate_interaction = {
+    category = interaction_category_friendly
+    icon = icon_scheme_romance
+    scheme = omegaverse_claim_mate
+    send_name = START_SCHEME
+    ignores_pending_interaction_block = yes
+    use_diplomatic_range = no
+
+    desc = omegaverse_claim_mate_interaction_desc
+
+    is_shown = {
+        NOT = { scope:recipient = scope:actor }
+        scope:actor = {
+            is_adult = yes
+            omegaverse_is_alpha_or_omega_trigger = yes
+            NOT = { has_relation_omegaverse_mate = scope:recipient }
+        }
+        scope:recipient = {
+            is_adult = yes
+            omegaverse_is_alpha_or_omega_trigger = yes
+        }
+        # alpha w omega only
+        omegaverse_is_mate_pair_trigger = {
+            ACTOR = scope:actor
+            RECIPIENT = scope:recipient
+        }
+    }
+
+    is_valid_showing_failures_only = {
+        scope:recipient = { is_imprisoned = no }
+        omegaverse_can_claim_mate_trigger = {
+            OWNER = scope:actor
+            TARGET = scope:recipient
+        }
+        scope:actor = {
+            can_start_scheme = {
+                type = omegaverse_claim_mate
+                target_character = scope:recipient
+            }
+        }
+    }
+
+    auto_accept = yes
+
+    on_accept = {
+        # warn about mates cast aside for fate
+        omegaverse_claim_mate_cast_aside_preview_effect = {
+            ACTOR = scope:actor
+            RECIPIENT = scope:recipient
+        }
+        scope:actor = {
+            begin_scheme_basic_effect = {
+                SCHEME_TYPE = omegaverse_claim_mate
+                TARGET_TYPE = target_character
+                TARGET_SCOPE = scope:recipient
+            }
+        }
+    }
+
+    # ai
+    ai_potential = {
+        is_adult = yes
+        omegaverse_is_alpha_or_omega_trigger = yes
+        NOT = { omegaverse_has_mate_trigger = yes }
+        NOT = { any_scheme = { scheme_type = omegaverse_claim_mate } }
+    }
+
+    ai_targets = {
+        ai_recipients = spouses
+    }
+    ai_targets = {
+        ai_recipients = scripted_relations
+    }
+
+    ai_frequency = 60
+
+    ai_will_do = {
+        base = 0
+
+        modifier = {
+            add = 50
+            omegaverse_claim_mate_close_bond_trigger = {
+                OWNER = scope:actor
+                TARGET = scope:recipient
+            }
+        }
+    }
+}
+
+# ==========================================
+# MATES - BREAK
+#
+# removed (Kite): bonds only end by death or fate
+# old code in mod/_to_delete
+# ==========================================

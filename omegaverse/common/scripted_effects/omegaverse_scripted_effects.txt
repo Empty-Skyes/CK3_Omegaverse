@@ -454,6 +454,15 @@ omegaverse_ensure_abo = {
         
         remove_trait = omegaverse_unrevealed_secondary_gender
     }
+
+    # scent for old saves
+    omegaverse_assign_scent_effect = yes
+
+    # suppression for old saves / lost modifier
+    if = {
+        limit = { omegaverse_pregnancy_suppression_broken_trigger = yes }
+        omegaverse_update_pregnancy_suppression = yes
+    }
 }
 
 # ======================================
@@ -587,6 +596,8 @@ omegaverse_reveal_secondary_gender = {
     add_character_flag = omegaverse_secondary_gender_revealed
 
     omegaverse_update_pregnancy_suppression = yes
+
+    omegaverse_assign_scent_effect = yes
 
     omegaverse_schedule_cycle = yes
 }

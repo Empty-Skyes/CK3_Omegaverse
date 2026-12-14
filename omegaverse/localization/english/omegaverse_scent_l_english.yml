@@ -1,0 +1,28 @@
+﻿l_english:
+ # ==========================================
+ # SCENT
+ # ==========================================
+ omegaverse_scent_line:0 "\n\n[ROOT.Char.GetFirstNameNoTooltip] carries the scent of [ROOT.Char.Custom('OmegaverseScentName')|l]."
+ omegaverse_scent_line_strong:0 "\n\nThe scent of [ROOT.Char.Custom('OmegaverseScentName')|l] clings strongly to [ROOT.Char.GetFirstNameNoTooltip]."
+ omegaverse_scent_line_faint:0 "\n\nA faint trace of [ROOT.Char.Custom('OmegaverseScentName')|l] follows [ROOT.Char.GetFirstNameNoTooltip]."
+ omegaverse_scent_line_overwhelming:0 "\n\nThe scent of [ROOT.Char.Custom('OmegaverseScentName')|l] pours off [ROOT.Char.GetFirstNameNoTooltip], impossible to ignore."
+
+ omegaverse_scent_1:0 "Pine resin"
+ omegaverse_scent_2:0 "Wild honey"
+ omegaverse_scent_3:0 "Woodsmoke"
+ omegaverse_scent_4:0 "Summer rain"
+ omegaverse_scent_5:0 "Sandalwood"
+ omegaverse_scent_6:0 "Bitter orange"
+ omegaverse_scent_7:0 "Worn leather"
+ omegaverse_scent_8:0 "Lavender"
+ omegaverse_scent_9:0 "Sea salt"
+ omegaverse_scent_10:0 "Cinnamon"
+ omegaverse_scent_11:0 "Amber"
+ omegaverse_scent_12:0 "Fresh bread"
+ omegaverse_scent_13:0 "Iron"
+ omegaverse_scent_14:0 "Rose"
+ omegaverse_scent_15:0 "Cedar"
+ omegaverse_scent_16:0 "Clove"
+
+ omegaverse_alluring_scent_opinion:0 "Alluring Scent"
+ omegaverse_scent_unknown:0 "Something I cannot name"

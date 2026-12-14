@@ -16,7 +16,8 @@
     speed_per_skill_point = -2.5
     spymaster_speed_per_skill_point = 0
 
-    base_progress_goal = 120
+    # about a year, faster if they get along (on_start)
+    base_progress_goal = 365
     base_maximum_success = 95
     minimum_success = 25
 
@@ -216,6 +217,34 @@
         set_variable = {
             name = apply_countermeasures
             value = flag:opportunistic
+        }
+
+        # get along -> faster, like claim mate
+        save_scope_as = scheme
+        scheme_owner = { save_scope_as = owner }
+        scheme_target_character = { save_scope_as = target }
+        if = {
+            limit = {
+                OR = {
+                    scope:target = { has_relation_omegaverse_mate = scope:owner }
+                    omegaverse_claim_mate_close_bond_trigger = {
+                        OWNER = scope:owner
+                        TARGET = scope:target
+                    }
+                }
+            }
+            add_scheme_progress = 50
+        }
+        else_if = {
+            limit = {
+                scope:target = {
+                    opinion = {
+                        target = scope:owner
+                        value >= 50
+                    }
+                }
+            }
+            add_scheme_progress = 25
         }
     }
 

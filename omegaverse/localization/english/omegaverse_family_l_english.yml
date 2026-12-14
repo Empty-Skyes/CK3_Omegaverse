@@ -1,0 +1,44 @@
+﻿l_english:
+ # ==========================================
+ # RELATION TO PLAYER
+ # ==========================================
+ omegaverse_rel_son:0 "Your Son"
+ omegaverse_rel_daughter:0 "Your Daughter"
+ omegaverse_rel_father:0 "Your Father"
+ omegaverse_rel_mother:0 "Your Mother"
+ omegaverse_rel_brother:0 "Your Brother"
+ omegaverse_rel_sister:0 "Your Sister"
+ omegaverse_rel_grandson:0 "Your Grandson"
+ omegaverse_rel_granddaughter:0 "Your Granddaughter"
+ omegaverse_rel_grandfather:0 "Your Grandfather"
+ omegaverse_rel_grandmother:0 "Your Grandmother"
+
+ # rest of the line
+ omegaverse_rel_father_more:0 ", Father"
+ omegaverse_rel_mother_more:0 ", Mother"
+ omegaverse_rel_son_more:0 ", Son"
+ omegaverse_rel_daughter_more:0 ", Daughter"
+ omegaverse_rel_brother_more:0 ", Brother"
+ omegaverse_rel_sister_more:0 ", Sister"
+ omegaverse_rel_grandfather_more:0 ", Grandfather"
+ omegaverse_rel_grandmother_more:0 ", Grandmother"
+ omegaverse_rel_grandson_more:0 ", Grandson"
+ omegaverse_rel_granddaughter_more:0 ", Granddaughter"
+
+ # behind a vanilla line about someone else (daughter of xyz)
+ omegaverse_rel_father_more_your:0 ", Your Father"
+ omegaverse_rel_mother_more_your:0 ", Your Mother"
+ omegaverse_rel_son_more_your:0 ", Your Son"
+ omegaverse_rel_daughter_more_your:0 ", Your Daughter"
+ omegaverse_rel_brother_more_your:0 ", Your Brother"
+ omegaverse_rel_sister_more_your:0 ", Your Sister"
+ omegaverse_rel_grandfather_more_your:0 ", Your Grandfather"
+ omegaverse_rel_grandmother_more_your:0 ", Your Grandmother"
+ omegaverse_rel_grandson_more_your:0 ", Your Grandson"
+ omegaverse_rel_granddaughter_more_your:0 ", Your Granddaughter"
+
+ # ==========================================
+ # SIRE BIRTH NOTIF
+ # ==========================================
+ omegaverse_birth.1003.desc:0 "[omegaverse_bearer.GetFirstName] has given birth to [child.GetFirstName], my [child.Custom('GetDaughterSon')]!"
+ omegaverse_birth.1003.toast:0 "[omegaverse_bearer.GetFirstName] has given birth to your [child.Custom('GetDaughterSon')], [child.GetFirstName]."

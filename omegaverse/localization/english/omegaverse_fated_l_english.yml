@@ -1,0 +1,51 @@
+﻿l_english:
+ # ==========================================
+ # FATED MATES
+ # ==========================================
+ omegaverse_fated_mate:0 "Fated Mate"
+ OMEGAVERSE_FATED_MATE_LABEL:0 "Fated Mate"
+ omegaverse_fated_mate_desc:0 "This is [CHARACTER.GetShortUINamePossessiveNoTooltip] Fated Mate"
+
+ omegaverse_fated.0001.t:0 "Fated"
+ omegaverse_fated.0001.desc:0 "The moment [omegaverse_fated_other.GetFirstName] stepped into the hall, everything else fell away. The scent of [omegaverse_fated_other.Custom('OmegaverseScentName')|l] hit me first and something underneath it I have never felt before. Every instinct I have screams the same word.\n\n[omegaverse_fated_other.GetSheHe|U] has turned to look at me. [omegaverse_fated_other.GetSheHe|U] feels it too."
+ omegaverse_fated.0001.a:0 "Mine."
+ omegaverse_fated.0001.b:0 "No. I will not be ruled by instinct."
+
+ omegaverse_fated.0002.desc:0 "[omegaverse_fated_first.GetFirstName] has not taken [omegaverse_fated_first.GetHerHis] eyes off me since we met. I know why, because I cannot look away either. The pull between us is not a choice, but what I do with it is."
+ omegaverse_fated.0002.a:0 "We belong to each other."
+ omegaverse_fated.0002.a.old_mate.tt:0 "Whoever already has a mate must choose between them and fate"
+ omegaverse_fated.0002.b:0 "I refuse this."
+
+ omegaverse_fated.0003.t:0 "Rejected"
+ omegaverse_fated.0003.desc:0 "[omegaverse_fated_other.GetFirstName] has turned away from what we are. The bond still aches, but [omegaverse_fated_other.GetSheHe] has made [omegaverse_fated_other.GetHerHis] choice."
+ omegaverse_fated.0003.a:0 "So be it."
+
+ omegaverse_fated.1001.t:0 "So Far Away"
+ omegaverse_fated.1001.desc:0 "[omegaverse_fated_other.GetFirstName] is far from me and every day without [omegaverse_fated_other.GetHerHim] the bond pulls tighter. I catch myself searching the air for [omegaverse_fated_other.GetHerHis] scent."
+ omegaverse_fated.1001.a:0 "Soon."
+
+ omegaverse_fated.2001.t:0 "The Bond Breaks"
+ omegaverse_fated.2001.desc:0 "I felt it before the messenger arrived. Something tore loose inside me and the place where [omegaverse_fated_other.GetFirstName] lived in my mind is silent.\n\nMy fated mate is dead."
+ omegaverse_fated.2001.desc_unclaimed:0 "I felt it before the messenger arrived. [omegaverse_fated_other.GetFirstName] is dead. I never let [omegaverse_fated_other.GetHerHim] be my mate, yet the bond between us was real and now it is gone."
+ omegaverse_fated.2001.b:0 "What might have been..."
+
+ omegaverse_fated.0004.t:0 "Fate or Loyalty"
+ omegaverse_fated.0004.desc:0 "[omegaverse_fated_partner.GetFirstName] is my fated mate, I know it in my bones. But [omegaverse_old_mate.GetFirstName] is my mate already and [omegaverse_old_mate.GetSheHe] chose me long before fate did.\n\nI cannot belong to both."
+ omegaverse_fated.0004.a:0 "Fate calls. I must let [omegaverse_old_mate.GetFirstName] go."
+ omegaverse_fated.0004.b:0 "I stay with [omegaverse_old_mate.GetFirstName]."
+
+ omegaverse_fated.2001.a:0 "Part of me died with [omegaverse_fated_other.GetHerHim]."
+
+ # effect tooltips
+ set_relation_omegaverse_fated_mate_global:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] become Fated Mates"
+ set_relation_omegaverse_fated_mate_global_past:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] became Fated Mates"
+ set_relation_omegaverse_fated_mate_first:0 "You and [TARGET_CHARACTER.GetShortUIName] become Fated Mates"
+ set_relation_omegaverse_fated_mate_first_past:0 "You and [TARGET_CHARACTER.GetShortUIName] became Fated Mates"
+ set_relation_omegaverse_fated_mate_third:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] become Fated Mates"
+ set_relation_omegaverse_fated_mate_third_past:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] became Fated Mates"
+ remove_relation_omegaverse_fated_mate_global:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] stop being Fated Mates"
+ remove_relation_omegaverse_fated_mate_global_past:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] stopped being Fated Mates"
+ remove_relation_omegaverse_fated_mate_first:0 "You and [TARGET_CHARACTER.GetShortUIName] stop being Fated Mates"
+ remove_relation_omegaverse_fated_mate_first_past:0 "You and [TARGET_CHARACTER.GetShortUIName] stopped being Fated Mates"
+ remove_relation_omegaverse_fated_mate_third:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] stop being Fated Mates"
+ remove_relation_omegaverse_fated_mate_third_past:0 "[CHARACTER.GetShortUIName] and [TARGET_CHARACTER.GetShortUIName] stopped being Fated Mates"

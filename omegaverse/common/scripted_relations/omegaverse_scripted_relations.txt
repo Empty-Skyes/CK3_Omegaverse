@@ -1,0 +1,30 @@
+﻿# ==========================================
+# FATED MATES
+#
+# built like vanilla soulmate
+# own relation so vanilla lover/soulmate
+# stuff doesnt mix in, can exist next to
+# a marriage
+# ==========================================
+omegaverse_fated_mate = {
+    corresponding = omegaverse_fated_mate
+    title_grant_target = yes
+
+    opinion = 100
+    fertility = 1.25
+}
+
+# ==========================================
+# MATES
+#
+# normal mate bond, chosen not fated
+# one normal mate at a time
+# fated is separate, both can exist
+# ==========================================
+omegaverse_mate = {
+    corresponding = omegaverse_mate
+    title_grant_target = yes
+
+    opinion = 50
+    fertility = 1.15
+}

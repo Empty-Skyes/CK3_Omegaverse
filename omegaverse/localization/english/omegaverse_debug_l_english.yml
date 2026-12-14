@@ -1,6 +1,5 @@
 ﻿l_english:
- omegaverse_debug_target_desc:0 "TARGET: [omegaverse_debug_target.GetFullName]\n"
-
  omegaverse_debug_nl:0 "\n"
-
- omegaverse_debug_save_version:0 "Save version: [GetGlobalVariable('omegaverse_save_version').GetValue|0]"
+ omegaverse_debug_fated_found:0 "Fated mate found"
+ omegaverse_debug_fated_not_found:0 "No fated mate found"
+ omegaverse_debug_fated_cant_search:0 "Cannot search: not an adult alpha/omega, imprisoned or fated chance used"

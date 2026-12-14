@@ -5,3 +5,28 @@ omegaverse_cycle_assistance_opinion = {
     opinion = 20
     years = 2
 }
+
+# ==========================================
+# ALLURING SCENT
+# ==========================================
+omegaverse_alluring_scent_opinion = {
+    opinion = 15
+    months = 6
+}
+
+# ==========================================
+# MATES
+# ==========================================
+# left for their fated, like vanilla betrayed_our_promise
+omegaverse_broke_mate_bond_opinion = {
+    opinion = -60
+    years = 20
+    decaying = yes
+}
+
+# owner backed out at the very end of claim mate
+omegaverse_backed_out_of_claim_opinion = {
+    opinion = -15
+    years = 3
+    decaying = yes
+}

@@ -1,0 +1,37 @@
+﻿# ==========================================
+# FATED MATES
+# ==========================================
+
+# scope: char, can still find a fated mate
+omegaverse_can_find_fated_mate_trigger = {
+    is_alive = yes
+    is_adult = yes
+    is_imprisoned = no
+    NOT = { has_character_flag = omegaverse_fated_bond_used }
+    OR = {
+        has_trait_with_flag = omegaverse_alpha_gender
+        has_trait_with_flag = omegaverse_omega_gender
+    }
+}
+
+# scope: candidate, needs scope:omegaverse_fated_seeker
+omegaverse_is_fated_candidate_trigger = {
+    NOT = { this = scope:omegaverse_fated_seeker }
+    omegaverse_can_find_fated_mate_trigger = yes
+    NOT = { is_close_or_extended_family_of = scope:omegaverse_fated_seeker }
+    OR = {
+        AND = {
+            has_trait_with_flag = omegaverse_alpha_gender
+            scope:omegaverse_fated_seeker = { has_trait_with_flag = omegaverse_omega_gender }
+        }
+        AND = {
+            has_trait_with_flag = omegaverse_omega_gender
+            scope:omegaverse_fated_seeker = { has_trait_with_flag = omegaverse_alpha_gender }
+        }
+    }
+}
+
+# scope: char
+omegaverse_has_fated_mate_trigger = {
+    any_relation = { type = omegaverse_fated_mate }
+}

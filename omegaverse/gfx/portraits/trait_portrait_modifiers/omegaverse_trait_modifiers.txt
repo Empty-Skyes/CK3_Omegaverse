@@ -10,7 +10,6 @@
                 morph = {
                     mode = modify
                     gene = gene_height
-                    template = height_tall
                     value = 0.2
                 }
             }
@@ -27,7 +26,6 @@
                 morph = {
                     mode = modify
                     gene = gene_height
-                    template = height_tall
                     value = 0.1
                 }
             }
@@ -44,35 +42,26 @@
                 morph = {
                     mode = modify
                     gene = gene_height
-                    template = height_tall
                     value = 0.05
                 }
             }
         }
     }
 
-    # doesnt work grrrrr
+    # omegas
+    # no beard is out for now, didnt work in game
     dominant_omega = {
         traits = {
             omegaverse_dominant_omega
         }
 
-        priority = 999
-
         dna_modifiers = {
             human = {
                 morph = {
                     mode = replace
-                    gene = beauty_surface
-                    template = beauty_surface_good
+                    gene = complexion
+                    template = complexion_beauty_1
                     value = 1.0
-                }
-
-                accessory = {
-                    mode = add
-                    gene = beards
-                    template = no_beard
-                    value = 1
                 }
             }
         }
@@ -83,39 +72,15 @@
             omegaverse_standard_omega
         }
 
-        priority = 999
-
         dna_modifiers = {
             human = {
-				morph = {
-					mode = replace
-					gene = complexion
-					template = complexion_beauty_1
-					value = 1.0
-				}
-
-                accessory = {
-                    mode = add
-                    gene = beards
-                    template = no_beard
-                    value = 1
+                morph = {
+                    mode = replace
+                    gene = complexion
+                    template = complexion_beauty_1
+                    value = 1.0
                 }
             }
-        }
-    }
-
-    recessive_omega = {
-        traits = {
-            omegaverse_recessive_omega
-        }
-
-        priority = 999
-
-        accessory = {
-            mode = add
-            gene = beards
-            template = no_beard
-            value = 1
         }
     }
 }

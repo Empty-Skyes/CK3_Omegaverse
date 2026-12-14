@@ -254,3 +254,466 @@ omegaverse_rut_stage_desc = {
         fallback = yes
     }
 }
+
+# ==========================================
+# RELATION TO PLAYER
+#
+# for the hover tooltip
+# one per relation, chained in the gui
+# first one -> "Your ...", rest -> ", ..."
+# so messed up trees show everything
+# e.g. "Your Daughter, Granddaughter, Sister"
+# ==========================================
+OmegaverseRelParent = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_parent_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_mother
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_parent_trigger = yes
+        }
+        localization_key = omegaverse_rel_father
+    }
+}
+
+OmegaverseRelChild = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+            is_female = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_daughter_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_daughter
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_son_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+        }
+        localization_key = omegaverse_rel_son
+    }
+}
+
+OmegaverseRelSibling = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+            is_female = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+                omegaverse_rel_is_child_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_sister_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_sister
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+                omegaverse_rel_is_child_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_brother_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+        }
+        localization_key = omegaverse_rel_brother
+    }
+}
+
+OmegaverseRelGrandparent = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+            is_female = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+                omegaverse_rel_is_child_trigger = yes
+                omegaverse_rel_is_sibling_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_grandmother_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_grandmother
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+                omegaverse_rel_is_child_trigger = yes
+                omegaverse_rel_is_sibling_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_grandfather_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+        }
+        localization_key = omegaverse_rel_grandfather
+    }
+}
+
+OmegaverseRelGrandchild = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+            is_female = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+                omegaverse_rel_is_child_trigger = yes
+                omegaverse_rel_is_sibling_trigger = yes
+                omegaverse_rel_is_grandparent_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_granddaughter_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_granddaughter
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+            OR = {
+                omegaverse_rel_is_parent_trigger = yes
+                omegaverse_rel_is_child_trigger = yes
+                omegaverse_rel_is_sibling_trigger = yes
+                omegaverse_rel_is_grandparent_trigger = yes
+            }
+        }
+        localization_key = omegaverse_rel_grandson_more
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+        }
+        localization_key = omegaverse_rel_grandson
+    }
+}
+
+# ==========================================
+# SCENT LINE
+#
+# for the alpha/omega trait tooltips
+# empty if no scent (betas, old saves)
+# ==========================================
+OmegaverseScentName = {
+    type = character
+
+    text = {
+        trigger = { var:omegaverse_scent = 1 }
+        localization_key = omegaverse_scent_1
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 2 }
+        localization_key = omegaverse_scent_2
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 3 }
+        localization_key = omegaverse_scent_3
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 4 }
+        localization_key = omegaverse_scent_4
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 5 }
+        localization_key = omegaverse_scent_5
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 6 }
+        localization_key = omegaverse_scent_6
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 7 }
+        localization_key = omegaverse_scent_7
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 8 }
+        localization_key = omegaverse_scent_8
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 9 }
+        localization_key = omegaverse_scent_9
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 10 }
+        localization_key = omegaverse_scent_10
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 11 }
+        localization_key = omegaverse_scent_11
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 12 }
+        localization_key = omegaverse_scent_12
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 13 }
+        localization_key = omegaverse_scent_13
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 14 }
+        localization_key = omegaverse_scent_14
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 15 }
+        localization_key = omegaverse_scent_15
+    }
+    text = {
+        trigger = { var:omegaverse_scent = 16 }
+        localization_key = omegaverse_scent_16
+    }
+    text = {
+        localization_key = omegaverse_scent_unknown
+        fallback = yes
+    }
+}
+
+OmegaverseScentLine = {
+    type = character
+
+    text = {
+        trigger = {
+            has_variable = omegaverse_scent
+            OR = {
+                has_trait = omegaverse_in_heat_trait
+                has_trait = omegaverse_in_rut_trait
+            }
+        }
+        localization_key = omegaverse_scent_line_overwhelming
+    }
+    text = {
+        trigger = {
+            has_variable = omegaverse_scent
+            has_trait_with_flag = omegaverse_dominant_subtrait
+        }
+        localization_key = omegaverse_scent_line_strong
+    }
+    text = {
+        trigger = {
+            has_variable = omegaverse_scent
+            has_trait_with_flag = omegaverse_recessive_subtrait
+        }
+        localization_key = omegaverse_scent_line_faint
+    }
+    text = {
+        trigger = { has_variable = omegaverse_scent }
+        localization_key = omegaverse_scent_line
+    }
+}
+
+# ==========================================
+# RELATIONS AFTER THE VANILLA LINE
+#
+# root: hovered char, scope:second: player
+# ", X" if vanilla line is about you (your courtier, son)
+# ", Your X" if vanilla has no relation to you
+# and talks about someone else (daughter of xyz)
+# heir, regent, liege etc stay as vanilla builds them
+# ==========================================
+OmegaverseParentMore = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_parent_trigger = yes
+            is_female = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_mother_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_parent_trigger = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_father_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_parent_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_mother_more
+    }
+    text = {
+        trigger = { omegaverse_rel_is_parent_trigger = yes }
+        localization_key = omegaverse_rel_father_more
+    }
+}
+
+OmegaverseChildMore = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+            is_female = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_daughter_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_son_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_child_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_daughter_more
+    }
+    text = {
+        trigger = { omegaverse_rel_is_child_trigger = yes }
+        localization_key = omegaverse_rel_son_more
+    }
+}
+
+OmegaverseSiblingMore = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+            is_female = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_sister_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_brother_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_sibling_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_sister_more
+    }
+    text = {
+        trigger = { omegaverse_rel_is_sibling_trigger = yes }
+        localization_key = omegaverse_rel_brother_more
+    }
+}
+
+OmegaverseGrandparentMore = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+            is_female = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_grandmother_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_grandfather_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandparent_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_grandmother_more
+    }
+    text = {
+        trigger = { omegaverse_rel_is_grandparent_trigger = yes }
+        localization_key = omegaverse_rel_grandfather_more
+    }
+}
+
+OmegaverseGrandchildMore = {
+    type = character
+
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+            is_female = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_granddaughter_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+            NOT = { has_relation_to = scope:second }
+        }
+        localization_key = omegaverse_rel_grandson_more_your
+    }
+    text = {
+        trigger = {
+            omegaverse_rel_is_grandchild_trigger = yes
+            is_female = yes
+        }
+        localization_key = omegaverse_rel_granddaughter_more
+    }
+    text = {
+        trigger = { omegaverse_rel_is_grandchild_trigger = yes }
+        localization_key = omegaverse_rel_grandson_more
+    }
+}

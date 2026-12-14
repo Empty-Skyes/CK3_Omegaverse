@@ -1,4 +1,41 @@
 ﻿# ==========================================
 # SAVE VERSION
 # ==========================================
-omegaverse_current_save_version = 1
+# 1.1.2 = 1, 2.0.0 = 2 (one migration block, nothing gated per version)
+omegaverse_current_save_version = 2
+
+# ==========================================
+# DEBUG COUNTS
+# ==========================================
+omegaverse_debug_parents_count = {
+    value = 0
+    every_in_list = {
+        variable = omegaverse_parents
+        add = 1
+    }
+}
+
+omegaverse_debug_children_count = {
+    value = 0
+    every_in_list = {
+        variable = omegaverse_children
+        add = 1
+    }
+}
+
+omegaverse_debug_grandparents_count = {
+    value = 0
+    every_in_list = {
+        variable = omegaverse_grandparents
+        add = 1
+    }
+}
+
+omegaverse_debug_siblings_count = {
+    value = 0
+    every_in_list = {
+        variable = omegaverse_siblings
+        add = 1
+    }
+}
+
