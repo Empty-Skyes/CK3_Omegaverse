@@ -214,8 +214,10 @@ omegaverse_fix_vanilla_parentage_effect = {
             omegaverse_has_valid_birth_sire_trigger = yes
         }
 
+        # slot picked at birth (same sex) -> keep it
         if = {
             limit = {
+                NOT = { exists = var:omegaverse_slot_parent }
                 NOT = { exists = father }
                 var:omegaverse_sire = { is_male = yes }
             }
@@ -223,6 +225,7 @@ omegaverse_fix_vanilla_parentage_effect = {
         }
         else_if = {
             limit = {
+                NOT = { exists = var:omegaverse_slot_parent }
                 NOT = { exists = mother }
                 var:omegaverse_sire = { is_female = yes }
             }
@@ -230,8 +233,10 @@ omegaverse_fix_vanilla_parentage_effect = {
         }
 
         # same sex, slot went to the sire (dev v6/v7) -> back to bearer
+        # not for kids w the house parent rule (var omegaverse_slot_parent)
         if = {
             limit = {
+                NOT = { exists = var:omegaverse_slot_parent }
                 exists = var:omegaverse_bearer
                 var:omegaverse_bearer = {
                     is_alive = yes
@@ -358,6 +363,55 @@ omegaverse_fix_vanilla_parentage_effect = {
 }
 
 # ==========================================
+# SAME SEX SLOT MIGRATION (save version 3)
+#
+# scope: char
+# kids born before the house parent rule:
+# same sex parents, kid in the sires house
+# (not the bearers), no bastard, no secret,
+# no concubine -> was a patrilineal marriage
+# -> sire takes the slot like new births,
+# bearer gives claims instead
+# kids already w var omegaverse_slot_parent skip
+# ==========================================
+omegaverse_migrate_same_sex_slot_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            has_character_flag = omegaverse_child
+            NOT = { exists = var:omegaverse_slot_parent }
+            NOT = { has_character_flag = omegaverse_secret_bastard }
+            NOR = {
+                has_trait = bastard
+                has_trait = wild_oat
+                has_trait = legitimized_bastard
+            }
+            omegaverse_has_valid_birth_sire_trigger = yes
+            exists = var:omegaverse_bearer
+            var:omegaverse_bearer = { sex_same_as = prev.var:omegaverse_sire }
+            exists = house
+            exists = var:omegaverse_sire.house
+            house = var:omegaverse_sire.house
+            NOT = { var:omegaverse_bearer = { house ?= prev.var:omegaverse_sire.house } }
+            NOT = { var:omegaverse_bearer = { is_concubine_of = prev.var:omegaverse_sire } }
+            NOT = { var:omegaverse_sire = { is_concubine_of = prev.var:omegaverse_bearer } }
+        }
+
+        if = {
+            limit = { var:omegaverse_sire = { is_female = yes } }
+            set_mother = var:omegaverse_sire
+        }
+        else = {
+            set_father = var:omegaverse_sire
+        }
+        set_variable = { name = omegaverse_slot_parent value = var:omegaverse_sire }
+
+        # bearer w/o slot now -> claims
+        omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_bearer }
+    }
+}
+
+# ==========================================
 # NEWBORN COURT
 #
 # scope: newborn
@@ -458,17 +512,112 @@ omegaverse_link_siblings_effect = {
 }
 
 # ==========================================
+# NEWBORN VANILLA SLOTS
+#
+# scope: newborn, after the adultery check
+# needs scope:omegaverse_bearer, sire optional
+# one slot per sex, so same sex pairs share one
+#
+# other parent = presumed spouse (secret
+#   bastard) or the sire
+# same sex n married -> the house parent gets
+#   it, like vanilla the kid inherits from whoever
+#   gives the house (patri = other, matri = bearer)
+# else bearer first, other parent the free slot
+#   if other sex
+# hidden sire never gets a slot, only real_father
+# slotless parent -> claims (house effect)
+# ==========================================
+omegaverse_set_newborn_slots_effect = {
+    clear_saved_scope = omegaverse_slot_other
+    clear_saved_scope = omegaverse_slot_first
+
+    # who stands next to the bearer
+    if = {
+        limit = {
+            has_character_flag = omegaverse_secret_bastard
+            exists = scope:omegaverse_presumed_parent
+        }
+        scope:omegaverse_presumed_parent = { save_temporary_scope_as = omegaverse_slot_other }
+    }
+    else_if = {
+        limit = { exists = scope:omegaverse_sire }
+        scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_slot_other }
+    }
+
+    # same sex married + patri -> other parent gives the house, gets the slot
+    if = {
+        limit = {
+            exists = scope:omegaverse_slot_other
+            scope:omegaverse_bearer = {
+                sex_same_as = scope:omegaverse_slot_other
+                is_spouse_of = scope:omegaverse_slot_other
+                omegaverse_is_matrilineal_marriage_trigger = no
+            }
+        }
+        scope:omegaverse_slot_other = { save_temporary_scope_as = omegaverse_slot_first }
+    }
+    else = {
+        scope:omegaverse_bearer = { save_temporary_scope_as = omegaverse_slot_first }
+    }
+
+    if = {
+        limit = { scope:omegaverse_slot_first = { is_female = yes } }
+        set_mother = scope:omegaverse_slot_first
+    }
+    else = {
+        set_father = scope:omegaverse_slot_first
+    }
+
+    # free slot for the other parent (other sex only)
+    if = {
+        limit = {
+            exists = scope:omegaverse_slot_other
+            NOT = { scope:omegaverse_slot_other = { sex_same_as = scope:omegaverse_bearer } }
+        }
+        if = {
+            limit = { scope:omegaverse_slot_other = { is_female = yes } }
+            set_mother = scope:omegaverse_slot_other
+        }
+        else = {
+            set_father = scope:omegaverse_slot_other
+        }
+    }
+
+    # same sex -> remember who got the slot, parentage repair keeps it
+    if = {
+        limit = {
+            exists = scope:omegaverse_slot_other
+            scope:omegaverse_slot_other = { sex_same_as = scope:omegaverse_bearer }
+        }
+        set_variable = { name = omegaverse_slot_parent value = scope:omegaverse_slot_first }
+    }
+
+    # biological father of a secret bastard
+    if = {
+        limit = {
+            has_character_flag = omegaverse_secret_bastard
+            exists = scope:omegaverse_sire
+            scope:omegaverse_sire = { is_male = yes }
+            NOT = { father ?= scope:omegaverse_sire }
+        }
+        set_real_father = scope:omegaverse_sire
+    }
+
+    # secret after the slots, vanilla validity reads them
+    omegaverse_add_hidden_sire_secret_effect = yes
+}
+
+# ==========================================
 # ADULTERY / SECRET BASTARD
 #
-# scope: newborn, after vanilla parentage
+# scope: newborn, before the vanilla slots
 # bearer married to someone who isnt the sire
 # -> looks legit, spouse is presumed parent,
 #    sire = real_father, bearer gets the
 #    vanilla disputed heritage secret
-# female bearer: husband takes the father slot
-# male bearer: wife takes the mother slot
-# male bearer: keeps father slot, male sire
-#   becomes real_father
+# slots are set after this (slots effect),
+#   presumed parent takes the sires place
 # confessed (flag omegaverse_bastard_known)
 #   -> skipped, child is a known bastard
 # spouse cant sire (eg omega + omega)
@@ -501,33 +650,7 @@ omegaverse_set_newborn_adultery_effect = {
         # own var bc var:omegaverse_sire gets reused if this kid gets pregnant
         set_variable = { name = omegaverse_hidden_sire value = scope:omegaverse_sire }
 
-        # husband as presumed father
-        if = {
-            limit = {
-                scope:omegaverse_bearer = { is_female = yes }
-                scope:omegaverse_presumed_parent = { is_male = yes }
-            }
-            set_father = scope:omegaverse_presumed_parent
-        }
-        # wife as presumed mother (male bearer)
-        else_if = {
-            limit = {
-                scope:omegaverse_bearer = { is_male = yes }
-                scope:omegaverse_presumed_parent = { is_female = yes }
-            }
-            set_mother = scope:omegaverse_presumed_parent
-        }
-
-        # biological father
-        if = {
-            limit = {
-                scope:omegaverse_sire = { is_male = yes }
-                NOT = { father ?= scope:omegaverse_sire }
-            }
-            set_real_father = scope:omegaverse_sire
-        }
-
-        omegaverse_add_hidden_sire_secret_effect = yes
+        # slots, real_father n the secret -> omegaverse_set_newborn_slots_effect
 
         # family lists show it like vanilla does: presumed parent, not the sire
         omegaverse_swap_family_parent_effect = {
@@ -1026,11 +1149,19 @@ omegaverse_set_newborn_house_effect = {
         set_to_lowborn = yes
     }
 
-    # sire has no vanilla slot (same sex) -> kid
-    # gets claims on the sires stuff instead
+    # parent w/o vanilla slot (same sex) -> kid
+    # gets claims on their stuff instead
     if = {
         limit = { exists = scope:omegaverse_sire }
         omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_sire }
+    }
+    omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_bearer }
+    if = {
+        limit = {
+            has_character_flag = omegaverse_secret_bastard
+            exists = scope:omegaverse_presumed_parent
+        }
+        omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_presumed_parent }
     }
 }
 
@@ -1038,20 +1169,24 @@ omegaverse_set_newborn_house_effect = {
 # SIRE CLAIMS
 #
 # scope: kid
-# vanilla slot always prefers bearer, so in
-# same sex pairs the sire has no slot n the
-# kid cant inherit from them -> weak claims
-# on the sires titles (duchy+ n primary) n
-# copies of the sires own claims
-# only if known (no secret bastard)
+# same sex pairs share one vanilla slot, the
+# parent w/o it (sire, bearer or presumed
+# spouse) cant pass titles -> weak claims on
+# their titles (duchy+ n primary) n copies of
+# their own claims
+# not for a hidden sire (until revealed)
+# not for bastards, vanilla bastards get nothing
+#   from parents (legitimized -> on_trait_gained)
 # ==========================================
 omegaverse_give_sire_claims_effect = {
     if = {
         limit = {
             is_alive = yes
+            NOT = { has_trait = bastard }
             OR = {
                 NOT = { has_character_flag = omegaverse_secret_bastard }
                 has_character_flag = omegaverse_heritage_revealed
+                var:omegaverse_presumed_parent ?= $SIRE$
             }
             NOT = { father ?= $SIRE$ }
             NOT = { mother ?= $SIRE$ }

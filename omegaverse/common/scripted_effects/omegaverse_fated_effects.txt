@@ -191,7 +191,11 @@ omegaverse_fated_both_accepted_effect = {
                 NOT = { any_relation = { type = omegaverse_mate NOT = { this = scope:omegaverse_fated_accepter } } }
             }
         }
-        set_relation_omegaverse_mate = $OTHER$
+        # already mates, relation cant be set twice
+        if = {
+            limit = { NOT = { has_relation_omegaverse_mate = $OTHER$ } }
+            set_relation_omegaverse_mate = $OTHER$
+        }
     }
     else = {
         custom_tooltip = omegaverse_fated.0002.a.old_mate.tt

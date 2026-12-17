@@ -42,3 +42,11 @@
  # ==========================================
  omegaverse_birth.1003.desc:0 "[omegaverse_bearer.GetFirstName] has given birth to [child.GetFirstName], my [child.Custom('GetDaughterSon')]!"
  omegaverse_birth.1003.toast:0 "[omegaverse_bearer.GetFirstName] has given birth to your [child.Custom('GetDaughterSon')], [child.GetFirstName]."
+
+ # ==========================================
+ # FAMILY TAB HEADINGS
+ #
+ # count from the omegaverse lists, vanilla counts vanilla kids
+ # ==========================================
+ omegaverse_cv_children_heading:0 "$CHILDREN$ #weak ([GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children'))])#!"
+ omegaverse_cv_siblings_heading:0 "$SIBLINGS$ #weak ([GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings'))])#!"

@@ -1,8 +1,8 @@
 ﻿# ==========================================
 # SAVE VERSION
 # ==========================================
-# 1.1.2 = 1, 2.0.0 = 2 (one migration block, nothing gated per version)
-omegaverse_current_save_version = 2
+# 1.1.2 = 1, dev 2.0.0 = 2, 2.1.0 = 3 (one migration block, nothing gated per version)
+omegaverse_current_save_version = 3
 
 # ==========================================
 # DEBUG COUNTS

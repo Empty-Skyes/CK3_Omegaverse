@@ -64,6 +64,42 @@ omegaverse_vanilla_genetics = {
 on_trait_gained = {
     on_actions = {
         omegaverse_trait_gained
+        omegaverse_legitimized_gained
+    }
+}
+
+# ==========================================
+# LEGITIMIZED
+#
+# bastards get no claims from a slotless
+# parent, legitimized -> they get them now
+# 1 day later so bastard is gone for sure
+# ==========================================
+omegaverse_legitimized_gained = {
+    trigger = {
+        scope:trait = trait:legitimized_bastard
+        has_character_flag = omegaverse_child
+    }
+    on_actions = {
+        delay = { days = 1 }
+        omegaverse_legitimized_claims
+    }
+}
+
+omegaverse_legitimized_claims = {
+    trigger = {
+        is_alive = yes
+        NOT = { has_trait = bastard }
+    }
+    effect = {
+        if = {
+            limit = { exists = var:omegaverse_bearer }
+            omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_bearer }
+        }
+        if = {
+            limit = { omegaverse_has_valid_birth_sire_trigger = yes }
+            omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_sire }
+        }
     }
 }
 

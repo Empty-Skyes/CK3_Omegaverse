@@ -1,0 +1,404 @@
+﻿# ==========================================
+# SECONDARY GENDER CHANCES
+#
+# base weights of our system (pair genetics,
+# game start), no settings per pair
+#
+# the user picks ONE preset = the mix the
+# world should have (what courtiers etc roll)
+# births: parents shift the odds around that
+# mix (pair / basic roll x preset), then the
+# floor: every possible gender keeps 10%
+# default preset = basic roll = old %
+# ==========================================
+
+# ---- preset ----
+# global var omegaverse_setting_preset
+# 0 / not set = default (old %)
+# 1 = alpha n omega (no betas, floor keeps 10%)
+# 2 = even (33 / 33 / 33)
+# 3 = granular, global vars omegaverse_setting_pref_alpha/beta/omega (0 - 5, not set = 3)
+omegaverse_preset = {
+    value = 0
+    if = {
+        limit = { has_global_variable = omegaverse_setting_preset }
+        value = global_var:omegaverse_setting_preset
+    }
+}
+
+omegaverse_pref_alpha = {
+    # default -> basic roll, parents roll the old %
+    value = omegaverse_chance_base_alpha
+    if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 1
+        }
+        value = 50
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 2
+        }
+        value = 1
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 3
+        }
+        value = 3
+        if = {
+            limit = { has_global_variable = omegaverse_setting_pref_alpha }
+            value = global_var:omegaverse_setting_pref_alpha
+        }
+    }
+}
+
+omegaverse_pref_beta = {
+    # default -> basic roll, parents roll the old %
+    value = omegaverse_chance_base_beta
+    if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 1
+        }
+        value = 0
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 2
+        }
+        value = 1
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 3
+        }
+        value = 3
+        if = {
+            limit = { has_global_variable = omegaverse_setting_pref_beta }
+            value = global_var:omegaverse_setting_pref_beta
+        }
+    }
+}
+
+omegaverse_pref_omega = {
+    # default -> basic roll, parents roll the old %
+    value = omegaverse_chance_base_omega
+    if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 1
+        }
+        value = 50
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 2
+        }
+        value = 1
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_preset
+            global_var:omegaverse_setting_preset = 3
+        }
+        value = 3
+        if = {
+            limit = { has_global_variable = omegaverse_setting_pref_omega }
+            value = global_var:omegaverse_setting_pref_omega
+        }
+    }
+}
+
+# ---- subtype preset ----
+# global var omegaverse_setting_sub_preset
+# 0 / not set = default (old %)
+# 1 = dominant n recessive (no standard, floor keeps 10%)
+# 2 = even (33 / 33 / 33)
+# 3 = granular, global vars omegaverse_setting_sub_pref_dominant/standard/recessive (0 - 5, not set = 3)
+omegaverse_sub_pref_dominant = {
+    # default -> basic subtype roll, parents roll the old %
+    value = omegaverse_chance_basesub_dominant
+    if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 1
+        }
+        value = 50
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 2
+        }
+        value = 1
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 3
+        }
+        value = 3
+        if = {
+            limit = { has_global_variable = omegaverse_setting_sub_pref_dominant }
+            value = global_var:omegaverse_setting_sub_pref_dominant
+        }
+    }
+}
+
+omegaverse_sub_pref_standard = {
+    # default -> basic subtype roll, parents roll the old %
+    value = omegaverse_chance_basesub_standard
+    if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 1
+        }
+        value = 0
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 2
+        }
+        value = 1
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 3
+        }
+        value = 3
+        if = {
+            limit = { has_global_variable = omegaverse_setting_sub_pref_standard }
+            value = global_var:omegaverse_setting_sub_pref_standard
+        }
+    }
+}
+
+omegaverse_sub_pref_recessive = {
+    # default -> basic subtype roll, parents roll the old %
+    value = omegaverse_chance_basesub_recessive
+    if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 1
+        }
+        value = 50
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 2
+        }
+        value = 1
+    }
+    else_if = {
+        limit = {
+            has_global_variable = omegaverse_setting_sub_preset
+            global_var:omegaverse_setting_sub_preset = 3
+        }
+        value = 3
+        if = {
+            limit = { has_global_variable = omegaverse_setting_sub_pref_recessive }
+            value = global_var:omegaverse_setting_sub_pref_recessive
+        }
+    }
+}
+
+# ---- diversity floor ----
+# min % every gender n subtype keeps in a roll
+# fixed by us, no setting, so no gender can
+# die out in a line whatever the user picks
+omegaverse_diversity_floor = {
+    value = 10
+}
+
+# ---- alpha + omega ----
+omegaverse_chance_ao_alpha = {
+    value = 40
+}
+
+omegaverse_chance_ao_beta = {
+    value = 20
+}
+
+omegaverse_chance_ao_omega = {
+    value = 40
+}
+
+# ---- alpha + beta ----
+omegaverse_chance_ab_alpha = {
+    value = 55
+}
+
+omegaverse_chance_ab_beta = {
+    value = 35
+}
+
+omegaverse_chance_ab_omega = {
+    value = 10
+}
+
+# ---- beta + omega ----
+omegaverse_chance_bo_alpha = {
+    value = 10
+}
+
+omegaverse_chance_bo_beta = {
+    value = 35
+}
+
+omegaverse_chance_bo_omega = {
+    value = 55
+}
+
+# ---- beta + beta ----
+omegaverse_chance_bb_alpha = {
+    value = 10
+}
+
+omegaverse_chance_bb_beta = {
+    value = 80
+}
+
+omegaverse_chance_bb_omega = {
+    value = 10
+}
+
+# ---- basic roll (no parents, alpha + alpha, omega + omega) ----
+omegaverse_chance_base_alpha = {
+    value = 15
+}
+
+omegaverse_chance_base_beta = {
+    value = 70
+}
+
+omegaverse_chance_base_omega = {
+    value = 15
+}
+
+# ---- dominant + dominant ----
+omegaverse_chance_dd_dominant = {
+    value = 80
+}
+
+omegaverse_chance_dd_standard = {
+    value = 15
+}
+
+omegaverse_chance_dd_recessive = {
+    value = 5
+}
+
+# ---- dominant + recessive ----
+omegaverse_chance_dr_dominant = {
+    value = 25
+}
+
+omegaverse_chance_dr_standard = {
+    value = 50
+}
+
+omegaverse_chance_dr_recessive = {
+    value = 25
+}
+
+# ---- recessive + recessive ----
+omegaverse_chance_rr_dominant = {
+    value = 5
+}
+
+omegaverse_chance_rr_standard = {
+    value = 15
+}
+
+omegaverse_chance_rr_recessive = {
+    value = 80
+}
+
+# ---- dominant + standard ----
+omegaverse_chance_ds_dominant = {
+    value = 45
+}
+
+omegaverse_chance_ds_standard = {
+    value = 50
+}
+
+omegaverse_chance_ds_recessive = {
+    value = 5
+}
+
+# ---- recessive + standard ----
+omegaverse_chance_rs_dominant = {
+    value = 5
+}
+
+omegaverse_chance_rs_standard = {
+    value = 50
+}
+
+omegaverse_chance_rs_recessive = {
+    value = 45
+}
+
+# ---- basic subtype roll (standard + standard, no parents, game start) ----
+omegaverse_chance_basesub_dominant = {
+    value = 10
+}
+
+omegaverse_chance_basesub_standard = {
+    value = 80
+}
+
+omegaverse_chance_basesub_recessive = {
+    value = 10
+}
+
+# ---- game start, childless adults ----
+omegaverse_chance_start_childless_alpha = {
+    value = 15
+}
+
+omegaverse_chance_start_childless_beta = {
+    value = 80
+}
+
+omegaverse_chance_start_childless_omega = {
+    value = 15
+}
+
+# ---- game start, men w kids ----
+omegaverse_chance_start_father_alpha = {
+    value = 50
+}
+
+omegaverse_chance_start_father_beta = {
+    value = 50
+}
+
+# ---- game start, women w kids ----
+omegaverse_chance_start_mother_beta = {
+    value = 50
+}
+
+omegaverse_chance_start_mother_omega = {
+    value = 50
+}
+
+# ---- game start, pregnant (no alpha) ----
+omegaverse_chance_start_pregnant_beta = {
+    value = 50
+}
+
+omegaverse_chance_start_pregnant_omega = {
+    value = 50
+}

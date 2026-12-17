@@ -4,8 +4,13 @@
 # GENETICS
 # determine_abo
 #   clear_destiny
+#   roll_abo_effect
+#       abo_weights_effect
+#           weights_effect
+#               diversity_floor_effect
 #   basic_abo_roll (fallback)
 #   determine_subtype
+#       roll_sub_effect (same as abo)
 #       basic_sub_roll (fallback)
 #
 # MANIFESTATION
@@ -38,127 +43,85 @@
 # ======================================
 # TRAIT GENETICS
 #
+# weights are script values (omegaverse_chance_*)
+# base % below, user preference multiplies
+# them (omegaverse_pref_*, see roll_abo_effect)
+# every gender keeps at least the diversity
+# floor (10%) so no line runs out of one
+#
 # Pair:  A / B / O  % for child
 # A+O   40% / 20% / 40%
 # A+B   55% / 35% / 10%
 # B+O   10% / 35% / 55%
 # B+B   10% / 80% / 10%
+# else  basic roll
 # ======================================
 omegaverse_determine_abo = {
     omegaverse_clear_destiny = yes
 
     add_character_flag = omegaverse_secondary_gender_hidden
 
-    # parent gender checks
+    # alpha + omega
     if = {
         limit = {
             exists = var:omegaverse_sire
             exists = var:omegaverse_bearer
-
-            var:omegaverse_sire = {
-                has_trait_with_flag = omegaverse_alpha_gender
-            }
-
-            var:omegaverse_bearer = {
-                has_trait_with_flag = omegaverse_omega_gender
-            }
+            var:omegaverse_sire = { has_trait_with_flag = omegaverse_alpha_gender }
+            var:omegaverse_bearer = { has_trait_with_flag = omegaverse_omega_gender }
         }
-
-        random_list = {
-            40 = {
-                add_character_flag = omegaverse_destined_alpha
-            }
-            20 = {
-                add_character_flag = omegaverse_destined_beta
-            }
-            40 = {
-                add_character_flag = omegaverse_destined_omega
-            }
+        omegaverse_roll_abo_effect = {
+            PREF = yes
+            ALPHA = omegaverse_chance_ao_alpha
+            BETA = omegaverse_chance_ao_beta
+            OMEGA = omegaverse_chance_ao_omega
         }
     }
-
+    # alpha + beta
     else_if = {
         limit = {
             exists = var:omegaverse_sire
             exists = var:omegaverse_bearer
-
-            var:omegaverse_sire = {
-                has_trait_with_flag = omegaverse_alpha_gender
-            }
-
-            var:omegaverse_bearer = {
-                has_trait_with_flag = omegaverse_beta_gender
-            }
+            var:omegaverse_sire = { has_trait_with_flag = omegaverse_alpha_gender }
+            var:omegaverse_bearer = { has_trait_with_flag = omegaverse_beta_gender }
         }
-
-        random_list = {
-            55 = {
-                add_character_flag = omegaverse_destined_alpha
-            }
-            35 = {
-                add_character_flag = omegaverse_destined_beta
-            }
-            10 = {
-                add_character_flag = omegaverse_destined_omega
-            }
+        omegaverse_roll_abo_effect = {
+            PREF = yes
+            ALPHA = omegaverse_chance_ab_alpha
+            BETA = omegaverse_chance_ab_beta
+            OMEGA = omegaverse_chance_ab_omega
         }
     }
-
+    # beta + omega
     else_if = {
         limit = {
             exists = var:omegaverse_sire
             exists = var:omegaverse_bearer
-
-            var:omegaverse_sire = {
-                has_trait_with_flag = omegaverse_beta_gender
-            }
-
-            var:omegaverse_bearer = {
-                has_trait_with_flag = omegaverse_omega_gender
-            }
+            var:omegaverse_sire = { has_trait_with_flag = omegaverse_beta_gender }
+            var:omegaverse_bearer = { has_trait_with_flag = omegaverse_omega_gender }
         }
-
-        random_list = {
-            10 = {
-                add_character_flag = omegaverse_destined_alpha
-            }
-            35 = {
-                add_character_flag = omegaverse_destined_beta
-            }
-            55 = {
-                add_character_flag = omegaverse_destined_omega
-            }
+        omegaverse_roll_abo_effect = {
+            PREF = yes
+            ALPHA = omegaverse_chance_bo_alpha
+            BETA = omegaverse_chance_bo_beta
+            OMEGA = omegaverse_chance_bo_omega
         }
     }
-
+    # beta + beta
     else_if = {
         limit = {
             exists = var:omegaverse_sire
             exists = var:omegaverse_bearer
-
-            var:omegaverse_sire = {
-                has_trait_with_flag = omegaverse_beta_gender
-            }
-
-            var:omegaverse_bearer = {
-                has_trait_with_flag = omegaverse_beta_gender
-            }
+            var:omegaverse_sire = { has_trait_with_flag = omegaverse_beta_gender }
+            var:omegaverse_bearer = { has_trait_with_flag = omegaverse_beta_gender }
         }
-
-        random_list = {
-            10 = {
-                add_character_flag = omegaverse_destined_alpha
-            }
-            80 = {
-                add_character_flag = omegaverse_destined_beta
-            }
-            10 = {
-                add_character_flag = omegaverse_destined_omega
-            }
+        omegaverse_roll_abo_effect = {
+            PREF = yes
+            ALPHA = omegaverse_chance_bb_alpha
+            BETA = omegaverse_chance_bb_beta
+            OMEGA = omegaverse_chance_bb_omega
         }
     }
-
-    # fallback
+    # no parents, alpha + alpha, omega + omega
     else = {
         omegaverse_basic_abo_roll = yes
     }
@@ -168,7 +131,350 @@ omegaverse_determine_abo = {
 }
 
 # ======================================
+# ABO ROLL
+#
+# PREF = yes/no, use the preset
+#   (no at game start, nothing set yet)
+# ALPHA/BETA/OMEGA = base weights (script
+# values or numbers), 0 = not possible here
+# (eg game start: pregnant cant be alpha)
+# ======================================
+omegaverse_roll_abo_effect = {
+    # hidden, tooltip pass cant read the local vars
+    hidden_effect = {
+        omegaverse_abo_weights_effect = {
+            PREF = $PREF$
+            ALPHA = $ALPHA$
+            BETA = $BETA$
+            OMEGA = $OMEGA$
+        }
+
+        random_list = {
+            0 = {
+                modifier = { add = local_var:omegaverse_w_1 }
+                add_character_flag = omegaverse_destined_alpha
+            }
+            0 = {
+                modifier = { add = local_var:omegaverse_w_2 }
+                add_character_flag = omegaverse_destined_beta
+            }
+            0 = {
+                modifier = { add = local_var:omegaverse_w_3 }
+                add_character_flag = omegaverse_destined_omega
+            }
+        }
+    }
+}
+
+# ======================================
+# SUBTYPE ROLL
+#
+# same as abo roll w dominant/standard/recessive
+# ======================================
+omegaverse_roll_sub_effect = {
+    # hidden, tooltip pass cant read the local vars
+    hidden_effect = {
+        omegaverse_sub_weights_effect = {
+            PREF = $PREF$
+            DOMINANT = $DOMINANT$
+            STANDARD = $STANDARD$
+            RECESSIVE = $RECESSIVE$
+        }
+
+        random_list = {
+            0 = {
+                modifier = { add = local_var:omegaverse_w_1 }
+                add_character_flag = omegaverse_destined_dominant
+            }
+            0 = {
+                modifier = { add = local_var:omegaverse_w_2 }
+                add_character_flag = omegaverse_destined_standard
+            }
+            0 = {
+                modifier = { add = local_var:omegaverse_w_3 }
+                add_character_flag = omegaverse_destined_recessive
+            }
+        }
+    }
+}
+
+# ======================================
+# ABO / SUBTYPE WEIGHTS
+#
+# local vars omegaverse_w_1/2/3 as end %
+# (1 = alpha/dominant, 2 = beta/standard,
+#  3 = omega/recessive, debug preview uses them too)
+# ======================================
+omegaverse_abo_weights_effect = {
+    omegaverse_weights_effect = {
+        PREF = $PREF$
+        W1 = $ALPHA$
+        W2 = $BETA$
+        W3 = $OMEGA$
+        P1 = omegaverse_pref_alpha
+        P2 = omegaverse_pref_beta
+        P3 = omegaverse_pref_omega
+        M1 = omegaverse_chance_base_alpha
+        M2 = omegaverse_chance_base_beta
+        M3 = omegaverse_chance_base_omega
+    }
+}
+
+omegaverse_sub_weights_effect = {
+    omegaverse_weights_effect = {
+        PREF = $PREF$
+        W1 = $DOMINANT$
+        W2 = $STANDARD$
+        W3 = $RECESSIVE$
+        P1 = omegaverse_sub_pref_dominant
+        P2 = omegaverse_sub_pref_standard
+        P3 = omegaverse_sub_pref_recessive
+        M1 = omegaverse_chance_basesub_dominant
+        M2 = omegaverse_chance_basesub_standard
+        M3 = omegaverse_chance_basesub_recessive
+    }
+}
+
+# ======================================
+# WEIGHTS
+#
+# W = base weights, P = preset mix,
+# M = basic roll weights
+# 1 - base weight, 0 marks it as impossible
+# 2 - x preset mix / basic roll (if PREF = yes)
+#     so the basic roll gives exactly the preset
+#     n parents shift around it
+# 3 - diversity floor (2 passes, raising one
+#     can push another under)
+# ======================================
+omegaverse_weights_effect = {
+    set_local_variable = { name = omegaverse_w_1 value = $W1$ }
+    if = {
+        limit = { local_var:omegaverse_w_1 > 0 }
+        set_local_variable = { name = omegaverse_w_1_ok value = 1 }
+        if = {
+            limit = { always = $PREF$ }
+            set_local_variable = {
+                name = omegaverse_w_1
+                value = {
+                    value = local_var:omegaverse_w_1
+                    multiply = $P1$
+                    divide = $M1$
+                }
+            }
+        }
+    }
+    else = {
+        set_local_variable = { name = omegaverse_w_1_ok value = 0 }
+        set_local_variable = { name = omegaverse_w_1 value = 0 }
+    }
+    set_local_variable = { name = omegaverse_w_2 value = $W2$ }
+    if = {
+        limit = { local_var:omegaverse_w_2 > 0 }
+        set_local_variable = { name = omegaverse_w_2_ok value = 1 }
+        if = {
+            limit = { always = $PREF$ }
+            set_local_variable = {
+                name = omegaverse_w_2
+                value = {
+                    value = local_var:omegaverse_w_2
+                    multiply = $P2$
+                    divide = $M2$
+                }
+            }
+        }
+    }
+    else = {
+        set_local_variable = { name = omegaverse_w_2_ok value = 0 }
+        set_local_variable = { name = omegaverse_w_2 value = 0 }
+    }
+    set_local_variable = { name = omegaverse_w_3 value = $W3$ }
+    if = {
+        limit = { local_var:omegaverse_w_3 > 0 }
+        set_local_variable = { name = omegaverse_w_3_ok value = 1 }
+        if = {
+            limit = { always = $PREF$ }
+            set_local_variable = {
+                name = omegaverse_w_3
+                value = {
+                    value = local_var:omegaverse_w_3
+                    multiply = $P3$
+                    divide = $M3$
+                }
+            }
+        }
+    }
+    else = {
+        set_local_variable = { name = omegaverse_w_3_ok value = 0 }
+        set_local_variable = { name = omegaverse_w_3 value = 0 }
+    }
+
+    omegaverse_diversity_floor_effect = yes
+    omegaverse_diversity_floor_effect = yes
+}
+
+# ======================================
+# DIVERSITY FLOOR
+#
+# local vars omegaverse_w_1/beta/omega
+# -> turned into % of the total
+# possible option under the floor -> floor,
+# the rest shrinks to fit (keeps its ratio)
+# impossible ones (_ok = 0) stay 0
+# floor = omegaverse_diversity_floor (fixed 10)
+# ======================================
+omegaverse_diversity_floor_effect = {
+    set_local_variable = { name = omegaverse_w_floor value = omegaverse_diversity_floor }
+    set_local_variable = {
+        name = omegaverse_w_total
+        value = {
+            add = local_var:omegaverse_w_1
+            add = local_var:omegaverse_w_2
+            add = local_var:omegaverse_w_3
+        }
+    }
+
+    # all 0 (preference 0 on everything possible) -> even split
+    if = {
+        limit = { local_var:omegaverse_w_total <= 0 }
+        if = {
+            limit = { local_var:omegaverse_w_1_ok = 1 }
+            set_local_variable = { name = omegaverse_w_1 value = 1 }
+        }
+        if = {
+            limit = { local_var:omegaverse_w_2_ok = 1 }
+            set_local_variable = { name = omegaverse_w_2 value = 1 }
+        }
+        if = {
+            limit = { local_var:omegaverse_w_3_ok = 1 }
+            set_local_variable = { name = omegaverse_w_3 value = 1 }
+        }
+        set_local_variable = {
+            name = omegaverse_w_total
+            value = {
+                add = local_var:omegaverse_w_1_ok
+                add = local_var:omegaverse_w_2_ok
+                add = local_var:omegaverse_w_3_ok
+            }
+        }
+    }
+
+    # weights -> %
+    set_local_variable = {
+        name = omegaverse_w_1
+        value = { value = local_var:omegaverse_w_1 multiply = 100 divide = local_var:omegaverse_w_total }
+    }
+    set_local_variable = {
+        name = omegaverse_w_2
+        value = { value = local_var:omegaverse_w_2 multiply = 100 divide = local_var:omegaverse_w_total }
+    }
+    set_local_variable = {
+        name = omegaverse_w_3
+        value = { value = local_var:omegaverse_w_3 multiply = 100 divide = local_var:omegaverse_w_total }
+    }
+
+    # low = % taken by the floor, high = % of the rest
+    set_local_variable = { name = omegaverse_w_low value = 0 }
+    set_local_variable = { name = omegaverse_w_high value = 0 }
+    if = {
+        limit = {
+            local_var:omegaverse_w_1_ok = 1
+            local_var:omegaverse_w_1 < local_var:omegaverse_w_floor
+        }
+        change_local_variable = { name = omegaverse_w_low add = local_var:omegaverse_w_floor }
+    }
+    else = {
+        change_local_variable = { name = omegaverse_w_high add = local_var:omegaverse_w_1 }
+    }
+    if = {
+        limit = {
+            local_var:omegaverse_w_2_ok = 1
+            local_var:omegaverse_w_2 < local_var:omegaverse_w_floor
+        }
+        change_local_variable = { name = omegaverse_w_low add = local_var:omegaverse_w_floor }
+    }
+    else = {
+        change_local_variable = { name = omegaverse_w_high add = local_var:omegaverse_w_2 }
+    }
+    if = {
+        limit = {
+            local_var:omegaverse_w_3_ok = 1
+            local_var:omegaverse_w_3 < local_var:omegaverse_w_floor
+        }
+        change_local_variable = { name = omegaverse_w_low add = local_var:omegaverse_w_floor }
+    }
+    else = {
+        change_local_variable = { name = omegaverse_w_high add = local_var:omegaverse_w_3 }
+    }
+
+    # nothing under the floor -> done
+    if = {
+        limit = {
+            local_var:omegaverse_w_low > 0
+            local_var:omegaverse_w_high > 0
+        }
+        if = {
+            limit = {
+                local_var:omegaverse_w_1_ok = 1
+                local_var:omegaverse_w_1 < local_var:omegaverse_w_floor
+            }
+            set_local_variable = { name = omegaverse_w_1 value = local_var:omegaverse_w_floor }
+        }
+        else = {
+            set_local_variable = {
+                name = omegaverse_w_1
+                value = {
+                    value = 100
+                    subtract = local_var:omegaverse_w_low
+                    multiply = local_var:omegaverse_w_1
+                    divide = local_var:omegaverse_w_high
+                }
+            }
+        }
+        if = {
+            limit = {
+                local_var:omegaverse_w_2_ok = 1
+                local_var:omegaverse_w_2 < local_var:omegaverse_w_floor
+            }
+            set_local_variable = { name = omegaverse_w_2 value = local_var:omegaverse_w_floor }
+        }
+        else = {
+            set_local_variable = {
+                name = omegaverse_w_2
+                value = {
+                    value = 100
+                    subtract = local_var:omegaverse_w_low
+                    multiply = local_var:omegaverse_w_2
+                    divide = local_var:omegaverse_w_high
+                }
+            }
+        }
+        if = {
+            limit = {
+                local_var:omegaverse_w_3_ok = 1
+                local_var:omegaverse_w_3 < local_var:omegaverse_w_floor
+            }
+            set_local_variable = { name = omegaverse_w_3 value = local_var:omegaverse_w_floor }
+        }
+        else = {
+            set_local_variable = {
+                name = omegaverse_w_3
+                value = {
+                    value = 100
+                    subtract = local_var:omegaverse_w_low
+                    multiply = local_var:omegaverse_w_3
+                    divide = local_var:omegaverse_w_high
+                }
+            }
+        }
+    }
+}
+
+# ======================================
 # SUBTYPE GENETICS
+#
+# same system as abo: base %, the subtype
+# preset shifts the mix, 10% floor
 #
 # Pair:  D / S / R  % for child
 # D+D   80% / 15% / 5%
@@ -194,16 +500,11 @@ omegaverse_determine_subtype = {
             }
         }
 
-        random_list = {
-            80 = {
-                add_character_flag = omegaverse_destined_dominant
-            }
-            15 = {
-                add_character_flag = omegaverse_destined_standard
-            }
-            5 = {
-                add_character_flag = omegaverse_destined_recessive
-            }
+        omegaverse_roll_sub_effect = {
+            PREF = yes
+            DOMINANT = omegaverse_chance_dd_dominant
+            STANDARD = omegaverse_chance_dd_standard
+            RECESSIVE = omegaverse_chance_dd_recessive
         }
     }
 
@@ -236,16 +537,11 @@ omegaverse_determine_subtype = {
             }
         }
 
-        random_list = {
-            25 = {
-                add_character_flag = omegaverse_destined_dominant
-            }
-            50 = {
-                add_character_flag = omegaverse_destined_standard
-            }
-            25 = {
-                add_character_flag = omegaverse_destined_recessive
-            }
+        omegaverse_roll_sub_effect = {
+            PREF = yes
+            DOMINANT = omegaverse_chance_dr_dominant
+            STANDARD = omegaverse_chance_dr_standard
+            RECESSIVE = omegaverse_chance_dr_recessive
         }
     }
 
@@ -264,16 +560,11 @@ omegaverse_determine_subtype = {
             }
         }
 
-        random_list = {
-            5 = {
-                add_character_flag = omegaverse_destined_dominant
-            }
-            15 = {
-                add_character_flag = omegaverse_destined_standard
-            }
-            80 = {
-                add_character_flag = omegaverse_destined_recessive
-            }
+        omegaverse_roll_sub_effect = {
+            PREF = yes
+            DOMINANT = omegaverse_chance_rr_dominant
+            STANDARD = omegaverse_chance_rr_standard
+            RECESSIVE = omegaverse_chance_rr_recessive
         }
     }
 
@@ -306,16 +597,11 @@ omegaverse_determine_subtype = {
             }
         }
 
-        random_list = {
-            45 = {
-                add_character_flag = omegaverse_destined_dominant
-            }
-            50 = {
-                add_character_flag = omegaverse_destined_standard
-            }
-            5 = {
-                add_character_flag = omegaverse_destined_recessive
-            }
+        omegaverse_roll_sub_effect = {
+            PREF = yes
+            DOMINANT = omegaverse_chance_ds_dominant
+            STANDARD = omegaverse_chance_ds_standard
+            RECESSIVE = omegaverse_chance_ds_recessive
         }
     }
 
@@ -348,16 +634,11 @@ omegaverse_determine_subtype = {
             }
         }
 
-        random_list = {
-            5 = {
-                add_character_flag = omegaverse_destined_dominant
-            }
-            50 = {
-                add_character_flag = omegaverse_destined_standard
-            }
-            45 = {
-                add_character_flag = omegaverse_destined_recessive
-            }
+        omegaverse_roll_sub_effect = {
+            PREF = yes
+            DOMINANT = omegaverse_chance_rs_dominant
+            STANDARD = omegaverse_chance_rs_standard
+            RECESSIVE = omegaverse_chance_rs_recessive
         }
     }
 
@@ -374,16 +655,11 @@ omegaverse_determine_subtype = {
 # 15% / 70% / 15%
 # ======================================
 omegaverse_basic_abo_roll = {
-    random_list = {
-        15 = {
-            add_character_flag = omegaverse_destined_alpha
-        }
-        70 = {
-            add_character_flag = omegaverse_destined_beta
-        }
-        15 = {
-            add_character_flag = omegaverse_destined_omega
-        }
+    omegaverse_roll_abo_effect = {
+        PREF = yes
+        ALPHA = omegaverse_chance_base_alpha
+        BETA = omegaverse_chance_base_beta
+        OMEGA = omegaverse_chance_base_omega
     }
 }
 
@@ -391,19 +667,15 @@ omegaverse_basic_abo_roll = {
 # BASIC SUBTYPE ROLL
 #
 # fallback basically
-# 10% / 80% / 10%
+# 10% / 80% / 10%, preset n floor like births
+# game start calls roll_sub_effect w PREF = no
 # ======================================
 omegaverse_basic_sub_roll = {
-    random_list = {
-        10 = {
-            add_character_flag = omegaverse_destined_dominant
-        }
-        80 = {
-            add_character_flag = omegaverse_destined_standard
-        }
-        10 = {
-            add_character_flag = omegaverse_destined_recessive
-        }
+    omegaverse_roll_sub_effect = {
+        PREF = yes
+        DOMINANT = omegaverse_chance_basesub_dominant
+        STANDARD = omegaverse_chance_basesub_standard
+        RECESSIVE = omegaverse_chance_basesub_recessive
     }
 }
 
@@ -586,10 +858,11 @@ omegaverse_ensure_valid_destiny = {
 # ======================================
 omegaverse_reveal_secondary_gender = {
     omegaverse_ensure_valid_destiny = yes
-    
-    omegaverse_apply_destined_abo = yes 
-    
+
+    # unrevealed off first, its an opposite of every gender
     remove_trait = omegaverse_unrevealed_secondary_gender
+
+    omegaverse_apply_destined_abo = yes 
 
     omegaverse_clear_destiny = yes
 
@@ -806,4 +1079,121 @@ omegaverse_clear_destiny = {
     remove_character_flag = omegaverse_hint_recessive_omega
 
     remove_character_flag = omegaverse_secondary_gender_hidden
+}
+
+# ======================================
+# CLEAR ALL
+#
+# scope: char
+# everything omegaverse off, basically vanilla again
+# family lists, slots n secrets stay bc other chars need them
+# yearly fallback gives a new gender later
+# ======================================
+omegaverse_clear_all = {
+    # kills scheduled cycle events too
+    omegaverse_reset_cycle = yes
+
+    omegaverse_clear_destiny = yes
+    omegaverse_clear_pregnancy = yes
+
+    remove_character_flag = omegaverse_secondary_gender_revealed
+    remove_character_flag = omegaverse_secondary_gender_hidden
+    remove_character_flag = omegaverse_abo_determined
+    remove_character_flag = omegaverse_dsr_determined
+
+    remove_trait = omegaverse_unrevealed_secondary_gender
+
+    remove_trait = omegaverse_dominant_alpha
+    remove_trait = omegaverse_standard_alpha
+    remove_trait = omegaverse_recessive_alpha
+
+    remove_trait = omegaverse_standard_beta
+    remove_trait = omegaverse_unstable_beta
+
+    remove_trait = omegaverse_dominant_omega
+    remove_trait = omegaverse_standard_omega
+    remove_trait = omegaverse_recessive_omega
+
+    remove_trait = omegaverse_in_rut_trait
+    remove_trait = omegaverse_in_heat_trait
+
+    remove_character_flag = omegaverse_cycle_start
+    remove_character_flag = omegaverse_cycle_peak
+    remove_character_flag = omegaverse_cycle_ebbed
+    
+    remove_character_flag = omegaverse_in_heat
+    remove_character_flag = omegaverse_in_rut
+    remove_character_flag = omegaverse_cycle_chain_active
+
+    remove_character_flag = omegaverse_first_cycle
+    remove_character_flag = omegaverse_had_first_cycle
+
+    # scent
+    remove_variable = omegaverse_scent
+
+    # pregnancy leftovers
+    remove_character_flag = omegaverse_bearer_will_die
+    remove_character_flag = omegaverse_debug_force_twins
+
+    # bonds
+    every_relation = {
+        type = omegaverse_mate
+        remove_relation_omegaverse_mate = prev
+    }
+    every_relation = {
+        type = omegaverse_fated_mate
+        remove_relation_omegaverse_fated_mate = prev
+    }
+    remove_character_flag = omegaverse_fated_bond_used
+
+    # modifiers
+    remove_character_modifier = omegaverse_pregnancy_suppression
+    remove_character_modifier = omegaverse_severed_bond_modifier
+}
+
+# ======================================
+# SET SECONDARY GENDER (settings menu)
+#
+# scope: char
+# GENDER = alpha/beta/omega
+# SUB = dominant/standard/recessive
+# (beta + dominant/recessive = unstable beta)
+# kid not manifested yet -> only the destiny,
+#   manifests as this later
+# adult (manifested or not) -> trait right away,
+#   cycle n suppression like a fresh reveal
+# ======================================
+omegaverse_settings_set_gender_effect = {
+    omegaverse_clear_destiny = yes
+    add_character_flag = omegaverse_destined_$GENDER$
+    add_character_flag = omegaverse_destined_$SUB$
+
+    # kids only: manifest as this later
+    if = {
+        limit = {
+            age < 16
+            has_trait = omegaverse_unrevealed_secondary_gender
+        }
+        add_character_flag = omegaverse_secondary_gender_hidden
+    }
+    # adults right away, unrevealed ones too
+    else = {
+        remove_trait = omegaverse_unrevealed_secondary_gender
+        remove_trait = omegaverse_dominant_alpha
+        remove_trait = omegaverse_standard_alpha
+        remove_trait = omegaverse_recessive_alpha
+        remove_trait = omegaverse_standard_beta
+        remove_trait = omegaverse_unstable_beta
+        remove_trait = omegaverse_dominant_omega
+        remove_trait = omegaverse_standard_omega
+        remove_trait = omegaverse_recessive_omega
+
+        omegaverse_reset_cycle = yes
+        omegaverse_apply_destined_abo = yes
+        omegaverse_clear_destiny = yes
+        add_character_flag = omegaverse_secondary_gender_revealed
+        omegaverse_update_pregnancy_suppression = yes
+        omegaverse_assign_scent_effect = yes
+        omegaverse_schedule_cycle = yes
+    }
 }

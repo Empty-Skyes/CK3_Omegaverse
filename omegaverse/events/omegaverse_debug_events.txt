@@ -6,7 +6,7 @@
 omegaverse_debug.9000 = {
     type = character_event
 
-    title = "DEBUG"
+    title = "DEBUG "
     theme = learning
 
     # was at event top level, only works in immediate
@@ -86,325 +86,15 @@ omegaverse_debug.9000 = {
     }
 
     desc = {
-        desc = "TARGET: [omegaverse_debug_target.GetFullName]  age_[omegaverse_debug_target.GetAge]"
-        desc = omegaverse_debug_nl
-        desc = "ABO: "
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_dominant_alpha } }
-            desc = "dominant_alpha "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_standard_alpha } }
-            desc = "standard_alpha "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_recessive_alpha } }
-            desc = "recessive_alpha "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_unstable_beta } }
-            desc = "unstable_beta "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_standard_beta } }
-            desc = "standard_beta "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_dominant_omega } }
-            desc = "dominant_omega "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_standard_omega } }
-            desc = "standard_omega "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_recessive_omega } }
-            desc = "recessive_omega "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_unrevealed_secondary_gender } }
-            desc = "unrevealed_gender "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secondary_gender_hidden } }
-            desc = "hidden_gender "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secondary_gender_revealed } }
-            desc = "revealed_gender "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_abo_determined } }
-            desc = "determined_gender "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { NOR = { has_trait = omegaverse_dominant_alpha has_trait = omegaverse_standard_alpha has_trait = omegaverse_recessive_alpha has_trait = omegaverse_unstable_beta has_trait = omegaverse_standard_beta has_trait = omegaverse_dominant_omega has_trait = omegaverse_standard_omega has_trait = omegaverse_recessive_omega has_trait = omegaverse_unrevealed_secondary_gender has_character_flag = omegaverse_secondary_gender_hidden has_character_flag = omegaverse_secondary_gender_revealed has_character_flag = omegaverse_abo_determined } } }
-            desc = "none"
-        }
-        desc = omegaverse_debug_nl
-        desc = "DESTINED: "
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_alpha } }
-            desc = "destined_alpha "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_beta } }
-            desc = "destined_beta "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_omega } }
-            desc = "destined_omega "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_dominant } }
-            desc = "destined_dominant "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_standard } }
-            desc = "destined_standard "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_recessive } }
-            desc = "destined_recessive "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_hint_received } }
-            desc = "hint_received"
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { NOR = { has_character_flag = omegaverse_destined_alpha has_character_flag = omegaverse_destined_beta has_character_flag = omegaverse_destined_omega has_character_flag = omegaverse_destined_dominant has_character_flag = omegaverse_destined_standard has_character_flag = omegaverse_destined_recessive has_character_flag = omegaverse_hint_received } } }
-            desc = "not_destined"
-        }
-        desc = omegaverse_debug_nl
-        desc = "CAN: "
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { omegaverse_can_bear_trigger = yes } }
-            desc = "bear "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { omegaverse_can_sire_trigger = yes } }
-            desc = "sire "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { NOR = { omegaverse_can_bear_trigger = yes omegaverse_can_sire_trigger = yes } } }
-            desc = "cannot_bear_or_sire"
-        }
-        desc = omegaverse_debug_nl
-        desc = "CYCLE: "
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_in_heat_trait } }
-            desc = "heat "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_in_rut_trait } }
-            desc = "rut "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_chain_active } }
-            desc = "chain_active "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_start } }
-            desc = "start "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_peak } }
-            desc = "peak "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_ebbed } }
-            desc = "ebb "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { NOR = { has_trait = omegaverse_in_heat_trait has_trait = omegaverse_in_rut_trait has_character_flag = omegaverse_cycle_chain_active has_character_flag = omegaverse_cycle_start has_character_flag = omegaverse_cycle_peak has_character_flag = omegaverse_cycle_ebbed } } }
-            desc = "no_cycle "
-        }
-        # counter that kills old scheduled cycle events, stays after a reset
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_variable = omegaverse_cycle_generation } }
-            desc = "cycle_gen_[omegaverse_debug_target.MakeScope.Var('omegaverse_cycle_generation').GetValue|0] "
-        }
-        desc = omegaverse_debug_nl
-        desc = "SCENT: "
-        first_valid = {
-            triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { has_variable = omegaverse_scent } }
-                desc = "[omegaverse_debug_target.Custom('OmegaverseScentName')]_[omegaverse_debug_target.MakeScope.Var('omegaverse_scent').GetValue|0]"
-            }
-            desc = "no_scent"
-        }
-        desc = omegaverse_debug_nl
-        desc = "PREGNANT: "
-        first_valid = {
-            triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_carrying_child } }
-                desc = "day_[ROOT.Var('debug_conception_age_days').GetValue|0]  sire_[debug_pregnancy_partner.GetFullName]"
-            }
-            triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { is_pregnant = yes } }
-                desc = "vanilla_pregnant"
-            }
-            desc = "not_pregnant"
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_child_will_become_sickly } }
-            desc = "  ill_child"
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_bearer_will_become_ill } }
-            desc = "  ill_bearer"
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_bearer_will_die } }
-            desc = "  bearer_will_die"
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_debug_force_twins } }
-            desc = "  forced_twins"
-        }
-        desc = omegaverse_debug_nl
-        desc = "MATE: "
-        first_valid = {
-            triggered_desc = {
-                trigger = { exists = scope:omegaverse_debug_mate }
-                desc = "mate_[omegaverse_debug_mate.GetFullName]"
-            }
-            desc = "no_mate "
-        }
-        first_valid = {
-            triggered_desc = {
-                trigger = { exists = scope:omegaverse_debug_fated }
-                desc = "  fated_[omegaverse_debug_fated.GetFullName]"
-            }
-            desc = "no_fated "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_fated_bond_used } }
-            desc = "  fated_chance_used"
-        }
-        desc = omegaverse_debug_nl
-        desc = "MARRIAGE: "
-        first_valid = {
-            triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { is_married = no } }
-                desc = "not_married"
-            }
-            triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { omegaverse_is_matrilineal_marriage_trigger = yes } }
-                desc = "matrilineal_w_[omegaverse_debug_target.GetPrimarySpouse.GetFullName]"
-            }
-            desc = "patrilineal_w_[omegaverse_debug_target.GetPrimarySpouse.GetFullName]"
-        }
-        desc = omegaverse_debug_nl
-        desc = "FAMILY: parents_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_parents_count')|0]  grandparents_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_grandparents_count')|0]  children_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_children_count')|0]  siblings_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_siblings_count')|0]"
-        desc = omegaverse_debug_nl
-        desc = "FAMILY FLAGS: "
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_child } }
-            desc = "omegaverse_child "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_family_lists_initialized } }
-            desc = "lists_ok "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_born_out_of_wedlock } }
-            desc = "out_of_wedlock "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secret_bastard } }
-            desc = "secret_bastard "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_heritage_revealed } }
-            desc = "revealed_heritage "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_bad_vanilla_father } }
-            desc = "bad_vanilla_father "
-        }
-        triggered_desc = {
-            trigger = { scope:omegaverse_debug_target = { NOR = { has_character_flag = omegaverse_child has_character_flag = omegaverse_family_lists_initialized has_character_flag = omegaverse_born_out_of_wedlock has_character_flag = omegaverse_secret_bastard has_character_flag = omegaverse_heritage_revealed has_character_flag = omegaverse_bad_vanilla_father } } }
-            desc = "none"
-        }
-        desc = omegaverse_debug_nl
-        desc = "HERITAGE SECRET OWNER: "
-        first_valid = {
-            triggered_desc = {
-                trigger = { exists = scope:debug_heritage_secret_owner }
-                desc = "[debug_heritage_secret_owner.GetFullName]"
-            }
-            triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secret_bastard NOT = { has_character_flag = omegaverse_heritage_revealed } } }
-                desc = "no_secret (owner_died_wo_anyone_knowing?)"
-            }
-            desc = "none"
-        }
-        desc = omegaverse_debug_nl
-        desc = "SAVE VERSION: "
-        first_valid = {
-            triggered_desc = {
-                trigger = { has_global_variable = omegaverse_save_version }
-                desc = "[GetGlobalVariable('omegaverse_save_version').GetValue|0]"
-            }
-            desc = "none"
-        }
+        desc = "TARGET: [omegaverse_debug_target.GetFullName]"
     }
 
+    # all status lines, main page only shows gender
     option = {
-        name = "CLEAR TRAIT"
-
-        scope:omegaverse_debug_target = {
-            omegaverse_clear_destiny = yes
-            omegaverse_clear_pregnancy = yes
-
-            remove_character_flag = omegaverse_abo_determined
-            remove_character_flag = omegaverse_dsr_determined
-
-            remove_character_flag = omegaverse_secondary_gender_revealed
-
-
-            remove_trait = omegaverse_dominant_alpha
-            remove_trait = omegaverse_standard_alpha
-            remove_trait = omegaverse_recessive_alpha
-
-            remove_trait = omegaverse_standard_beta
-            remove_trait = omegaverse_unstable_beta
-
-            remove_trait = omegaverse_dominant_omega
-            remove_trait = omegaverse_standard_omega
-            remove_trait = omegaverse_recessive_omega
-
-            remove_trait = omegaverse_in_rut_trait
-            remove_trait = omegaverse_in_heat_trait
-
-            remove_character_flag = omegaverse_cycle_start
-            remove_character_flag = omegaverse_cycle_peak
-            remove_character_flag = omegaverse_cycle_ebbed
-            
-            remove_character_flag = omegaverse_in_heat
-            remove_character_flag = omegaverse_in_rut
-            remove_character_flag = omegaverse_cycle_chain_active
-
-            remove_character_flag = omegaverse_first_cycle
-            remove_character_flag = omegaverse_had_first_cycle
-
-
-            if = {
-                limit = {
-                    NOT = {
-                        has_trait = omegaverse_unrevealed_secondary_gender
-                    }
-                }
-
-                add_trait = omegaverse_unrevealed_secondary_gender
-            }
-
-            add_character_flag = omegaverse_secondary_gender_hidden
-        }
+        name = "INFO"
 
         trigger_event = {
-            id = omegaverse_debug.9000
+            id = omegaverse_debug.9011
         }
     }
 
@@ -440,6 +130,39 @@ omegaverse_debug.9000 = {
         }
     }
 
+    option = {
+        name = "CHANCES"
+
+        trigger_event = {
+            id = omegaverse_debug.9006
+        }
+    }
+
+    # everything omegaverse off, basically vanilla again
+    # yearly fallback gives a new gender later
+    option = {
+        name = "CLEAR ALL"
+
+        scope:omegaverse_debug_target = {
+            omegaverse_clear_all = yes
+            remove_character_flag = omegaverse_abo_determined
+            remove_character_flag = omegaverse_dsr_determined
+        }
+
+        trigger_event = {
+            id = omegaverse_debug.9000
+        }
+    }
+
+    # back to settings, debug has no own interaction anymore
+    option = {
+        name = "BACK"
+        trigger = { exists = scope:omegaverse_settings_target }
+
+        trigger_event = {
+            id = omegaverse_settings.0001
+        }
+    }
 
     option = {
         name = "OK"
@@ -457,32 +180,36 @@ omegaverse_debug.9001 = {
 
     theme = learning
 
+    # was on the main page, back to unrevealed
     option = {
-        trigger = {
-            scope:omegaverse_debug_target = {
-                # determined or any destined_* flag left
-                OR = {
-                    has_character_flag = omegaverse_abo_determined
-                    has_character_flag = omegaverse_destined_alpha
-                    has_character_flag = omegaverse_destined_beta
-                    has_character_flag = omegaverse_destined_omega
-                    has_character_flag = omegaverse_destined_dominant
-                    has_character_flag = omegaverse_destined_recessive
-                    has_character_flag = omegaverse_destined_standard
-                }
-                NOT = {
-                    has_trait_with_flag = omegaverse_secondary_gender
-                }
-            }
-        } 
-
-        name = "CLEAR"
+        name = "RESET TRAIT AND DESTINY"
 
         scope:omegaverse_debug_target = {
             omegaverse_clear_destiny = yes
+            omegaverse_clear_pregnancy = yes
 
             remove_character_flag = omegaverse_abo_determined
             remove_character_flag = omegaverse_dsr_determined
+
+            remove_character_flag = omegaverse_secondary_gender_revealed
+
+            remove_trait = omegaverse_unrevealed_secondary_gender
+            remove_trait = omegaverse_dominant_alpha
+            remove_trait = omegaverse_standard_alpha
+            remove_trait = omegaverse_recessive_alpha
+
+            remove_trait = omegaverse_standard_beta
+            remove_trait = omegaverse_unstable_beta
+
+            remove_trait = omegaverse_dominant_omega
+            remove_trait = omegaverse_standard_omega
+            remove_trait = omegaverse_recessive_omega
+
+            omegaverse_reset_cycle = yes
+            remove_character_flag = omegaverse_had_first_cycle
+
+            add_trait = omegaverse_unrevealed_secondary_gender
+            add_character_flag = omegaverse_secondary_gender_hidden
         }
 
         trigger_event = {
@@ -493,13 +220,19 @@ omegaverse_debug.9001 = {
     option = {
         trigger = {
             scope:omegaverse_debug_target = {
+                has_trait = omegaverse_unrevealed_secondary_gender
                 NOT = {
                     has_character_flag = omegaverse_abo_determined
                     has_trait_with_flag = omegaverse_secondary_gender
+                    OR = {
+                        has_character_flag = omegaverse_destined_alpha
+                        has_character_flag = omegaverse_destined_beta
+                        has_character_flag = omegaverse_destined_omega
+                    }
                 }
             }
         } 
-        name = "ALPHA"
+        name = "ALPHA DESTINY"
 
         scope:omegaverse_debug_target = {
             add_character_flag = omegaverse_destined_alpha
@@ -514,14 +247,20 @@ omegaverse_debug.9001 = {
     option = {
         trigger = {
             scope:omegaverse_debug_target = {
+                has_trait = omegaverse_unrevealed_secondary_gender
                 NOT = {
                     has_character_flag = omegaverse_abo_determined
                     has_trait_with_flag = omegaverse_secondary_gender
+                    OR = {
+                        has_character_flag = omegaverse_destined_alpha
+                        has_character_flag = omegaverse_destined_beta
+                        has_character_flag = omegaverse_destined_omega
+                    }
                 }
             }
         } 
 
-        name = "BETA"
+        name = "BETA DESTINY"
 
         scope:omegaverse_debug_target = {
             add_character_flag = omegaverse_destined_beta
@@ -536,14 +275,20 @@ omegaverse_debug.9001 = {
     option = {
         trigger = {
             scope:omegaverse_debug_target = {
+                has_trait = omegaverse_unrevealed_secondary_gender
                 NOT = {
                     has_character_flag = omegaverse_abo_determined
                     has_trait_with_flag = omegaverse_secondary_gender
+                    OR = {
+                        has_character_flag = omegaverse_destined_alpha
+                        has_character_flag = omegaverse_destined_beta
+                        has_character_flag = omegaverse_destined_omega
+                    }
                 }
             }
         } 
 
-        name = "OMEGA"
+        name = "OMEGA DESTINY"
 
         scope:omegaverse_debug_target = {
             add_character_flag = omegaverse_destined_omega
@@ -560,13 +305,19 @@ omegaverse_debug.9001 = {
         trigger = {
             scope:omegaverse_debug_target = {
                 has_character_flag = omegaverse_abo_determined
+                has_trait = omegaverse_unrevealed_secondary_gender
                 NOT = {
                     has_character_flag = omegaverse_dsr_determined
+                    OR = {
+                        has_character_flag = omegaverse_destined_dominant
+                        has_character_flag = omegaverse_destined_standard
+                        has_character_flag = omegaverse_destined_recessive
+                    }
                 }
             }
         } 
 
-        name = "DOMINANT"
+        name = "DOMINANT DESTINY"
 
         scope:omegaverse_debug_target = {
             add_character_flag = omegaverse_destined_dominant
@@ -583,36 +334,19 @@ omegaverse_debug.9001 = {
         trigger = {
             scope:omegaverse_debug_target = {
                 has_character_flag = omegaverse_abo_determined
+                has_trait = omegaverse_unrevealed_secondary_gender
                 NOT = {
                     has_character_flag = omegaverse_dsr_determined
+                    OR = {
+                        has_character_flag = omegaverse_destined_dominant
+                        has_character_flag = omegaverse_destined_standard
+                        has_character_flag = omegaverse_destined_recessive
+                    }
                 }
             }
         } 
 
-        name = "RECESSIVE"
-
-        scope:omegaverse_debug_target = {
-            add_character_flag = omegaverse_destined_recessive
-            add_character_flag = omegaverse_dsr_determined
-
-        }
-
-        trigger_event = {
-            id = omegaverse_debug.9001
-        }
-    }
-
-    option = {
-        trigger = {
-            scope:omegaverse_debug_target = {
-                has_character_flag = omegaverse_abo_determined
-                NOT = {
-                    has_character_flag = omegaverse_dsr_determined
-                }
-            }
-        } 
-
-        name = "STANDARD"
+        name = "STANDARD DESTINY"
 
         scope:omegaverse_debug_target = {
             add_character_flag = omegaverse_destined_standard
@@ -626,11 +360,45 @@ omegaverse_debug.9001 = {
     }
 
     option = {
-        name = "HINT"
+        trigger = {
+            scope:omegaverse_debug_target = {
+                has_character_flag = omegaverse_abo_determined
+                has_trait = omegaverse_unrevealed_secondary_gender
+                NOT = {
+                    has_character_flag = omegaverse_dsr_determined
+                    OR = {
+                        has_character_flag = omegaverse_destined_dominant
+                        has_character_flag = omegaverse_destined_standard
+                        has_character_flag = omegaverse_destined_recessive
+                    }
+                }
+            }
+        } 
+
+        name = "RECESSIVE DESTINY"
+
+        scope:omegaverse_debug_target = {
+            add_character_flag = omegaverse_destined_recessive
+            add_character_flag = omegaverse_dsr_determined
+
+        }
+
+        trigger_event = {
+            id = omegaverse_debug.9001
+        }
+    }
+
+    option = {
+        name = "HINT EVENT"
 
         trigger = {
             scope:omegaverse_debug_target = {
+                has_character_flag = omegaverse_abo_determined
+                has_character_flag = omegaverse_dsr_determined
                 has_trait = omegaverse_unrevealed_secondary_gender
+                NOT = {
+                    has_character_flag = omegaverse_hint_received
+                }
             }
         }
 
@@ -649,11 +417,13 @@ omegaverse_debug.9001 = {
     option = {
         trigger = {
             scope:omegaverse_debug_target = {
+                has_character_flag = omegaverse_abo_determined
+                has_character_flag = omegaverse_dsr_determined
                 has_trait = omegaverse_unrevealed_secondary_gender
             }
         }
 
-        name = "MANIFEST"
+        name = "MANIFEST EVENT"
 
         scope:omegaverse_debug_target = {
             trigger_event = {
@@ -686,7 +456,7 @@ omegaverse_debug.9001 = {
 omegaverse_debug.9003 = {
     type = character_event
 
-    title = "PREGNANCY"
+    title = "PREGNANCY "
     theme = learning
 
     right_portrait = {
@@ -875,7 +645,7 @@ omegaverse_debug.9003 = {
 
     
     option = {
-        name = "CLEAR PREGNANCY"
+        name = "END PREGNANCY"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -886,6 +656,7 @@ omegaverse_debug.9003 = {
         scope:omegaverse_debug_target = {
             omegaverse_clear_pregnancy = yes
             remove_character_flag = omegaverse_bearer_will_die
+            remove_character_flag = omegaverse_debug_force_twins
         }
 
 
@@ -895,7 +666,7 @@ omegaverse_debug.9003 = {
     }
 
     option = {
-        name = "RANDOM BEARER"
+        name = "SEX W/ RANDOM BEARER"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -903,6 +674,9 @@ omegaverse_debug.9003 = {
                 NOT = { has_trait = omegaverse_carrying_child }
             }
         }
+
+        # old partner from the last click would stick
+        clear_saved_scope = debug_random_sex_partner
 
         random_living_character = {
             limit = {
@@ -917,10 +691,14 @@ omegaverse_debug.9003 = {
             save_scope_as = debug_random_sex_partner
         }
 
-        scope:omegaverse_debug_target = {
-            had_sex_with_effect = {
-                CHARACTER = scope:debug_random_sex_partner
-                PREGNANCY_CHANCE = pregnancy_chance
+        # nobody fits, nothing happens
+        if = {
+            limit = { exists = scope:debug_random_sex_partner }
+            scope:omegaverse_debug_target = {
+                had_sex_with_effect = {
+                    CHARACTER = scope:debug_random_sex_partner
+                    PREGNANCY_CHANCE = pregnancy_chance
+                }
             }
         }
 
@@ -930,7 +708,7 @@ omegaverse_debug.9003 = {
     }
 
     option = {
-        name = "RANDOM SIRE"
+        name = "SEX W/ RANDOM SIRE"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -938,6 +716,9 @@ omegaverse_debug.9003 = {
                 NOT = { has_trait = omegaverse_carrying_child }
             }
         }
+
+        # old partner from the last click would stick
+        clear_saved_scope = debug_random_sex_partner
 
         random_living_character = {
             limit = {
@@ -952,10 +733,14 @@ omegaverse_debug.9003 = {
             save_scope_as = debug_random_sex_partner
         }
 
-        scope:omegaverse_debug_target = {
-            had_sex_with_effect = {
-                CHARACTER = scope:debug_random_sex_partner
-                PREGNANCY_CHANCE = pregnancy_chance
+        # nobody fits, nothing happens
+        if = {
+            limit = { exists = scope:debug_random_sex_partner }
+            scope:omegaverse_debug_target = {
+                had_sex_with_effect = {
+                    CHARACTER = scope:debug_random_sex_partner
+                    PREGNANCY_CHANCE = pregnancy_chance
+                }
             }
         }
 
@@ -988,18 +773,25 @@ omegaverse_debug.9003 = {
         }
     }
 
+    # primary spouse
     option = {
-        name = "FORCE TWINS NEXT BIRTH"
+        name = "SEX W/ SPOUSE"
 
         trigger = {
             scope:omegaverse_debug_target = {
-                has_trait = omegaverse_carrying_child
-                NOT = { has_character_flag = omegaverse_debug_force_twins }
+                is_married = yes
+                exists = primary_spouse
+                NOT = { has_trait = omegaverse_carrying_child }
             }
         }
 
+        # saved bc the effect switches scopes inside
+        scope:omegaverse_debug_target.primary_spouse = { save_scope_as = debug_spouse }
         scope:omegaverse_debug_target = {
-            add_character_flag = omegaverse_debug_force_twins
+            had_sex_with_effect = {
+                CHARACTER = scope:debug_spouse
+                PREGNANCY_CHANCE = pregnancy_chance
+            }
         }
 
         trigger_event = {
@@ -1023,7 +815,26 @@ omegaverse_debug.9003 = {
     }
 
     option = {
-        name = "ILL CHILD"
+        name = "TWINS FLAG"
+
+        trigger = {
+            scope:omegaverse_debug_target = {
+                has_trait = omegaverse_carrying_child
+                NOT = { has_character_flag = omegaverse_debug_force_twins }
+            }
+        }
+
+        scope:omegaverse_debug_target = {
+            add_character_flag = omegaverse_debug_force_twins
+        }
+
+        trigger_event = {
+            id = omegaverse_debug.9003
+        }
+    }
+
+    option = {
+        name = "ILL CHILD FLAG"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -1041,7 +852,7 @@ omegaverse_debug.9003 = {
     }
 
     option = {
-        name = "ILL BEARER"
+        name = "ILL BEARER FLAG"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -1059,7 +870,7 @@ omegaverse_debug.9003 = {
     }
 
     option = {
-        name = "BEARER WILL DIE"
+        name = "BEARER WILL DIE FLAG"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -1076,12 +887,31 @@ omegaverse_debug.9003 = {
         }
     }
 
+    option = {
+        name = "CLEAR BIRTH FLAGS"
 
+        trigger = {
+            scope:omegaverse_debug_target = {
+                OR = {
+                    has_character_flag = omegaverse_child_will_become_sickly
+                    has_character_flag = omegaverse_bearer_will_become_ill
+                    has_character_flag = omegaverse_bearer_will_die
+                    has_character_flag = omegaverse_debug_force_twins
+                }
+            }
+        }
 
+        scope:omegaverse_debug_target = {
+            remove_character_flag = omegaverse_child_will_become_sickly
+            remove_character_flag = omegaverse_bearer_will_become_ill
+            remove_character_flag = omegaverse_bearer_will_die
+            remove_character_flag = omegaverse_debug_force_twins
+        }
 
-
-
-
+        trigger_event = {
+            id = omegaverse_debug.9003
+        }
+    }
 
     option = {
         name = "BACK"
@@ -1127,6 +957,19 @@ omegaverse_debug.9005 = {
 
     }
 
+    # mate n fated gone on both sides, fated chance back
+    option = {
+        name = "RESET BONDS"
+
+        scope:omegaverse_debug_target = {
+            omegaverse_debug_reset_bonds_effect = yes
+        }
+
+        trigger_event = {
+            id = omegaverse_debug.9005
+        }
+    }
+
     option = {
         name = "REBUILD FAMILY LISTS"
 
@@ -1157,7 +1000,10 @@ omegaverse_debug.9005 = {
             }
         }
 
+        # old fated n used flags off first, both sides
+        scope:omegaverse_debug_actor = { omegaverse_debug_reset_fated_effect = yes }
         scope:omegaverse_debug_target = {
+            omegaverse_debug_reset_fated_effect = yes
             save_scope_as = omegaverse_fated_other
         }
 
@@ -1173,7 +1019,7 @@ omegaverse_debug.9005 = {
     }
 
     option = {
-        name = "TRY FIND FATED"
+        name = "FIND FATED"
 
         trigger = {
             scope:omegaverse_debug_target = { is_adult = yes omegaverse_is_alpha_or_omega_trigger = yes }
@@ -1181,6 +1027,9 @@ omegaverse_debug.9005 = {
 
         clear_saved_scope = omegaverse_fated_candidate
         scope:omegaverse_debug_target = {
+            # old fated n used flag off first, so the search can run
+            omegaverse_debug_reset_fated_effect = yes
+
             if = {
                 limit = { omegaverse_can_find_fated_mate_trigger = yes }
                 omegaverse_try_find_fated_mate_effect = yes
@@ -1262,39 +1111,6 @@ omegaverse_debug.9005 = {
         }
     }
 
-    option = {
-        name = "REMOVE MATE"
-
-        # mate n fated in one, fated shows as mate now
-        # also resets the once per life fated chance (both sides)
-        trigger = {
-            scope:omegaverse_debug_target = {
-                OR = {
-                    omegaverse_has_mate_trigger = yes
-                    any_relation = { type = omegaverse_fated_mate }
-                    has_character_flag = omegaverse_fated_bond_used
-                }
-            }
-        }
-
-        scope:omegaverse_debug_target = {
-            every_relation = {
-                type = omegaverse_mate
-                remove_relation_omegaverse_mate = prev
-            }
-            every_relation = {
-                type = omegaverse_fated_mate
-                remove_character_flag = omegaverse_fated_bond_used
-                remove_relation_omegaverse_fated_mate = prev
-            }
-            remove_character_flag = omegaverse_fated_bond_used
-        }
-
-        trigger_event = {
-            id = omegaverse_debug.9005
-        }
-    }
-
     # finish the actors claim mate scheme on the target now
     option = {
         name = "FINISH CLAIM MATE SCHEME"
@@ -1346,7 +1162,7 @@ omegaverse_debug.9004 = {
     }
 
     option = {
-        name = "SCHEDULE"
+        name = "START NEW CYCLE CHAIN"
 
         trigger = {
             scope:omegaverse_debug_target = {
@@ -1376,13 +1192,17 @@ omegaverse_debug.9004 = {
     }
 
     option = {
-        name = "TRAIT CHECK ONLY"
+        name = "ADD HEAT/RUT TRAIT ONLY"
 
         trigger = {
             scope:omegaverse_debug_target = {
                 OR = {
                     has_trait_with_flag = omegaverse_alpha_gender
                     has_trait_with_flag = omegaverse_omega_gender
+                }
+                NOT = {
+                   has_trait = omegaverse_in_heat_trait
+                   has_trait = omegaverse_in_rut_trait
                 }
             }
         }
@@ -1403,10 +1223,14 @@ omegaverse_debug.9004 = {
                 add_trait = omegaverse_in_heat_trait
             }
         }
+
+        trigger_event = {
+            id = omegaverse_debug.9004
+        }
     }
 
     option = {
-        name = "CLEAR"
+        name = "RESET CYCLE & FLAGS"
 
         scope:omegaverse_debug_target = {
             omegaverse_reset_cycle = yes
@@ -1460,5 +1284,834 @@ omegaverse_debug.9004 = {
 
     option = {
         name = "OK"
+    }
+}
+
+# ==========================================
+# CHANCES
+#
+# menu: genders (abo) n subtypes, reset both
+# ==========================================
+omegaverse_debug.9006 = {
+    type = character_event
+    title = "CHANCES "
+    theme = learning
+
+    # hidden, the tooltip pass cant read local vars
+    immediate = {
+        hidden_effect = {
+            omegaverse_debug_abo_preview_all_effect = yes
+            omegaverse_debug_sub_preview_all_effect = yes
+        }
+    }
+
+    desc = {
+        desc = "GENDER PRESET: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 1 }
+                desc = "ALPHA & OMEGA"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 2 }
+                desc = "EVEN"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 3 }
+                desc = "GRANULAR"
+            }
+            desc = "DEFAULT (old %)"
+        }
+        desc = omegaverse_debug_nl
+        desc = "SUBTYPE PRESET: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 1 }
+                desc = "DOMINANT & RECESSIVE"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 2 }
+                desc = "EVEN"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 3 }
+                desc = "GRANULAR"
+            }
+            desc = "DEFAULT (old %)"
+        }
+        desc = omegaverse_debug_nl
+        desc = "FLOOR [ROOT.Var('omegaverse_debug_floor').GetValue|0]% (fixed)"
+    }
+
+    option = {
+        name = "GENDERS"
+        trigger_event = { id = omegaverse_debug.9010 }
+    }
+
+    option = {
+        name = "SUBTYPES"
+        trigger_event = { id = omegaverse_debug.9008 }
+    }
+
+    option = {
+        name = "RESET ALL"
+        omegaverse_debug_reset_pref_effect = yes
+        omegaverse_debug_reset_sub_pref_effect = yes
+        trigger_event = { id = omegaverse_debug.9006 }
+    }
+
+    option = {
+        name = "BACK"
+        trigger_event = { id = omegaverse_debug.9000 }
+    }
+
+    option = {
+        name = "OK"
+    }
+}
+
+# ==========================================
+# CHANCES - GENDERS
+#
+# preset (the world mix) n what every roll
+# ends up as (parents shift around the mix,
+# then the 10% floor)
+# ==========================================
+omegaverse_debug.9010 = {
+    type = character_event
+    title = "GENDER CHANCES"
+    theme = learning
+
+    # hidden, the tooltip pass cant read local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = "PRESET: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 1 }
+                desc = "ALPHA & OMEGA"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 2 }
+                desc = "EVEN "
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 3 }
+                desc = "GRANULAR "
+            }
+            desc = "DEFAULT (old %)"
+        }
+        desc = omegaverse_debug_nl
+        desc = "MIX WEIGHTS  A [ROOT.Var('omegaverse_debug_pref_alpha').GetValue|1]  B [ROOT.Var('omegaverse_debug_pref_beta').GetValue|1]  O [ROOT.Var('omegaverse_debug_pref_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "FLOOR [ROOT.Var('omegaverse_debug_floor').GetValue|0]% (fixed)"
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = "END %  (alpha / beta / omega)"
+        desc = omegaverse_debug_nl
+        desc = "A+O:  [ROOT.Var('omegaverse_debug_ch_ao_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ao_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ao_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "A+B:  [ROOT.Var('omegaverse_debug_ch_ab_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ab_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ab_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "B+O:  [ROOT.Var('omegaverse_debug_ch_bo_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bo_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bo_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "B+B:  [ROOT.Var('omegaverse_debug_ch_bb_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bb_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bb_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "BASIC (no parents, A+A, O+O):  [ROOT.Var('omegaverse_debug_ch_base_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_base_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_base_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START childless (no pref):  [ROOT.Var('omegaverse_debug_ch_start_childless_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_childless_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_childless_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START men w kids (no pref):  [ROOT.Var('omegaverse_debug_ch_start_father_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_father_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_father_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START women w kids (no pref):  [ROOT.Var('omegaverse_debug_ch_start_mother_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_mother_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_mother_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START pregnant (no pref):  [ROOT.Var('omegaverse_debug_ch_start_pregnant_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_pregnant_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_pregnant_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+    }
+
+    option = {
+        name = "PRESET DEFAULT"
+        omegaverse_debug_set_preset_effect = { PRESET = 0 }
+        trigger_event = { id = omegaverse_debug.9010 }
+    }
+
+    option = {
+        name = "PRESET ALPHA & OMEGA"
+        omegaverse_debug_set_preset_effect = { PRESET = 1 }
+        trigger_event = { id = omegaverse_debug.9010 }
+    }
+
+    option = {
+        name = "PRESET EVEN"
+        omegaverse_debug_set_preset_effect = { PRESET = 2 }
+        trigger_event = { id = omegaverse_debug.9010 }
+    }
+
+    option = {
+        name = "PRESET GRANULAR"
+        omegaverse_debug_set_preset_effect = { PRESET = 3 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "BACK"
+        trigger_event = { id = omegaverse_debug.9006 }
+    }
+
+    option = {
+        name = "OK"
+    }
+}
+
+# ==========================================
+# CHANCES - GRANULAR
+#
+# alpha/beta/omega 0 - 5 each, checked
+# against each other (5/5/5 = even)
+# ==========================================
+omegaverse_debug.9007 = {
+    type = character_event
+    title = "GRANULAR"
+    theme = learning
+
+    # hidden, the tooltip pass cant read local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = "PRESET: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 1 }
+                desc = "ALPHA & OMEGA"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 2 }
+                desc = "EVEN "
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 3 }
+                desc = "GRANULAR "
+            }
+            desc = "DEFAULT (old %)"
+        }
+        desc = omegaverse_debug_nl
+        desc = "MIX WEIGHTS  A [ROOT.Var('omegaverse_debug_pref_alpha').GetValue|1]  B [ROOT.Var('omegaverse_debug_pref_beta').GetValue|1]  O [ROOT.Var('omegaverse_debug_pref_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "FLOOR [ROOT.Var('omegaverse_debug_floor').GetValue|0]% (fixed)"
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = "END %  (alpha / beta / omega)"
+        desc = omegaverse_debug_nl
+        desc = "A+O:  [ROOT.Var('omegaverse_debug_ch_ao_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ao_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ao_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "A+B:  [ROOT.Var('omegaverse_debug_ch_ab_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ab_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_ab_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "B+O:  [ROOT.Var('omegaverse_debug_ch_bo_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bo_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bo_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "B+B:  [ROOT.Var('omegaverse_debug_ch_bb_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bb_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_bb_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "BASIC (no parents, A+A, O+O):  [ROOT.Var('omegaverse_debug_ch_base_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_base_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_base_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START childless (no pref):  [ROOT.Var('omegaverse_debug_ch_start_childless_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_childless_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_childless_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START men w kids (no pref):  [ROOT.Var('omegaverse_debug_ch_start_father_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_father_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_father_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START women w kids (no pref):  [ROOT.Var('omegaverse_debug_ch_start_mother_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_mother_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_mother_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START pregnant (no pref):  [ROOT.Var('omegaverse_debug_ch_start_pregnant_alpha').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_pregnant_beta').GetValue|1] / [ROOT.Var('omegaverse_debug_ch_start_pregnant_omega').GetValue|1]"
+        desc = omegaverse_debug_nl
+    }
+
+    option = {
+        name = "ALPHA +1"
+        omegaverse_debug_change_pref_effect = { GENDER = alpha ADD = 1 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "ALPHA -1"
+        omegaverse_debug_change_pref_effect = { GENDER = alpha ADD = -1 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "BETA +1"
+        omegaverse_debug_change_pref_effect = { GENDER = beta ADD = 1 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "BETA -1"
+        omegaverse_debug_change_pref_effect = { GENDER = beta ADD = -1 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "OMEGA +1"
+        omegaverse_debug_change_pref_effect = { GENDER = omega ADD = 1 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "OMEGA -1"
+        omegaverse_debug_change_pref_effect = { GENDER = omega ADD = -1 }
+        trigger_event = { id = omegaverse_debug.9007 }
+    }
+
+    option = {
+        name = "BACK"
+        trigger_event = { id = omegaverse_debug.9010 }
+    }
+}
+
+# ==========================================
+# CHANCES - SUBTYPES
+#
+# same as 9006 for dominant/standard/recessive
+# ==========================================
+omegaverse_debug.9008 = {
+    type = character_event
+    title = "SUBTYPE CHANCES"
+    theme = learning
+
+    # hidden, the tooltip pass cant read local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = "SUBTYPE PRESET: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 1 }
+                desc = "DOMINANT & RECESSIVE"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 2 }
+                desc = "EVEN "
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 3 }
+                desc = "GRANULAR "
+            }
+            desc = "DEFAULT (old %)"
+        }
+        desc = omegaverse_debug_nl
+        desc = "MIX WEIGHTS  D [ROOT.Var('omegaverse_debug_sub_pref_dominant').GetValue|1]  S [ROOT.Var('omegaverse_debug_sub_pref_standard').GetValue|1]  R [ROOT.Var('omegaverse_debug_sub_pref_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "FLOOR [ROOT.Var('omegaverse_debug_floor').GetValue|0]% (fixed)"
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = "END %  (dominant / standard / recessive)"
+        desc = omegaverse_debug_nl
+        desc = "D+D:  [ROOT.Var('omegaverse_debug_sub_dd_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dd_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dd_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "D+R:  [ROOT.Var('omegaverse_debug_sub_dr_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dr_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dr_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "R+R:  [ROOT.Var('omegaverse_debug_sub_rr_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rr_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rr_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "D+S:  [ROOT.Var('omegaverse_debug_sub_ds_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_ds_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_ds_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "R+S:  [ROOT.Var('omegaverse_debug_sub_rs_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rs_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rs_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "BASIC (S+S, no parents):  [ROOT.Var('omegaverse_debug_sub_basesub_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_basesub_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_basesub_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START (no pref):  [ROOT.Var('omegaverse_debug_sub_start_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_start_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_start_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+    }
+
+    option = {
+        name = "PRESET DEFAULT"
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 0 }
+        trigger_event = { id = omegaverse_debug.9008 }
+    }
+
+    option = {
+        name = "PRESET DOMINANT & RECESSIVE"
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 1 }
+        trigger_event = { id = omegaverse_debug.9008 }
+    }
+
+    option = {
+        name = "PRESET EVEN"
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 2 }
+        trigger_event = { id = omegaverse_debug.9008 }
+    }
+
+    option = {
+        name = "PRESET GRANULAR"
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 3 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "BACK"
+        trigger_event = { id = omegaverse_debug.9006 }
+    }
+
+    option = {
+        name = "OK"
+    }
+}
+
+# ==========================================
+# CHANCES - SUBTYPE GRANULAR
+# ==========================================
+omegaverse_debug.9009 = {
+    type = character_event
+    title = "SUBTYPE GRANULAR"
+    theme = learning
+
+    # hidden, the tooltip pass cant read local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = "SUBTYPE PRESET: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 1 }
+                desc = "DOMINANT & RECESSIVE"
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 2 }
+                desc = "EVEN "
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 3 }
+                desc = "GRANULAR "
+            }
+            desc = "DEFAULT (old %)"
+        }
+        desc = omegaverse_debug_nl
+        desc = "MIX WEIGHTS  D [ROOT.Var('omegaverse_debug_sub_pref_dominant').GetValue|1]  S [ROOT.Var('omegaverse_debug_sub_pref_standard').GetValue|1]  R [ROOT.Var('omegaverse_debug_sub_pref_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "FLOOR [ROOT.Var('omegaverse_debug_floor').GetValue|0]% (fixed)"
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = "END %  (dominant / standard / recessive)"
+        desc = omegaverse_debug_nl
+        desc = "D+D:  [ROOT.Var('omegaverse_debug_sub_dd_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dd_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dd_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "D+R:  [ROOT.Var('omegaverse_debug_sub_dr_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dr_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_dr_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "R+R:  [ROOT.Var('omegaverse_debug_sub_rr_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rr_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rr_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "D+S:  [ROOT.Var('omegaverse_debug_sub_ds_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_ds_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_ds_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "R+S:  [ROOT.Var('omegaverse_debug_sub_rs_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rs_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_rs_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "BASIC (S+S, no parents):  [ROOT.Var('omegaverse_debug_sub_basesub_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_basesub_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_basesub_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+        desc = "START (no pref):  [ROOT.Var('omegaverse_debug_sub_start_dominant').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_start_standard').GetValue|1] / [ROOT.Var('omegaverse_debug_sub_start_recessive').GetValue|1]"
+        desc = omegaverse_debug_nl
+    }
+
+    option = {
+        name = "DOMINANT +1"
+        omegaverse_debug_change_sub_pref_effect = { SUB = dominant ADD = 1 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "DOMINANT -1"
+        omegaverse_debug_change_sub_pref_effect = { SUB = dominant ADD = -1 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "STANDARD +1"
+        omegaverse_debug_change_sub_pref_effect = { SUB = standard ADD = 1 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "STANDARD -1"
+        omegaverse_debug_change_sub_pref_effect = { SUB = standard ADD = -1 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "RECESSIVE +1"
+        omegaverse_debug_change_sub_pref_effect = { SUB = recessive ADD = 1 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "RECESSIVE -1"
+        omegaverse_debug_change_sub_pref_effect = { SUB = recessive ADD = -1 }
+        trigger_event = { id = omegaverse_debug.9009 }
+    }
+
+    option = {
+        name = "BACK"
+        trigger_event = { id = omegaverse_debug.9008 }
+    }
+}
+
+# ==========================================
+# INFO
+#
+# full status of the target, was on the main page
+# ==========================================
+omegaverse_debug.9011 = {
+    type = character_event
+
+    title = "INFO "
+    theme = learning
+
+    immediate = {
+        if = {
+            limit = {
+                NOT = {
+                    exists = scope:omegaverse_debug_actor
+                }
+            }
+
+            save_scope_as = omegaverse_debug_actor
+        }
+
+        if = {
+            limit = {
+                NOT = {
+                    exists = scope:omegaverse_debug_target
+                }
+            }
+
+            save_scope_as = omegaverse_debug_target
+        }
+
+        # pregnancy for desc
+        clear_saved_scope = debug_pregnancy_partner
+        remove_variable = debug_conception_age_days
+        if = {
+            limit = { scope:omegaverse_debug_target = { has_trait = omegaverse_carrying_child } }
+            if = {
+                limit = { exists = scope:omegaverse_debug_target.var:omegaverse_sire }
+                scope:omegaverse_debug_target.var:omegaverse_sire = { save_scope_as = debug_pregnancy_partner }
+            }
+            if = {
+                limit = { exists = scope:omegaverse_debug_target.var:omegaverse_conception_date }
+                set_variable = {
+                    name = debug_conception_age_days
+                    value = {
+                        value = current_date
+                        subtract = scope:omegaverse_debug_target.var:omegaverse_conception_date
+                    }
+                }
+            }
+        }
+
+        # mate + fated for desc n options
+        clear_saved_scope = omegaverse_debug_mate
+        clear_saved_scope = omegaverse_debug_fated
+        scope:omegaverse_debug_target = {
+            random_relation = {
+                type = omegaverse_mate
+                save_scope_as = omegaverse_debug_mate
+            }
+            random_relation = {
+                type = omegaverse_fated_mate
+                save_scope_as = omegaverse_debug_fated
+            }
+        }
+        # bastard secret about the target n who holds it
+        clear_saved_scope = debug_heritage_secret_owner
+        scope:omegaverse_debug_target = {
+            random_targeting_secret = {
+                limit = {
+                    OR = {
+                        secret_type = secret_disputed_heritage
+                        secret_type = omegaverse_secret_hidden_sire
+                    }
+                }
+                secret_owner = { save_scope_as = debug_heritage_secret_owner }
+            }
+        }
+
+    }
+
+    right_portrait = {
+        character = scope:omegaverse_debug_target
+    }
+
+    desc = {
+        desc = "TARGET: [omegaverse_debug_target.GetFullName]  age_[omegaverse_debug_target.GetAge]"
+        desc = omegaverse_debug_nl
+        desc = "ABO: "
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_dominant_alpha } }
+            desc = "dominant_alpha "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_standard_alpha } }
+            desc = "standard_alpha "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_recessive_alpha } }
+            desc = "recessive_alpha "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_unstable_beta } }
+            desc = "unstable_beta "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_standard_beta } }
+            desc = "standard_beta "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_dominant_omega } }
+            desc = "dominant_omega "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_standard_omega } }
+            desc = "standard_omega "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_recessive_omega } }
+            desc = "recessive_omega "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_unrevealed_secondary_gender } }
+            desc = "unrevealed_gender "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secondary_gender_hidden } }
+            desc = "hidden_gender "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secondary_gender_revealed } }
+            desc = "revealed_gender "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_abo_determined } }
+            desc = "determined_gender "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { NOR = { has_trait = omegaverse_dominant_alpha has_trait = omegaverse_standard_alpha has_trait = omegaverse_recessive_alpha has_trait = omegaverse_unstable_beta has_trait = omegaverse_standard_beta has_trait = omegaverse_dominant_omega has_trait = omegaverse_standard_omega has_trait = omegaverse_recessive_omega has_trait = omegaverse_unrevealed_secondary_gender has_character_flag = omegaverse_secondary_gender_hidden has_character_flag = omegaverse_secondary_gender_revealed has_character_flag = omegaverse_abo_determined } } }
+            desc = "no_gender "
+        }
+        desc = omegaverse_debug_nl
+        desc = "DESTINED: "
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_alpha } }
+            desc = "destined_alpha "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_beta } }
+            desc = "destined_beta "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_omega } }
+            desc = "destined_omega "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_dominant } }
+            desc = "destined_dominant "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_standard } }
+            desc = "destined_standard "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_destined_recessive } }
+            desc = "destined_recessive "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_hint_received } }
+            desc = "hint_received "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { NOR = { has_character_flag = omegaverse_destined_alpha has_character_flag = omegaverse_destined_beta has_character_flag = omegaverse_destined_omega has_character_flag = omegaverse_destined_dominant has_character_flag = omegaverse_destined_standard has_character_flag = omegaverse_destined_recessive has_character_flag = omegaverse_hint_received } } }
+            desc = "not_destined "
+        }
+        desc = omegaverse_debug_nl
+        desc = "CAN: "
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { omegaverse_can_bear_trigger = yes } }
+            desc = "bear "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { omegaverse_can_sire_trigger = yes } }
+            desc = "sire "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { NOR = { omegaverse_can_bear_trigger = yes omegaverse_can_sire_trigger = yes } } }
+            desc = "cannot_bear_or_sire "
+        }
+        desc = omegaverse_debug_nl
+        desc = "CYCLE: "
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_in_heat_trait } }
+            desc = "heat "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_in_rut_trait } }
+            desc = "rut "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_chain_active } }
+            desc = "chain_active "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_start } }
+            desc = "start "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_peak } }
+            desc = "peak "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_cycle_ebbed } }
+            desc = "ebb "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { NOR = { has_trait = omegaverse_in_heat_trait has_trait = omegaverse_in_rut_trait has_character_flag = omegaverse_cycle_chain_active has_character_flag = omegaverse_cycle_start has_character_flag = omegaverse_cycle_peak has_character_flag = omegaverse_cycle_ebbed } } }
+            desc = "no_cycle "
+        }
+        # counter that kills old scheduled cycle events, stays after a reset
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_variable = omegaverse_cycle_generation } }
+            desc = "cycle_gen_[omegaverse_debug_target.MakeScope.Var('omegaverse_cycle_generation').GetValue|0] "
+        }
+        desc = omegaverse_debug_nl
+        desc = "SCENT: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_debug_target = { has_variable = omegaverse_scent } }
+                desc = "[omegaverse_debug_target.Custom('OmegaverseScentName')]_[omegaverse_debug_target.MakeScope.Var('omegaverse_scent').GetValue|0]"
+            }
+            desc = "no_scent "
+        }
+        desc = omegaverse_debug_nl
+        desc = "PREGNANT: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_debug_target = { has_trait = omegaverse_carrying_child } }
+                desc = "day_[ROOT.Var('debug_conception_age_days').GetValue|0]  sire_[debug_pregnancy_partner.GetFullName]"
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_debug_target = { is_pregnant = yes } }
+                desc = "vanilla_pregnant "
+            }
+            desc = "not_pregnant "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_child_will_become_sickly } }
+            desc = "  ill_child "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_bearer_will_become_ill } }
+            desc = "  ill_bearer "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_bearer_will_die } }
+            desc = "  bearer_will_die "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_debug_force_twins } }
+            desc = "  forced_twins "
+        }
+        desc = omegaverse_debug_nl
+        desc = "MATE: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:omegaverse_debug_mate }
+                desc = "mate_[omegaverse_debug_mate.GetFullName]"
+            }
+            desc = "no_mate "
+        }
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:omegaverse_debug_fated }
+                desc = "  fated_[omegaverse_debug_fated.GetFullName]"
+            }
+            desc = "no_fated "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_fated_bond_used } }
+            desc = "  fated_chance_used"
+        }
+        desc = omegaverse_debug_nl
+        desc = "MARRIAGE: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_debug_target = { is_married = no } }
+                desc = "not_married "
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_debug_target = { omegaverse_is_matrilineal_marriage_trigger = yes } }
+                desc = "matrilineal_w_[omegaverse_debug_target.GetPrimarySpouse.GetFullName]"
+            }
+            desc = "patrilineal_w_[omegaverse_debug_target.GetPrimarySpouse.GetFullName]"
+        }
+        desc = omegaverse_debug_nl
+        desc = "FAMILY: parents_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_parents_count')|0]  grandparents_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_grandparents_count')|0]  children_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_children_count')|0]  siblings_[omegaverse_debug_target.MakeScope.ScriptValue('omegaverse_debug_siblings_count')|0]"
+        desc = omegaverse_debug_nl
+        desc = "FAMILY FLAGS: "
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_child } }
+            desc = "omegaverse_child "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_family_lists_initialized } }
+            desc = "lists_ok "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_born_out_of_wedlock } }
+            desc = "out_of_wedlock "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secret_bastard } }
+            desc = "secret_bastard "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_heritage_revealed } }
+            desc = "revealed_heritage "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_bad_vanilla_father } }
+            desc = "bad_vanilla_father "
+        }
+        triggered_desc = {
+            trigger = { scope:omegaverse_debug_target = { NOR = { has_character_flag = omegaverse_child has_character_flag = omegaverse_family_lists_initialized has_character_flag = omegaverse_born_out_of_wedlock has_character_flag = omegaverse_secret_bastard has_character_flag = omegaverse_heritage_revealed has_character_flag = omegaverse_bad_vanilla_father } } }
+            desc = "no_flags "
+        }
+        desc = omegaverse_debug_nl
+        desc = "HERITAGE SECRET OWNER: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { exists = scope:debug_heritage_secret_owner }
+                desc = "[debug_heritage_secret_owner.GetFullName]"
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_debug_target = { has_character_flag = omegaverse_secret_bastard NOT = { has_character_flag = omegaverse_heritage_revealed } } }
+                desc = "no_secret (owner_died_wo_anyone_knowing?)"
+            }
+            desc = "no_secret "
+        }
+        desc = omegaverse_debug_nl
+        desc = "SAVE VERSION: "
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_save_version }
+                desc = "[GetGlobalVariable('omegaverse_save_version').GetValue|0]"
+            }
+            desc = "error :( this really shouldnt happen "
+        }
+    }
+
+    option = {
+        name = "BACK"
+
+        trigger_event = {
+            id = omegaverse_debug.9000
+        }
     }
 }

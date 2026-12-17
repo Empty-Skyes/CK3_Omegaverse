@@ -1,0 +1,183 @@
+﻿# ==========================================
+# DEBUG CHANCES
+#
+# helpers for omegaverse_debug.9006 - 9010
+# settings live in global vars
+# omegaverse_setting_preset n
+# omegaverse_setting_pref_alpha/beta/omega
+# (see omegaverse_chance_values.txt)
+# ==========================================
+
+# ==========================================
+# PREVIEW
+#
+# scope: debug char
+# KEY = row name, PREF = yes/no, ALPHA/BETA/OMEGA = base weights
+# runs the real weights effect n saves the
+# end % as vars for the desc
+# ==========================================
+omegaverse_debug_abo_preview_effect = {
+    omegaverse_abo_weights_effect = {
+        PREF = $PREF$
+        ALPHA = $ALPHA$
+        BETA = $BETA$
+        OMEGA = $OMEGA$
+    }
+    set_variable = { name = omegaverse_debug_ch_$KEY$_alpha value = local_var:omegaverse_w_1 }
+    set_variable = { name = omegaverse_debug_ch_$KEY$_beta value = local_var:omegaverse_w_2 }
+    set_variable = { name = omegaverse_debug_ch_$KEY$_omega value = local_var:omegaverse_w_3 }
+}
+
+omegaverse_debug_abo_preview_all_effect = {
+    # for the desc, loc cant read these script values
+    set_variable = { name = omegaverse_debug_pref_alpha value = omegaverse_pref_alpha }
+    set_variable = { name = omegaverse_debug_pref_beta value = omegaverse_pref_beta }
+    set_variable = { name = omegaverse_debug_pref_omega value = omegaverse_pref_omega }
+    set_variable = { name = omegaverse_debug_floor value = omegaverse_diversity_floor }
+    omegaverse_debug_abo_preview_effect = { KEY = ao PREF = yes ALPHA = omegaverse_chance_ao_alpha BETA = omegaverse_chance_ao_beta OMEGA = omegaverse_chance_ao_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = ab PREF = yes ALPHA = omegaverse_chance_ab_alpha BETA = omegaverse_chance_ab_beta OMEGA = omegaverse_chance_ab_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = bo PREF = yes ALPHA = omegaverse_chance_bo_alpha BETA = omegaverse_chance_bo_beta OMEGA = omegaverse_chance_bo_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = bb PREF = yes ALPHA = omegaverse_chance_bb_alpha BETA = omegaverse_chance_bb_beta OMEGA = omegaverse_chance_bb_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = base PREF = yes ALPHA = omegaverse_chance_base_alpha BETA = omegaverse_chance_base_beta OMEGA = omegaverse_chance_base_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = start_childless PREF = no ALPHA = omegaverse_chance_start_childless_alpha BETA = omegaverse_chance_start_childless_beta OMEGA = omegaverse_chance_start_childless_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = start_father PREF = no ALPHA = omegaverse_chance_start_father_alpha BETA = omegaverse_chance_start_father_beta OMEGA = 0 }
+    omegaverse_debug_abo_preview_effect = { KEY = start_mother PREF = no ALPHA = 0 BETA = omegaverse_chance_start_mother_beta OMEGA = omegaverse_chance_start_mother_omega }
+    omegaverse_debug_abo_preview_effect = { KEY = start_pregnant PREF = no ALPHA = 0 BETA = omegaverse_chance_start_pregnant_beta OMEGA = omegaverse_chance_start_pregnant_omega }
+}
+
+# ==========================================
+# PRESET
+#
+# PRESET = 0 default, 1 alpha n omega,
+# 2 even, 3 granular
+# ==========================================
+omegaverse_debug_set_preset_effect = {
+    set_global_variable = { name = omegaverse_setting_preset value = $PRESET$ }
+}
+
+# ==========================================
+# GRANULAR
+#
+# GENDER = alpha/beta/omega, ADD = step
+# switches to granular, not set = 3, kept 0 - 5
+# ==========================================
+omegaverse_debug_change_pref_effect = {
+    set_global_variable = { name = omegaverse_setting_preset value = 3 }
+    if = {
+        limit = { NOT = { has_global_variable = omegaverse_setting_pref_$GENDER$ } }
+        set_global_variable = { name = omegaverse_setting_pref_$GENDER$ value = 3 }
+    }
+    change_global_variable = {
+        name = omegaverse_setting_pref_$GENDER$
+        add = $ADD$
+    }
+    if = {
+        limit = { global_var:omegaverse_setting_pref_$GENDER$ < 0 }
+        set_global_variable = { name = omegaverse_setting_pref_$GENDER$ value = 0 }
+    }
+    if = {
+        limit = { global_var:omegaverse_setting_pref_$GENDER$ > 5 }
+        set_global_variable = { name = omegaverse_setting_pref_$GENDER$ value = 5 }
+    }
+}
+
+# back to default preset n granular 3/3/3
+omegaverse_debug_reset_pref_effect = {
+    remove_global_variable = omegaverse_setting_preset
+    remove_global_variable = omegaverse_setting_pref_alpha
+    remove_global_variable = omegaverse_setting_pref_beta
+    remove_global_variable = omegaverse_setting_pref_omega
+}
+
+# ==========================================
+# SUBTYPE PREVIEW
+# ==========================================
+omegaverse_debug_sub_preview_effect = {
+    omegaverse_sub_weights_effect = {
+        PREF = $PREF$
+        DOMINANT = $DOMINANT$
+        STANDARD = $STANDARD$
+        RECESSIVE = $RECESSIVE$
+    }
+    set_variable = { name = omegaverse_debug_sub_$KEY$_dominant value = local_var:omegaverse_w_1 }
+    set_variable = { name = omegaverse_debug_sub_$KEY$_standard value = local_var:omegaverse_w_2 }
+    set_variable = { name = omegaverse_debug_sub_$KEY$_recessive value = local_var:omegaverse_w_3 }
+}
+
+omegaverse_debug_sub_preview_all_effect = {
+    set_variable = { name = omegaverse_debug_sub_pref_dominant value = omegaverse_sub_pref_dominant }
+    set_variable = { name = omegaverse_debug_sub_pref_standard value = omegaverse_sub_pref_standard }
+    set_variable = { name = omegaverse_debug_sub_pref_recessive value = omegaverse_sub_pref_recessive }
+    set_variable = { name = omegaverse_debug_floor value = omegaverse_diversity_floor }
+    omegaverse_debug_sub_preview_effect = { KEY = dd PREF = yes DOMINANT = omegaverse_chance_dd_dominant STANDARD = omegaverse_chance_dd_standard RECESSIVE = omegaverse_chance_dd_recessive }
+    omegaverse_debug_sub_preview_effect = { KEY = dr PREF = yes DOMINANT = omegaverse_chance_dr_dominant STANDARD = omegaverse_chance_dr_standard RECESSIVE = omegaverse_chance_dr_recessive }
+    omegaverse_debug_sub_preview_effect = { KEY = rr PREF = yes DOMINANT = omegaverse_chance_rr_dominant STANDARD = omegaverse_chance_rr_standard RECESSIVE = omegaverse_chance_rr_recessive }
+    omegaverse_debug_sub_preview_effect = { KEY = ds PREF = yes DOMINANT = omegaverse_chance_ds_dominant STANDARD = omegaverse_chance_ds_standard RECESSIVE = omegaverse_chance_ds_recessive }
+    omegaverse_debug_sub_preview_effect = { KEY = rs PREF = yes DOMINANT = omegaverse_chance_rs_dominant STANDARD = omegaverse_chance_rs_standard RECESSIVE = omegaverse_chance_rs_recessive }
+    omegaverse_debug_sub_preview_effect = { KEY = basesub PREF = yes DOMINANT = omegaverse_chance_basesub_dominant STANDARD = omegaverse_chance_basesub_standard RECESSIVE = omegaverse_chance_basesub_recessive }
+    omegaverse_debug_sub_preview_effect = { KEY = start PREF = no DOMINANT = omegaverse_chance_basesub_dominant STANDARD = omegaverse_chance_basesub_standard RECESSIVE = omegaverse_chance_basesub_recessive }
+}
+
+# PRESET = 0 default, 1 dominant n recessive, 2 even, 3 granular
+omegaverse_debug_set_sub_preset_effect = {
+    set_global_variable = { name = omegaverse_setting_sub_preset value = $PRESET$ }
+}
+
+# SUB = dominant/standard/recessive, ADD = step
+# switches to granular, not set = 3, kept 0 - 5
+omegaverse_debug_change_sub_pref_effect = {
+    set_global_variable = { name = omegaverse_setting_sub_preset value = 3 }
+    if = {
+        limit = { NOT = { has_global_variable = omegaverse_setting_sub_pref_$SUB$ } }
+        set_global_variable = { name = omegaverse_setting_sub_pref_$SUB$ value = 3 }
+    }
+    change_global_variable = {
+        name = omegaverse_setting_sub_pref_$SUB$
+        add = $ADD$
+    }
+    if = {
+        limit = { global_var:omegaverse_setting_sub_pref_$SUB$ < 0 }
+        set_global_variable = { name = omegaverse_setting_sub_pref_$SUB$ value = 0 }
+    }
+    if = {
+        limit = { global_var:omegaverse_setting_sub_pref_$SUB$ > 5 }
+        set_global_variable = { name = omegaverse_setting_sub_pref_$SUB$ value = 5 }
+    }
+}
+
+omegaverse_debug_reset_sub_pref_effect = {
+    remove_global_variable = omegaverse_setting_sub_preset
+    remove_global_variable = omegaverse_setting_sub_pref_dominant
+    remove_global_variable = omegaverse_setting_sub_pref_standard
+    remove_global_variable = omegaverse_setting_sub_pref_recessive
+}
+
+# ======================================
+# RESET FATED (debug bonds page)
+#
+# scope: char
+# fated bond gone on both sides
+# once per life chance back (both sides)
+# ======================================
+omegaverse_debug_reset_fated_effect = {
+    every_relation = {
+        type = omegaverse_fated_mate
+        remove_character_flag = omegaverse_fated_bond_used
+        remove_relation_omegaverse_fated_mate = prev
+    }
+    remove_character_flag = omegaverse_fated_bond_used
+}
+
+# ======================================
+# RESET BONDS (debug bonds page)
+#
+# scope: char
+# mate + fated gone, like never bonded
+# ======================================
+omegaverse_debug_reset_bonds_effect = {
+    every_relation = {
+        type = omegaverse_mate
+        remove_relation_omegaverse_mate = prev
+    }
+    omegaverse_debug_reset_fated_effect = yes
+}

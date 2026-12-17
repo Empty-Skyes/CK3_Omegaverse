@@ -1203,6 +1203,7 @@ types GameTooltipTypes
 						}
 					}
 
+					######### Omegaverse
 					# Code added by 'Omegaverse' mod - own line only if vanilla has none, else added to the vanilla line
 					hbox = {
 						layoutpolicy_horizontal = expanding
@@ -1225,6 +1226,7 @@ types GameTooltipTypes
 
 					hbox = {
 						layoutpolicy_horizontal = expanding
+						######### Omegaverse
 						# omegaverse: hidden only when vanilla is empty n our own line shows
 						visible = "[Not(And(StringIsEmpty(Character.GetRelationToString( GetPlayer )), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelParent', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelChild', GetPlayer)))), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelSibling', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandparent', GetPlayer)))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandchild', GetPlayer)))))))]"
 
@@ -1696,6 +1698,7 @@ types GameTooltipTypes
 					expand = {}
 				}
 
+				######### Omegaverse
 				# Code added by 'Omegaverse' mod - own line only if vanilla has none, else added to the vanilla line
 				hbox = {
 					layoutpolicy_horizontal = expanding
@@ -1716,6 +1719,7 @@ types GameTooltipTypes
 
 				hbox = {
 					layoutpolicy_horizontal = expanding
+					######### Omegaverse
 					# omegaverse: hidden only when vanilla is empty n our own line shows
 					visible = "[Not(And(StringIsEmpty(Character.GetRelationToString( GetPlayer )), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelParent', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelChild', GetPlayer)))), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelSibling', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandparent', GetPlayer)))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandchild', GetPlayer)))))))]"
 
@@ -4303,7 +4307,7 @@ template DistrictTypeTooltip {
 			text = "[DistrictType.GetNameNoTooltip]"
 		}
 		blockoverride "concept_link" {
-			text = "[district|E]"
+			text = "[DistrictType.GetDistrictTypeText]"
 		}
 		blockoverride "main_description" {
 			vbox = {
@@ -11403,7 +11407,7 @@ template trade_route_tooltip {
 					}
 
 					cooltip_paragraph = {
-						visible = "[TradeRoute.IsCommissionRoute]"
+						visible = "[TradeRoute.IsCommissionWithinPenaltyPeriod]"
 						text = "TRADE_ROUTE_COMMISSION_ENDS_IN"
 					}
 
@@ -11691,6 +11695,11 @@ template trade_monopoly_tooltip {
 				cooltip_paragraph = {
 					visible = "[Not( TradeMonopoly.IsComplete )]"
 					text = "TRADE_MONOPOLY_TOOLTIP_SPECIFIC_CATEGORY"
+				}
+
+				cooltip_paragraph = {
+					visible = "[TradeMonopoly.IsDormant]"
+					text = "TRADE_MONOPOLY_TOOLTIP_DORMANT"
 				}
 
 				cooltip_paragraph = {

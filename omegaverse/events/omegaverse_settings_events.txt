@@ -1,0 +1,549 @@
+﻿namespace = omegaverse_settings
+
+# ==========================================
+# MAIN MENU
+#
+# root = player, scope:omegaverse_settings_target
+# 1001 gender of the target
+# 2001 gender chances, 3001 subtype chances
+# advanced -> omegaverse_debug.9000 (for everyone)
+# ==========================================
+omegaverse_settings.0001 = {
+    type = character_event
+    title = omegaverse_settings.0001.t
+    desc = omegaverse_settings.0001.d
+    theme = learning
+
+    right_portrait = {
+        character = scope:omegaverse_settings_target
+    }
+
+    option = {
+        name = omegaverse_settings.0001.a
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = omegaverse_settings.0001.b
+        trigger_event = { id = omegaverse_settings.2001 }
+    }
+
+    option = {
+        name = omegaverse_settings.0001.c
+        trigger_event = { id = omegaverse_settings.3001 }
+    }
+
+    # advanced settings = full debug menu, only entry to it
+    option = {
+        name = omegaverse_settings.0001.e
+
+        save_scope_as = omegaverse_debug_actor
+        scope:omegaverse_settings_target = { save_scope_as = omegaverse_debug_target }
+        trigger_event = { id = omegaverse_debug.9000 }
+    }
+
+    option = {
+        name = omegaverse_settings.close
+    }
+}
+
+# ==========================================
+# SECONDARY GENDER
+#
+# kid not manifested -> decides what they manifest as
+# adults -> trait swapped right away
+# not while pregnant (alpha/beta cant carry)
+# ==========================================
+omegaverse_settings.1001 = {
+    type = character_event
+    title = omegaverse_settings.1001.t
+    theme = learning
+
+    right_portrait = {
+        character = scope:omegaverse_settings_target
+    }
+
+    desc = {
+        # current gender first
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_dominant_alpha } }
+                desc = omegaverse_settings.cur_dominant_alpha
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_standard_alpha } }
+                desc = omegaverse_settings.cur_standard_alpha
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_recessive_alpha } }
+                desc = omegaverse_settings.cur_recessive_alpha
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_standard_beta } }
+                desc = omegaverse_settings.cur_standard_beta
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_unstable_beta } }
+                desc = omegaverse_settings.cur_unstable_beta
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_dominant_omega } }
+                desc = omegaverse_settings.cur_dominant_omega
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_standard_omega } }
+                desc = omegaverse_settings.cur_standard_omega
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_recessive_omega } }
+                desc = omegaverse_settings.cur_recessive_omega
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_unrevealed_secondary_gender } }
+                desc = omegaverse_settings.cur_unrevealed_secondary_gender
+            }
+        }
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_carrying_child } }
+                desc = omegaverse_settings.1001.d_pregnant
+            }
+            triggered_desc = {
+                trigger = { scope:omegaverse_settings_target = { age < 16 has_trait = omegaverse_unrevealed_secondary_gender } }
+                desc = omegaverse_settings.1001.d_hidden
+            }
+            desc = omegaverse_settings.1001.d
+        }
+    }
+
+    option = {
+        name = trait_omegaverse_dominant_alpha
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_dominant_alpha }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = alpha SUB = dominant }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_standard_alpha
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_standard_alpha }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = alpha SUB = standard }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_recessive_alpha
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_recessive_alpha }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = alpha SUB = recessive }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_standard_beta
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_standard_beta }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = beta SUB = standard }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_unstable_beta
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_unstable_beta }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = beta SUB = dominant }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_dominant_omega
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_dominant_omega }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = omega SUB = dominant }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_standard_omega
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_standard_omega }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = omega SUB = standard }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = trait_omegaverse_recessive_omega
+        trigger = {
+            scope:omegaverse_settings_target = {
+                NOT = { has_trait = omegaverse_carrying_child }
+                NOT = { has_trait = omegaverse_recessive_omega }
+            }
+        }
+        scope:omegaverse_settings_target = {
+            omegaverse_settings_set_gender_effect = { GENDER = omega SUB = recessive }
+        }
+        trigger_event = { id = omegaverse_settings.1001 }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger_event = { id = omegaverse_settings.0001 }
+    }
+}
+
+# ==========================================
+# GENDER CHANCES
+# ==========================================
+omegaverse_settings.2001 = {
+    type = character_event
+    title = omegaverse_settings.2001.t
+    theme = learning
+
+    # hidden, tooltip pass cant read the local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = omegaverse_settings.preset
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_preset
+                    global_var:omegaverse_setting_preset = 1
+                }
+                desc = omegaverse_settings.preset_alpha_omega
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_preset
+                    global_var:omegaverse_setting_preset = 2
+                }
+                desc = omegaverse_settings.preset_even
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_preset
+                    global_var:omegaverse_setting_preset = 3
+                }
+                desc = omegaverse_settings.preset_custom
+            }
+            desc = omegaverse_settings.preset_recommended
+        }
+        desc = omegaverse_settings.2001.d
+    }
+
+    option = {
+        name = omegaverse_settings.preset_recommended_o
+        omegaverse_debug_set_preset_effect = { PRESET = 0 }
+        trigger_event = { id = omegaverse_settings.2001 }
+    }
+
+    option = {
+        name = omegaverse_settings.preset_alpha_omega_o
+        omegaverse_debug_set_preset_effect = { PRESET = 1 }
+        trigger_event = { id = omegaverse_settings.2001 }
+    }
+
+    option = {
+        name = omegaverse_settings.preset_even_o
+        omegaverse_debug_set_preset_effect = { PRESET = 2 }
+        trigger_event = { id = omegaverse_settings.2001 }
+    }
+
+    option = {
+        name = omegaverse_settings.preset_custom
+        omegaverse_debug_set_preset_effect = { PRESET = 3 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger_event = { id = omegaverse_settings.0001 }
+    }
+}
+
+# ==========================================
+# GENDER CHANCES - CUSTOM
+#
+# alpha/beta/omega 0 - 5, checked against each other
+# ==========================================
+omegaverse_settings.2002 = {
+    type = character_event
+    title = omegaverse_settings.2002.t
+    theme = learning
+
+    # hidden, tooltip pass cant read the local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = omegaverse_settings.preset
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_preset
+                    global_var:omegaverse_setting_preset = 1
+                }
+                desc = omegaverse_settings.preset_alpha_omega
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_preset
+                    global_var:omegaverse_setting_preset = 2
+                }
+                desc = omegaverse_settings.preset_even
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_preset
+                    global_var:omegaverse_setting_preset = 3
+                }
+                desc = omegaverse_settings.preset_custom
+            }
+            desc = omegaverse_settings.preset_recommended
+        }
+        desc = omegaverse_settings.2002.d
+    }
+
+    option = {
+        name = omegaverse_settings.alpha_plus
+        omegaverse_debug_change_pref_effect = { GENDER = alpha ADD = 1 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.alpha_minus
+        omegaverse_debug_change_pref_effect = { GENDER = alpha ADD = -1 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.beta_plus
+        omegaverse_debug_change_pref_effect = { GENDER = beta ADD = 1 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.beta_minus
+        omegaverse_debug_change_pref_effect = { GENDER = beta ADD = -1 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.omega_plus
+        omegaverse_debug_change_pref_effect = { GENDER = omega ADD = 1 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.omega_minus
+        omegaverse_debug_change_pref_effect = { GENDER = omega ADD = -1 }
+        trigger_event = { id = omegaverse_settings.2002 }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger_event = { id = omegaverse_settings.2001 }
+    }
+}
+
+# ==========================================
+# SUBTYPE CHANCES
+# ==========================================
+omegaverse_settings.3001 = {
+    type = character_event
+    title = omegaverse_settings.3001.t
+    theme = learning
+
+    # hidden, tooltip pass cant read the local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = omegaverse_settings.preset
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_sub_preset
+                    global_var:omegaverse_setting_sub_preset = 1
+                }
+                desc = omegaverse_settings.preset_dom_rec
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_sub_preset
+                    global_var:omegaverse_setting_sub_preset = 2
+                }
+                desc = omegaverse_settings.preset_even
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_sub_preset
+                    global_var:omegaverse_setting_sub_preset = 3
+                }
+                desc = omegaverse_settings.preset_custom
+            }
+            desc = omegaverse_settings.preset_recommended
+        }
+        desc = omegaverse_settings.3001.d
+    }
+
+    option = {
+        name = omegaverse_settings.preset_recommended_o
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 0 }
+        trigger_event = { id = omegaverse_settings.3001 }
+    }
+
+    option = {
+        name = omegaverse_settings.preset_dom_rec_o
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 1 }
+        trigger_event = { id = omegaverse_settings.3001 }
+    }
+
+    option = {
+        name = omegaverse_settings.preset_even_o
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 2 }
+        trigger_event = { id = omegaverse_settings.3001 }
+    }
+
+    option = {
+        name = omegaverse_settings.preset_custom
+        omegaverse_debug_set_sub_preset_effect = { PRESET = 3 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger_event = { id = omegaverse_settings.0001 }
+    }
+}
+
+# ==========================================
+# SUBTYPE CHANCES - CUSTOM
+# ==========================================
+omegaverse_settings.3002 = {
+    type = character_event
+    title = omegaverse_settings.3002.t
+    theme = learning
+
+    # hidden, tooltip pass cant read the local vars
+    immediate = {
+        hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
+    }
+
+    desc = {
+        desc = omegaverse_settings.preset
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_sub_preset
+                    global_var:omegaverse_setting_sub_preset = 1
+                }
+                desc = omegaverse_settings.preset_dom_rec
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_sub_preset
+                    global_var:omegaverse_setting_sub_preset = 2
+                }
+                desc = omegaverse_settings.preset_even
+            }
+            triggered_desc = {
+                trigger = {
+                    has_global_variable = omegaverse_setting_sub_preset
+                    global_var:omegaverse_setting_sub_preset = 3
+                }
+                desc = omegaverse_settings.preset_custom
+            }
+            desc = omegaverse_settings.preset_recommended
+        }
+        desc = omegaverse_settings.3002.d
+    }
+
+    option = {
+        name = omegaverse_settings.dominant_plus
+        omegaverse_debug_change_sub_pref_effect = { SUB = dominant ADD = 1 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.dominant_minus
+        omegaverse_debug_change_sub_pref_effect = { SUB = dominant ADD = -1 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.standard_plus
+        omegaverse_debug_change_sub_pref_effect = { SUB = standard ADD = 1 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.standard_minus
+        omegaverse_debug_change_sub_pref_effect = { SUB = standard ADD = -1 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.recessive_plus
+        omegaverse_debug_change_sub_pref_effect = { SUB = recessive ADD = 1 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.recessive_minus
+        omegaverse_debug_change_sub_pref_effect = { SUB = recessive ADD = -1 }
+        trigger_event = { id = omegaverse_settings.3002 }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger_event = { id = omegaverse_settings.3001 }
+    }
+}

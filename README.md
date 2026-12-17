@@ -19,7 +19,7 @@ The mod is designed to integrate with CK3's existing mechanics while keeping cha
 - [Load Order](#load-order)
 - [Saves](#saves)
 - [Compatibility](#compatibility)
-- [Debug Tools](#debug-tools)
+- [Omegaverse Settings](#omegaverse-settings)
 - [Genetics and Inheritance](#genetics-and-inheritance)
 - [Roadmap](#roadmap)
 - [Feedback and Contributions](#feedback-and-contributions)
@@ -75,10 +75,11 @@ Pregnancies involving a female bearer and a male sire continue to be handled thr
 
 The mod keeps its own family lists (parents, children, grandparents, siblings). They are the main source for who belongs to whom. The vanilla mother and father slots are used as well so heirs plus vanilla events keep working.
 
-- The bearer always gets a vanilla parent slot, the sire gets the other one if their sexes differ
-- Same sex parents: the child gets claims on the sires titles instead
+- Parents of different sex both get a vanilla parent slot, like vanilla
+- Same sex parents: vanilla only has one slot per sex. It goes to the parent whose house the child joins (the sire in a patrilineal marriage, the bearer in a matrilineal one). The other parent passes on claims to their titles instead
+- Bastards get no claims from their sire, legitimized children do
 - Sires get a birth event and can name the child
-- Newborns join the court of the bearer if they rule, else the sires court, else the court their parents live in
+- Newborns join the court of the bearer if they rule, else the sire's court, else the court their parents live in
 - Houses follow vanilla: patrilineal marriages follow the sire, matrilineal ones the bearer
 
 ### Secrets and Bastards
@@ -87,7 +88,7 @@ Bastards work like vanilla, with the bearer in the role of the mother and the si
 
 - A married bearer who is pregnant by someone else can confess or hide it
 - Confessing makes a known bastard, just like vanilla
-- Hiding it keeps the spouse as presumed parent with a secret on the bearer
+- Hiding it keeps the spouse as presumed parent with a secret on the bearer, same sex spouses included
 - A spouse who could never have sired the child (for example two Omegas) means a known bastard from the start
 - Exposed secrets (vanilla or Omegaverse) swap the family lists to the real sire right away
 
@@ -108,7 +109,7 @@ Alphas and Omegas can bond as mates. A mate bond gives a strong opinion bonus pl
 - **Claim as Mate** is a personal scheme: spouses, lovers, friends and fated partners agree fast, strangers take time
 - Events along the way can improve your odds
 - At the end the claimer can seal the bond or back out
-- A sealed bond ends with the pair laying together
+- A sealed bond ends with the pair sleeping together
 
 ### Fated Mates
 
@@ -192,9 +193,9 @@ If you do not want to wait:
 
 Existing characters without secondary genders will receive their genetics, allowing the Omegaverse mechanics to function without starting a new campaign.
 
-### Upgrading from 1.1.x
+### Upgrading from 1.1.x or 2.0.0
 
-Saves from 1.1.x update to 2.0.0 the same way, by themselves within a month or right away through the decision. Family lists, scents, pregnancy fixes plus the new parentage rules are applied to everyone already in the world.
+Older saves update the same way, by themselves within a month or right away through the decision. Family lists, scents, pregnancy fixes plus the new parentage rules are applied to everyone already in the world. From 2.0.0 the new parent slot rule for same sex parents is applied to existing children.
 
 ---
 
@@ -210,75 +211,103 @@ The dynasty tree is built by the game itself. It can only show parents who hold 
 
 ---
 
-## Debug Tools
+## Omegaverse Settings
 
-Start the game with the `-debug_mode` launch option. A **Omegaverse Debug** interaction then appears on characters. It shows the characters genetics, cycle, pregnancy, family, mate bonds plus secrets and lets you:
+Every player can open the **Omegaverse Settings** interaction on any character (in the Friendly interactions). No debug mode needed.
 
-- Change secondary gender, subtype or cycle
-- Force a pregnancy, twins on the next birth, other pregnancy outcomes or a birth right now
-- Force a fated bond or a mate bond, remove mates or finish a Claim as Mate scheme
+- **Secondary Gender:** change the secondary gender of the character. Children who have not manifested yet keep your pick as their destiny. Not possible during a pregnancy
+- **Gender Chances:** pick how often each secondary gender is born from now on: Recommended, Alpha & Omega, Even or Custom (0 to 5 per gender)
+- **Subtype Chances:** the same for subtypes: Recommended, Dominant & Recessive, Even or Custom
+- **Advanced Settings:** the full testing menu (see below)
+
+Parents still shape the odds of every birth. Every gender or subtype keeps at least 10% so none can die out in a line. Game start always uses the Recommended chances.
+
+### Advanced Settings
+
+Shows the character's genetics, cycle, pregnancy, family, mate bonds plus secrets and lets you:
+
+- Reset a character to unrevealed, set their destiny, trigger hints or the manifestation
+- Force sex with a random partner, the spouse or yourself, twins, other pregnancy outcomes or a birth right now
+- Reset bonds, force a fated or mate bond, search for a fated mate or finish a Claim as Mate scheme
+- Restart the cycle, add a heat or rut, give a new scent
+- See the final chances of every parent pair
+- Clear All: remove everything Omegaverse from a character, basically a vanilla character again
 - Rebuild the family lists of a character
-
-The debug tools are hidden outside debug mode.
 
 ---
 
 ## Genetics and Inheritance
 
-The following tables describe the probabilities used when assigning secondary genders and genetic subtypes.
+Every character has a secondary gender (Alpha, Beta or Omega) plus a subtype (Dominant, Standard or Recessive). Children inherit both from their biological parents. The values may change as the mod is balanced.
 
-These values may change as the mod continues to develop and its mechanics are balanced.
+**Odds:** Very High > High > Medium > Low > None. "Even" in the first table means a 50/50 split (not the Even preset).
 
-### Starting Character Genetics
+### Starting Characters
 
-During initialization, living characters aged 16 or older who have not yet received a secondary gender are assigned their genetics according to their circumstances.
-
-Existing pregnancies take priority over parenthood.
+When the mod is set up, characters aged 16 or older get their genetics based on their situation. Pregnancies come first, then parenthood. Younger characters get hidden genetics through the normal inheritance.
 
 | Character | Alpha | Beta | Omega |
-|---|---:|---:|---:|
-| Pregnant character | 0% | 50% | 50% |
-| Male character with children | 50% | 50% | 0% |
-| Non-pregnant female character with children | 0% | 50% | 50% |
-| Childless, non-pregnant character | 15% | 70% | 15% |
+|---|---|---|---|
+| Pregnant | None | Even | Even |
+| Father | Even | Even | None |
+| Mother | None | Even | Even |
+| Childless | Low | Very High | Low |
 
-These restrictions help preserve consistency with existing vanilla pregnancies and family relationships.
-
-Characters younger than 16 receive hidden genetics through the inheritance system.
-
-### Starting Genetic Subtypes
-
-| Dominant | Standard | Recessive |
-|---:|---:|---:|
-| 10% | 80% | 10% |
+This keeps existing vanilla pregnancies and families consistent. Game start always uses these odds, settings only count for births afterwards.
 
 ### Secondary Gender Inheritance
 
-Children inherit their secondary gender according to the combination of their biological parents' secondary genders.
+| Parents | Alpha | Beta | Omega |
+|---|---|---|---|
+| Alpha + Omega | High | Medium | High |
+| Alpha + Beta | High | Medium | Low |
+| Beta + Omega | Low | Medium | High |
+| Beta + Beta | Low | Very High | Low |
+| Unknown parents | Low | Very High | Low |
 
-| Parent Pair | Alpha | Beta | Omega |
+### Subtype Inheritance
+
+| Parents | Dominant | Standard | Recessive |
+|---|---|---|---|
+| Dominant + Dominant | Very High | Low | Low |
+| Dominant + Recessive | Medium | High | Medium |
+| Recessive + Recessive | Low | Low | Very High |
+| Dominant + Standard | High | High | Low |
+| Recessive + Standard | Low | High | High |
+| Standard + Standard or unknown | Low | Very High | Low |
+
+Dominant and Recessive Betas manifest as Unstable Betas.
+
+### Presets
+
+In **Omegaverse Settings** you choose how the world should look. Gender and subtype have their own preset.
+
+| Preset | What it does |
+|---|---|
+| Recommended | The odds from the tables above. Mostly Betas (or Standards), the others are rarer |
+| Alpha & Omega (or Dominant & Recessive) | Alphas and Omegas instead of Betas. Betas only come from the 10% minimum |
+| Even | Every gender is equally common |
+| Custom | Rate each gender from 0 to 5. They are weighed against each other, so 5 / 5 / 5 is the same as Even |
+
+How a preset works:
+
+- It sets the mix for characters without known parents, for example new courtiers
+- Births keep the parent odds from the tables, the preset only pulls them toward your choice. Alpha + Beta parents still rarely get an Omega, Beta + Omega parents rarely an Alpha
+- Every possible gender or subtype keeps at least 10% chance, so none can die out in a line
+- A new preset only affects births after you set it
+
+Example: a child of two Betas is about
+
+| Preset | Alpha | Beta | Omega |
 |---|---:|---:|---:|
-| Alpha + Omega | 40% | 20% | 40% |
-| Alpha + Beta | 55% | 35% | 10% |
-| Beta + Omega | 10% | 35% | 55% |
-| Beta + Beta | 10% | 80% | 10% |
-| Fallback | 15% | 70% | 15% |
+| Recommended | 10% | 80% | 10% |
+| Alpha & Omega | 45% | 10% | 45% |
+| Even | 27% | 46% | 27% |
+| Custom (Alpha 5, Beta 1, Omega 1) | 65% | 22% | 13% |
 
-Fallback probabilities are used when applicable parental genetics are unavailable.
+Under Alpha & Omega two Betas can still have a Beta child thanks to the 10% minimum. Under Even they still lean Beta, because the parents count too.
 
-### Genetic Subtype Inheritance
-
-Genetic subtypes are inherited separately from secondary genders.
-
-| Parent Pair | Dominant | Standard | Recessive |
-|---|---:|---:|---:|
-| Dominant + Dominant | 80% | 15% | 5% |
-| Dominant + Recessive | 25% | 50% | 25% |
-| Recessive + Recessive | 5% | 15% | 80% |
-| Dominant + Standard | 45% | 50% | 5% |
-| Recessive + Standard | 5% | 50% | 45% |
-| Standard + Standard | 10% | 80% | 10% |
-| Fallback | 10% | 80% | 10% |
+The exact numbers for every parent pair are shown in **Advanced Settings > Chances**.
 
 ### Congenital Trait Inheritance
 
@@ -292,7 +321,6 @@ The custom birth system inherits congenital traits with the same chances as vani
 
 ## Roadmap
 
-- [x] Functional bastard and legitimacy system
 - [ ] Pregnancy belly support for custom pregnancies
 - [ ] Additional pregnancy and birth events
 - [ ] Additional heat and rut events
@@ -309,7 +337,7 @@ The roadmap is subject to change as development progresses.
 
 This is my first ever mod and I'm continuing to learn and improve it as development progresses!
 
-I'm currently working with a very small testing team (literally just one person :D) so bug reports, suggestions and general feedback are especially appreciated.
+I'm currently testing everything myself :D so bug reports, suggestions and general feedback are especially appreciated.
 
 If you encounter any issues or have suggestions, feel free to leave a comment or open an issue on GitHub.
 
@@ -331,6 +359,26 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 ---
 
 ## Changelog
+
+### Version 2.1.0
+
+**Settings**
+- Omegaverse Settings interaction for every player
+- change the secondary gender of any character, unmanifested children keep it as their destiny
+- gender and subtype chance presets: Recommended, Alpha & Omega / Dominant & Recessive, Even or Custom
+- parents still shape the odds, every gender or subtype keeps at least 10%
+- Advanced Settings: the debug menu for everyone, cleaned up with an info page, Clear All plus bond resets
+
+**Inheritance**
+- same sex parents: the house parent holds the parent slot like vanilla, the other parent gives claims
+- secret bastards with a same sex presumed parent follow the same rule
+- bastards get no claims from their sire, legitimized children do
+
+**Other**
+- secondary genders no longer take a personality trait slot
+- old saves apply the new parent slot rule to existing children
+- character window updated to the current game version (trade posts, company size, profit routes, trader location)
+- family tab counts all omegaverse children and siblings in the heading
 
 ### Version 2.0.0
 

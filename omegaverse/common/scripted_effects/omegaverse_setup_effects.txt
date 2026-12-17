@@ -21,25 +21,20 @@ omegaverse_initial_setup = {
                 is_pregnant = yes
             }
             
-            random_list = {
-                50 = { 
-                    add_character_flag = omegaverse_destined_beta 
-                }
-                50 = { 
-                    add_character_flag = omegaverse_destined_omega 
-                }
+            omegaverse_roll_abo_effect = {
+                # game start: base only, user cant have set anything yet
+                PREF = no
+                ALPHA = 0
+                BETA = omegaverse_chance_start_pregnant_beta
+                OMEGA = omegaverse_chance_start_pregnant_omega
             }
 
-            random_list = {
-                10 = {
-                    add_character_flag = omegaverse_destined_dominant
-                }
-                80 = {
-                    add_character_flag = omegaverse_destined_standard
-                }
-                10 = {
-                    add_character_flag = omegaverse_destined_recessive
-                }
+            # game start: base only
+            omegaverse_roll_sub_effect = {
+                PREF = no
+                DOMINANT = omegaverse_chance_basesub_dominant
+                STANDARD = omegaverse_chance_basesub_standard
+                RECESSIVE = omegaverse_chance_basesub_recessive
             }
         }
 
@@ -57,25 +52,20 @@ omegaverse_initial_setup = {
                     is_male = yes
                 }
 
-                random_list = {
-                    50 = { 
-                        add_character_flag = omegaverse_destined_alpha
-                    }
-                    50 = { 
-                        add_character_flag = omegaverse_destined_beta 
-                    }
+                omegaverse_roll_abo_effect = {
+                    # game start: base only, user cant have set anything yet
+                    PREF = no
+                    ALPHA = omegaverse_chance_start_father_alpha
+                    BETA = omegaverse_chance_start_father_beta
+                    OMEGA = 0
                 }
 
-                random_list = {
-                    10 = {
-                        add_character_flag = omegaverse_destined_dominant
-                    }
-                    80 = {
-                        add_character_flag = omegaverse_destined_standard
-                    }
-                    10 = {
-                        add_character_flag = omegaverse_destined_recessive
-                    }
+                # game start: base only
+                omegaverse_roll_sub_effect = {
+                    PREF = no
+                    DOMINANT = omegaverse_chance_basesub_dominant
+                    STANDARD = omegaverse_chance_basesub_standard
+                    RECESSIVE = omegaverse_chance_basesub_recessive
                 }
             }
 
@@ -84,53 +74,40 @@ omegaverse_initial_setup = {
                     is_female = yes
                 }
 
-                random_list = {
-                    50 = { 
-                        add_character_flag = omegaverse_destined_beta
-                    }
-                    50 = { 
-                        add_character_flag = omegaverse_destined_omega
-                    }
+                omegaverse_roll_abo_effect = {
+                    # game start: base only, user cant have set anything yet
+                    PREF = no
+                    ALPHA = 0
+                    BETA = omegaverse_chance_start_mother_beta
+                    OMEGA = omegaverse_chance_start_mother_omega
                 }
 
-                random_list = {
-                    10 = {
-                        add_character_flag = omegaverse_destined_dominant
-                    }
-                    80 = {
-                        add_character_flag = omegaverse_destined_standard
-                    }
-                    10 = {
-                        add_character_flag = omegaverse_destined_recessive
-                    }
+                # game start: base only
+                omegaverse_roll_sub_effect = {
+                    PREF = no
+                    DOMINANT = omegaverse_chance_basesub_dominant
+                    STANDARD = omegaverse_chance_basesub_standard
+                    RECESSIVE = omegaverse_chance_basesub_recessive
                 }
             }
         }
 
         # childless adult - any
         else = {
-            random_list = {
-                15 = { 
-                    add_character_flag = omegaverse_destined_alpha
-                }
-                80 = { 
-                    add_character_flag = omegaverse_destined_beta 
-                }
-                15 = { 
-                    add_character_flag = omegaverse_destined_omega 
-                }
+            omegaverse_roll_abo_effect = {
+                # game start: base only, user cant have set anything yet
+                PREF = no
+                ALPHA = omegaverse_chance_start_childless_alpha
+                BETA = omegaverse_chance_start_childless_beta
+                OMEGA = omegaverse_chance_start_childless_omega
             }
 
-            random_list = {
-                10 = {
-                    add_character_flag = omegaverse_destined_dominant
-                }
-                80 = {
-                    add_character_flag = omegaverse_destined_standard
-                }
-                10 = {
-                    add_character_flag = omegaverse_destined_recessive
-                }
+            # game start: base only
+            omegaverse_roll_sub_effect = {
+                PREF = no
+                DOMINANT = omegaverse_chance_basesub_dominant
+                STANDARD = omegaverse_chance_basesub_standard
+                RECESSIVE = omegaverse_chance_basesub_recessive
             }
         }
 
@@ -154,8 +131,10 @@ omegaverse_initial_setup = {
                 exists = father
             }
 
-            father = {
-                save_scope_as = omegaverse_sire
+            # var, determine_abo reads vars (scope did nothing)
+            set_variable = {
+                name = omegaverse_sire
+                value = father
             }
         }
 
@@ -164,8 +143,10 @@ omegaverse_initial_setup = {
                 exists = mother
             }
 
-            mother = {
-                save_scope_as = omegaverse_bearer
+            # var, determine_abo reads vars (scope did nothing)
+            set_variable = {
+                name = omegaverse_bearer
+                value = mother
             }
         }
 
@@ -234,6 +215,13 @@ omegaverse_initialize_save = {
                 }
             }
             omegaverse_fix_vanilla_parentage_effect = yes
+        }
+
+        # same sex married kids -> house parent slot (save version 3)
+        # after the parentage repair, it would undo it otherwise
+        every_living_character = {
+            limit = { has_character_flag = omegaverse_child }
+            omegaverse_migrate_same_sex_slot_effect = yes
         }
 
         set_global_variable = {

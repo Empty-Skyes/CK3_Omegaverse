@@ -1,0 +1,77 @@
+﻿l_english:
+ # ==========================================
+ # INTERACTION
+ # ==========================================
+ omegaverse_settings_interaction:0 "Omegaverse Settings"
+ omegaverse_settings_interaction_desc:0 "Change a character's secondary gender or set how often each gender and subtype is born."
+
+ # ==========================================
+ # SHARED
+ # ==========================================
+ omegaverse_settings.close:0 "Close"
+ omegaverse_settings.back:0 "Back"
+ omegaverse_settings.preset:0 "Preset: "
+ omegaverse_settings.preset_recommended:0 "Recommended"
+ omegaverse_settings.preset_alpha_omega:0 "Alpha & Omega"
+ omegaverse_settings.preset_dom_rec:0 "Dominant & Recessive"
+ omegaverse_settings.preset_even:0 "Even"
+ omegaverse_settings.preset_custom:0 "Custom"
+ omegaverse_settings.preset_recommended_o:0 "Recommended (Preset)"
+ omegaverse_settings.preset_alpha_omega_o:0 "Alpha & Omega (Preset)"
+ omegaverse_settings.preset_dom_rec_o:0 "Dominant & Recessive (Preset)"
+ omegaverse_settings.preset_even_o:0 "Even (Preset)"
+
+ # ==========================================
+ # MAIN MENU
+ # ==========================================
+ omegaverse_settings.0001.t:0 "Omegaverse Settings"
+ omegaverse_settings.0001.d:0 "Pick a new secondary gender for [omegaverse_settings_target.GetShortUIName] or set how often each gender and subtype is born from now on."
+ omegaverse_settings.0001.a:0 "Secondary Gender"
+ omegaverse_settings.0001.b:0 "Gender Chances"
+ omegaverse_settings.0001.c:0 "Subtype Chances"
+ omegaverse_settings.0001.e:0 "Advanced Settings"
+
+ # ==========================================
+ # SECONDARY GENDER
+ # ==========================================
+ omegaverse_settings.1001.t:0 "Secondary Gender"
+ omegaverse_settings.cur_dominant_alpha:0 "Current: $trait_omegaverse_dominant_alpha$\n\n"
+ omegaverse_settings.cur_standard_alpha:0 "Current: $trait_omegaverse_standard_alpha$\n\n"
+ omegaverse_settings.cur_recessive_alpha:0 "Current: $trait_omegaverse_recessive_alpha$\n\n"
+ omegaverse_settings.cur_standard_beta:0 "Current: $trait_omegaverse_standard_beta$\n\n"
+ omegaverse_settings.cur_unstable_beta:0 "Current: $trait_omegaverse_unstable_beta$\n\n"
+ omegaverse_settings.cur_dominant_omega:0 "Current: $trait_omegaverse_dominant_omega$\n\n"
+ omegaverse_settings.cur_standard_omega:0 "Current: $trait_omegaverse_standard_omega$\n\n"
+ omegaverse_settings.cur_recessive_omega:0 "Current: $trait_omegaverse_recessive_omega$\n\n"
+ omegaverse_settings.cur_unrevealed_secondary_gender:0 "Current: $trait_omegaverse_unrevealed_secondary_gender$\n\n"
+ omegaverse_settings.1001.d:0 "Pick the secondary gender [omegaverse_settings_target.GetShortUIName] should have. It changes right away."
+ omegaverse_settings.1001.d_hidden:0 "[omegaverse_settings_target.GetShortUIName] has not manifested yet. Your pick decides what [omegaverse_settings_target.GetSheHe] will manifest as."
+ omegaverse_settings.1001.d_pregnant:0 "[omegaverse_settings_target.GetShortUIName] is pregnant. The secondary gender can only be changed after the birth."
+
+ # ==========================================
+ # GENDER CHANCES
+ # ==========================================
+ omegaverse_settings.2001.t:0 "Gender Chances"
+ omegaverse_settings.2001.d:0 "\n\nThese chances count for births from now on. Parents still shape the odds. Every gender keeps at least 10%."
+ omegaverse_settings.2002.t:0 "Custom Gender Chances"
+ omegaverse_settings.2002.d:0 "\n\nAlpha: [ROOT.Var('omegaverse_debug_pref_alpha').GetValue|0] Beta: [ROOT.Var('omegaverse_debug_pref_beta').GetValue|0] Omega: [ROOT.Var('omegaverse_debug_pref_omega').GetValue|0]\n\n0 to 5 each, weighed against each other. Every gender keeps at least 10%."
+ omegaverse_settings.alpha_plus:0 "Alpha +1"
+ omegaverse_settings.alpha_minus:0 "Alpha -1"
+ omegaverse_settings.beta_plus:0 "Beta +1"
+ omegaverse_settings.beta_minus:0 "Beta -1"
+ omegaverse_settings.omega_plus:0 "Omega +1"
+ omegaverse_settings.omega_minus:0 "Omega -1"
+
+ # ==========================================
+ # SUBTYPE CHANCES
+ # ==========================================
+ omegaverse_settings.3001.t:0 "Subtype Chances"
+ omegaverse_settings.3001.d:0 "\n\nThese chances count for births from now on. Parents still shape the odds. Every subtype keeps at least 10%."
+ omegaverse_settings.3002.t:0 "Custom Subtype Chances"
+ omegaverse_settings.3002.d:0 "\n\nDominant: [ROOT.Var('omegaverse_debug_sub_pref_dominant').GetValue|0] Standard: [ROOT.Var('omegaverse_debug_sub_pref_standard').GetValue|0] Recessive: [ROOT.Var('omegaverse_debug_sub_pref_recessive').GetValue|0]\n\n0 to 5 each, weighed against each other. Every subtype keeps at least 10%."
+ omegaverse_settings.dominant_plus:0 "Dominant +1"
+ omegaverse_settings.dominant_minus:0 "Dominant -1"
+ omegaverse_settings.standard_plus:0 "Standard +1"
+ omegaverse_settings.standard_minus:0 "Standard -1"
+ omegaverse_settings.recessive_plus:0 "Recessive +1"
+ omegaverse_settings.recessive_minus:0 "Recessive -1"

@@ -1,0 +1,39 @@
+﻿# ==========================================
+# OMEGAVERSE SETTINGS
+#
+# for everyone, not debug only
+# gender of the target, chance presets
+# advanced settings (full debug) for everyone
+# replaces the old debug interaction
+# ==========================================
+omegaverse_settings_interaction = {
+    category = interaction_category_friendly # next to the mate interactions
+    icon = icon_contract_modification_single
+
+    desc = omegaverse_settings_interaction_desc
+
+    is_shown = {
+        scope:actor = { is_ai = no }
+    }
+
+    auto_accept = yes
+
+    # no confirm window, opens the menu right away
+    needs_confirmation = { always = no }
+
+    on_accept = {
+        scope:actor = {
+            save_scope_as = omegaverse_settings_actor
+        }
+
+        scope:recipient = {
+            save_scope_as = omegaverse_settings_target
+        }
+
+        scope:actor = {
+            trigger_event = {
+                id = omegaverse_settings.0001
+            }
+        }
+    }
+}

@@ -321,40 +321,8 @@ omegaverse_setup_newborn_effect = {
             }
         }
 
-        # vanilla parentage
-        # bearer always gets a slot, sire too if other sex
-        # same sex -> only bearer bc only one slot
-        if = {
-            limit = {
-                scope:omegaverse_bearer = {
-                    is_female = yes
-                }
-            }
-
-            set_mother = scope:omegaverse_bearer
-
-            if = {
-                limit = {
-                    exists = scope:omegaverse_sire
-                    scope:omegaverse_sire = { is_male = yes }
-                }
-
-                set_father = scope:omegaverse_sire
-            }
-        }
-
-        else = {
-            set_father = scope:omegaverse_bearer
-
-            if = {
-                limit = {
-                    exists = scope:omegaverse_sire
-                    scope:omegaverse_sire = { is_female = yes }
-                }
-
-                set_mother = scope:omegaverse_sire
-            }
-        }
+        # vanilla slots come after the adultery check
+        # (omegaverse_set_newborn_slots_effect)
 
         clear_variable_list = omegaverse_parents
 
@@ -404,6 +372,11 @@ omegaverse_setup_newborn_effect = {
     # cheated? like vanilla secret bastards
     scope:child = {
         omegaverse_set_newborn_adultery_effect = yes
+    }
+
+    # vanilla slots, needs the adultery result
+    scope:child = {
+        omegaverse_set_newborn_slots_effect = yes
     }
 
     # house, like vanilla
