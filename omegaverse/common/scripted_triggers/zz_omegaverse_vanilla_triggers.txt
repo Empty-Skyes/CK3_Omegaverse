@@ -1,0 +1,21 @@
+﻿# ==========================================
+# VANILLA OVERRIDES
+#
+# same name as vanilla, zz file loads last
+# so these win over the vanilla ones
+# after a game patch: diff vs vanilla
+# ==========================================
+
+# ==========================================
+# CAN HAVE CHILDREN WITH
+#
+# vanilla: 00_marriage_triggers.txt
+# vanilla only checks sex_opposite_of
+# -> alpha + omega same sex counted as no kids,
+#    female alpha + male alpha as kids
+# now by body (sire -> bearer), unrevealed = vanilla sex
+# used by marriage/concubine ai + some events
+# ==========================================
+can_have_children_with = {
+    omegaverse_could_have_children_with_trigger = { CHARACTER = $CHARACTER$ }
+}

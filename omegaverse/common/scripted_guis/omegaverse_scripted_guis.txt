@@ -14,3 +14,34 @@ omegaverse_show_fated_row = {
         }
     }
 }
+
+# ==========================================
+# MARRIAGE CHILDREN LINE
+#
+# marriage/concubine window, vanilla line
+# only knows sex, so swap it when the
+# secondary gender says something else
+# root = secondary actor, scope:target = secondary recipient
+# ==========================================
+
+# same sex but sire + bearer (eg male alpha + male omega)
+omegaverse_match_abo_can_have_children = {
+    scope = character
+
+    is_shown = {
+        exists = scope:target
+        sex_same_as = scope:target
+        can_have_children_with = { CHARACTER = scope:target }
+    }
+}
+
+# opposite sex but no sire + bearer (eg female alpha + male alpha)
+omegaverse_match_abo_cannot_have_children = {
+    scope = character
+
+    is_shown = {
+        exists = scope:target
+        sex_opposite_of = scope:target
+        NOT = { can_have_children_with = { CHARACTER = scope:target } }
+    }
+}

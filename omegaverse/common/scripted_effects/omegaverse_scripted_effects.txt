@@ -973,7 +973,16 @@ omegaverse_give_manifestation_hint = {
 # NOT the number of cycles experienced
 # ==========================================
 omegaverse_schedule_cycle = {
+    # lobby: dont copy the game start scope into
+    # the chain, faith pulse starts it later
     if = {
+        limit = { has_global_variable = omegaverse_lobby_init }
+        set_global_variable = {
+            name = omegaverse_cycles_pending
+            value = yes
+        }
+    }
+    else_if = {
         limit = {
             is_alive = yes
             is_adult = yes

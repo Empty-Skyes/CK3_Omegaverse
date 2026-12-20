@@ -130,12 +130,25 @@ omegaverse_needs_pregnancy_suppression_trigger = {
     }
 }
 
-# scope: char, suppression missing or broken
+# scope: char, old -10 modifier still on (old saves)
+# or vanilla pregnant w a body that cant carry (fem alpha)
 omegaverse_pregnancy_suppression_broken_trigger = {
-    omegaverse_needs_pregnancy_suppression_trigger = yes
     OR = {
-        NOT = { has_character_modifier = omegaverse_pregnancy_suppression }
-        is_pregnant = yes
+        has_character_modifier = omegaverse_pregnancy_suppression
+        AND = {
+            is_pregnant = yes
+            omegaverse_could_bear_trigger = no
+        }
+        # vanilla pregnancy from a father who cant sire (male omega)
+        AND = {
+            is_pregnant = yes
+            pregnancy_real_father ?= { omegaverse_could_be_sire_trigger = no }
+        }
+        # vanilla trait stuck after end_pregnancy
+        AND = {
+            has_trait = pregnant
+            is_pregnant = no
+        }
     }
 }
 
@@ -172,6 +185,44 @@ omegaverse_could_be_sire_trigger = {
                 has_trait_with_flag = omegaverse_can_sire_if_male_beta
                 NOT = { has_trait_with_flag = omegaverse_secondary_gender }
             }
+        }
+    }
+}
+
+# ======================================
+# COULD CARRY
+# ======================================
+# scope: char
+# can_bear by body only (no age/infertile/pregnant check)
+# unrevealed has no gender flag -> vanilla sex
+omegaverse_could_bear_trigger = {
+    OR = {
+        has_trait_with_flag = omegaverse_can_bear
+        AND = {
+            is_female = yes
+            OR = {
+                has_trait_with_flag = omegaverse_can_bear_if_female_beta
+                NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+            }
+        }
+    }
+}
+
+# ======================================
+# COULD HAVE KIDS TOGETHER
+# ======================================
+# scope: char, $CHARACTER$ = other one
+# body only, either way round (sire -> bearer)
+# vanilla can_have_children_with uses this
+omegaverse_could_have_children_with_trigger = {
+    OR = {
+        AND = {
+            omegaverse_could_be_sire_trigger = yes
+            $CHARACTER$ = { omegaverse_could_bear_trigger = yes }
+        }
+        AND = {
+            omegaverse_could_bear_trigger = yes
+            $CHARACTER$ = { omegaverse_could_be_sire_trigger = yes }
         }
     }
 }

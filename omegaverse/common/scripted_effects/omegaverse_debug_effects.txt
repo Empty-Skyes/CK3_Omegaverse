@@ -181,3 +181,111 @@ omegaverse_debug_reset_bonds_effect = {
     }
     omegaverse_debug_reset_fated_effect = yes
 }
+
+# ==========================================
+# CLEAN SAVE
+#
+# debug only, for testing a save w/o the mod
+# every living char + globals, no omegaverse left
+# breaks mates, fated, omegaverse pregnancies,
+# hidden sire secrets n claim mate schemes
+# dead chars cant be touched (traits stay)
+# opinions stay (would be every char x every char)
+# save right after: auto init + yearly fallbacks
+# bring omegaverse back if the mod stays on
+# ==========================================
+omegaverse_debug_clean_save_effect = {
+    every_living_character = {
+        omegaverse_debug_clean_character_effect = yes
+    }
+
+    remove_global_variable = omegaverse_save_version
+    remove_global_variable = omegaverse_auto_init_lock
+    remove_global_variable = omegaverse_cycles_pending
+    remove_global_variable = omegaverse_lobby_init
+    remove_global_variable = omegaverse_setting_preset
+    remove_global_variable = omegaverse_setting_pref_alpha
+    remove_global_variable = omegaverse_setting_pref_beta
+    remove_global_variable = omegaverse_setting_pref_omega
+    remove_global_variable = omegaverse_setting_sub_preset
+    remove_global_variable = omegaverse_setting_sub_pref_dominant
+    remove_global_variable = omegaverse_setting_sub_pref_standard
+    remove_global_variable = omegaverse_setting_sub_pref_recessive
+}
+
+# scope: char
+omegaverse_debug_clean_character_effect = {
+    # traits, cycle, pregnancy, scent, bonds, modifiers
+    omegaverse_clear_all = yes
+
+    # secrets n schemes the base game wouldnt know
+    every_secret = {
+        limit = { secret_type = omegaverse_secret_hidden_sire }
+        remove_secret = yes
+    }
+    every_scheme = {
+        limit = {
+            OR = {
+                scheme_type = omegaverse_claim_mate
+                scheme_type = omegaverse_induce_cycle
+            }
+        }
+        end_scheme = yes
+    }
+
+    # conception marks on vanilla had_sex memories
+    every_memory = {
+        limit = {
+            OR = {
+                has_variable = omegaverse_conception_checked
+                has_variable = omegaverse_memory_age
+            }
+        }
+        remove_variable = omegaverse_conception_checked
+        remove_variable = omegaverse_memory_age
+    }
+
+    # family lists
+    clear_variable_list = omegaverse_parents
+    clear_variable_list = omegaverse_children
+    clear_variable_list = omegaverse_grandparents
+    clear_variable_list = omegaverse_siblings
+
+    # vars
+    remove_variable = omegaverse_bearer
+    remove_variable = omegaverse_sire
+    remove_variable = omegaverse_child
+    remove_variable = omegaverse_hidden_sire
+    remove_variable = omegaverse_presumed_parent
+    remove_variable = omegaverse_slot_parent
+    remove_variable = omegaverse_cycle_generation
+    remove_variable = omegaverse_conception_date
+    remove_variable = omegaverse_pregnancy_chance
+    remove_variable = omegaverse_scheme_success
+    remove_variable = omegaverse_gen_a
+    remove_variable = omegaverse_gen_i
+    remove_variable = omegaverse_gen_rec_a
+    remove_variable = omegaverse_gen_rec_i
+    remove_variable = omegaverse_had_mate_gift_event
+    remove_variable = omegaverse_had_mate_scent_event
+    remove_variable = omegaverse_had_mate_time_event
+
+    # flags clear_all leaves
+    remove_character_flag = omegaverse_child
+    remove_character_flag = omegaverse_family_lists_initialized
+    remove_character_flag = omegaverse_secret_bastard
+    remove_character_flag = omegaverse_heritage_revealed
+    remove_character_flag = omegaverse_born_out_of_wedlock
+    remove_character_flag = omegaverse_bad_vanilla_father
+    remove_character_flag = omegaverse_sex_memories_primed
+    remove_character_flag = omegaverse_gen_rolled
+    remove_character_flag = omegaverse_gen_rec_tier_1
+    remove_character_flag = omegaverse_gen_rec_tier_2
+    remove_character_flag = omegaverse_gen_rec_tier_3
+    remove_character_flag = omegaverse_bearer_will_become_ill
+    remove_character_flag = omegaverse_child_will_become_sickly
+    remove_character_flag = omegaverse_pregnancy_pending
+    remove_character_flag = omegaverse_unborn_female
+    remove_character_flag = omegaverse_unborn_male
+    remove_character_flag = omegaverse_bastard_known
+}

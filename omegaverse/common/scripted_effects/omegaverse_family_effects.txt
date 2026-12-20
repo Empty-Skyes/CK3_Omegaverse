@@ -1149,6 +1149,48 @@ omegaverse_set_newborn_house_effect = {
         set_to_lowborn = yes
     }
 
+    # culture + faith + rite from the parent whose house the kid got
+    # (patri -> sire, matri -> bearer), was always the bearer
+    # house parent w/o house (lowborn) -> house came from the
+    # other parent, so follow that one
+    if = {
+        limit = {
+            exists = scope:omegaverse_house_parent
+            exists = house
+            house = scope:omegaverse_house_parent.house
+        }
+        scope:omegaverse_house_parent = { save_temporary_scope_as = omegaverse_heritage_parent }
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_sire
+            exists = house
+            house = scope:omegaverse_sire.house
+        }
+        scope:omegaverse_sire = { save_temporary_scope_as = omegaverse_heritage_parent }
+    }
+    else_if = {
+        limit = { exists = scope:omegaverse_house_parent }
+        scope:omegaverse_house_parent = { save_temporary_scope_as = omegaverse_heritage_parent }
+    }
+
+    if = {
+        limit = { exists = scope:omegaverse_heritage_parent }
+        if = {
+            limit = { NOT = { culture = scope:omegaverse_heritage_parent.culture } }
+            set_culture = scope:omegaverse_heritage_parent.culture
+        }
+        if = {
+            limit = { NOT = { faith = scope:omegaverse_heritage_parent.faith } }
+            set_character_faith = scope:omegaverse_heritage_parent.faith
+        }
+        # rite too (eg hanafi vs shafi'i, same faith)
+        if = {
+            limit = { NOT = { rite = scope:omegaverse_heritage_parent.rite } }
+            set_character_rite = scope:omegaverse_heritage_parent.rite
+        }
+    }
+
     # parent w/o vanilla slot (same sex) -> kid
     # gets claims on their stuff instead
     if = {

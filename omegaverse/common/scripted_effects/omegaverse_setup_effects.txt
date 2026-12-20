@@ -217,6 +217,15 @@ omegaverse_initialize_save = {
             omegaverse_fix_vanilla_parentage_effect = yes
         }
 
+        # cycle chains started in the lobby carried the whole
+        # game start scope (huge saves), restart them clean (save version 4)
+        # old queued events fail the generation check n drop out
+        every_living_character = {
+            limit = { has_character_flag = omegaverse_cycle_chain_active }
+            omegaverse_reset_cycle = yes
+            omegaverse_schedule_cycle = yes
+        }
+
         # same sex married kids -> house parent slot (save version 3)
         # after the parentage repair, it would undo it otherwise
         every_living_character = {

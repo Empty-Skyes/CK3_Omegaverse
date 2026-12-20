@@ -69,7 +69,13 @@ Depending on their secondary gender, eligible characters may carry or sire child
 - Twins with vanilla chances, both can be named at birth
 - Congenital traits are inherited with vanilla chances (all genetic traits, recessive ones included)
 
-Pregnancies involving a female bearer and a male sire continue to be handled through CK3's vanilla pregnancy system.
+Pregnancies involving a female bearer and a male sire continue to be handled through CK3's vanilla pregnancy system. If the secondary genders do not allow the pregnancy (for example a female Alpha) it ends right away.
+
+### Marriage
+
+- Male Omegas and female Alphas show up in the marriage and concubine lists
+- The marriage window shows the chance of children by secondary gender. Same sex Alpha and Omega couples get a real chance, couples whose secondary genders allow no children show None. The tooltip explains why
+- The AI judges fertility by secondary gender when it accepts or refuses a marriage
 
 ### Parentage
 
@@ -81,6 +87,7 @@ The mod keeps its own family lists (parents, children, grandparents, siblings). 
 - Sires get a birth event and can name the child
 - Newborns join the court of the bearer if they rule, else the sire's court, else the court their parents live in
 - Houses follow vanilla: patrilineal marriages follow the sire, matrilineal ones the bearer
+- Culture and faith come from the parent whose house the child joins
 
 ### Secrets and Bastards
 
@@ -169,7 +176,9 @@ Ensure that the mod descriptor points to the correct installation directory, the
 
 Place Omegaverse below most other mods in your playset.
 
-Omegaverse replaces `gui/window_character.gui` plus `gui/shared/cooltip.gui`. If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows and the relation tooltips.
+Omegaverse replaces `gui/window_character.gui`, `gui/shared/cooltip.gui` plus `gui/interaction_templates.gui`. If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows, the relation tooltips plus the marriage window chances.
+
+It also overrides the vanilla scripted trigger `can_have_children_with` plus the scripted modifier `marriage_ai_accept_fertility_modifier` (files starting with `zz_`) so marriages read secondary genders.
 
 ---
 
@@ -193,6 +202,10 @@ If you do not want to wait:
 
 Existing characters without secondary genders will receive their genetics, allowing the Omegaverse mechanics to function without starting a new campaign.
 
+### Upgrading from 2.1.0
+
+Saves from 2.1.0 update by themselves. Running heat and rut timers restart once, which shrinks the save file a lot. Old fertility penalties on male Omegas and female Alphas are removed.
+
 ### Upgrading from 1.1.x or 2.0.0
 
 Older saves update the same way, by themselves within a month or right away through the decision. Family lists, scents, pregnancy fixes plus the new parentage rules are applied to everyone already in the world. From 2.0.0 the new parent slot rule for same sex parents is applied to existing children.
@@ -203,7 +216,7 @@ Older saves update the same way, by themselves within a month or right away thro
 
 Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
 
-Mods that replace `gui/window_character.gui` or `gui/shared/cooltip.gui` may require a compatibility patch (see [Load Order](#load-order)).
+Mods that replace `gui/window_character.gui`, `gui/shared/cooltip.gui` or `gui/interaction_templates.gui` may require a compatibility patch (see [Load Order](#load-order)).
 
 Mods that significantly alter pregnancy, birth, genetics, family relationships or character creation may also require compatibility adjustments.
 
@@ -231,7 +244,7 @@ Shows the character's genetics, cycle, pregnancy, family, mate bonds plus secret
 - Reset bonds, force a fated or mate bond, search for a fated mate or finish a Claim as Mate scheme
 - Restart the cycle, add a heat or rut, give a new scent
 - See the final chances of every parent pair
-- Clear All: remove everything Omegaverse from a character, basically a vanilla character again
+- Cleaner options that remove everything Omegaverse
 - Rebuild the family lists of a character
 
 ---
@@ -359,6 +372,26 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 ---
 
 ## Changelog
+
+### Version 2.1.1
+
+**Saves**
+- much smaller save files plus faster saving: heat and rut timers no longer carry game start data with them
+- old saves shrink once the cycles restart
+
+**Marriage**
+- male omegas and female alphas show up in the marriage and concubine lists again
+- pregnancies the secondary genders do not allow end early instead of lowering fertility
+- marriage window shows the chance of children for same sex alpha and omega couples, None for couples who cannot have any
+- the AI judges fertility by secondary gender when it accepts or refuses a marriage
+
+**Children**
+- culture plus faith come from the parent whose house the child joins
+
+**Other**
+- Advanced Settings: Cleaner with Clean Character plus Clean Save (testing only, breaks existing mates)
+- calmer debug menu texts, game start chances shown once
+- fixed tooltip errors in trait descriptions plus the settings menu
 
 ### Version 2.1.0
 

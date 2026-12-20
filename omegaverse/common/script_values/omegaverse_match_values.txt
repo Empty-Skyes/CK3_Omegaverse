@@ -1,0 +1,13 @@
+﻿# ==========================================
+# MARRIAGE WINDOW CHANCE OF CHILDREN
+#
+# root = one partner, scope:second = other
+# vanilla averages both fertilities, then
+# reads the FERTILITY_LEVELS define
+# (0 / 0.2 / 0.6 / 0.8)
+# ==========================================
+omegaverse_match_fertility_value = {
+    value = fertility
+    add = scope:second.fertility
+    divide = 2
+}

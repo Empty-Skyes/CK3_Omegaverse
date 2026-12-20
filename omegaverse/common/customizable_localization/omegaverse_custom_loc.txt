@@ -717,3 +717,39 @@ OmegaverseGrandchildMore = {
         localization_key = omegaverse_rel_grandson_more
     }
 }
+
+# ==========================================
+# MARRIAGE CHANCE OF CHILDREN
+#
+# vanilla line for pairs the engine reads wrong
+# (same sex sire + bearer, opposite sex w no sire/bearer)
+# levels = vanilla FERTILITY_LEVELS define
+# ==========================================
+OmegaverseChanceOfChildren = {
+    type = character
+
+    # no sire + bearer -> none, like vanilla
+    text = {
+        trigger = { NOT = { can_have_children_with = { CHARACTER = scope:second } } }
+        localization_key = omegaverse_match_chance_0
+    }
+    text = {
+        trigger = { omegaverse_match_fertility_value <= 0 }
+        localization_key = omegaverse_match_chance_0
+    }
+    text = {
+        trigger = { omegaverse_match_fertility_value < 0.2 }
+        localization_key = omegaverse_match_chance_1
+    }
+    text = {
+        trigger = { omegaverse_match_fertility_value < 0.6 }
+        localization_key = omegaverse_match_chance_2
+    }
+    text = {
+        trigger = { omegaverse_match_fertility_value < 0.8 }
+        localization_key = omegaverse_match_chance_3
+    }
+    text = {
+        localization_key = omegaverse_match_chance_4
+    }
+}

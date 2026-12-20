@@ -25,12 +25,16 @@ omegaverse_settings.0001 = {
 
     option = {
         name = omegaverse_settings.0001.b
-        trigger_event = { id = omegaverse_settings.2001 }
+        # hidden, else the tooltip runs the preview math in 2001/3001
+        # immediate w/o the local vars (error.log spam)
+        hidden_effect = { trigger_event = { id = omegaverse_settings.2001 } }
     }
 
     option = {
         name = omegaverse_settings.0001.c
-        trigger_event = { id = omegaverse_settings.3001 }
+        # hidden, else the tooltip runs the preview math in 2001/3001
+        # immediate w/o the local vars (error.log spam)
+        hidden_effect = { trigger_event = { id = omegaverse_settings.3001 } }
     }
 
     # advanced settings = full debug menu, only entry to it

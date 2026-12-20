@@ -11,12 +11,15 @@
  # ==========================================
  trait_omegaverse_dominant_alpha:0 "Dominant Alpha"
  trait_omegaverse_dominant_alpha_desc:0 "Possessing an intense aura, [ROOT.Char.GetFirstNameNoTooltip] naturally dominates social hierarchies.[ROOT.Char.Custom('OmegaverseScentLine')]"
+ trait_omegaverse_dominant_alpha_generic_desc:0 "Possessing an intense aura, this character naturally dominates social hierarchies."
 
  trait_omegaverse_standard_alpha:0 "Alpha"
  trait_omegaverse_standard_alpha_desc:0 "Assertive and naturally driven to protect and lead, [ROOT.Char.GetFirstNameNoTooltip] displays classic Alpha traits.[ROOT.Char.Custom('OmegaverseScentLine')]"
+ trait_omegaverse_standard_alpha_generic_desc:0 "Assertive and naturally driven to protect and lead, this character displays classic Alpha traits."
 
  trait_omegaverse_recessive_alpha:0 "Recessive Alpha"
  trait_omegaverse_recessive_alpha_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] possesses Alpha instincts, but lacks an overwhelming presence.[ROOT.Char.Custom('OmegaverseScentLine')]"
+ trait_omegaverse_recessive_alpha_generic_desc:0 "This character possesses Alpha instincts, but lacks an overwhelming presence."
 
  # ==========================================
  # BETAS
@@ -32,12 +35,15 @@
  # ==========================================
  trait_omegaverse_dominant_omega:0 "Dominant Omega"
  trait_omegaverse_dominant_omega_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] commands an irresistible presence.[ROOT.Char.Custom('OmegaverseScentLine')]"
+ trait_omegaverse_dominant_omega_generic_desc:0 "This character commands an irresistible presence."
 
  trait_omegaverse_standard_omega:0 "Omega"
  trait_omegaverse_standard_omega_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] possesses standard Omega traits, including high fertility and sensitivity to Alphas.[ROOT.Char.Custom('OmegaverseScentLine')]"
+ trait_omegaverse_standard_omega_generic_desc:0 "This character possesses standard Omega traits, including high fertility and sensitivity to Alphas."
 
  trait_omegaverse_recessive_omega:0 "Recessive Omega"
  trait_omegaverse_recessive_omega_desc:0 "Carrying only subtle Omega traits, [ROOT.Char.GetHerHis] secondary gender is less obvious to the casual observer.[ROOT.Char.Custom('OmegaverseScentLine')]"
+ trait_omegaverse_recessive_omega_generic_desc:0 "Carrying only subtle Omega traits, this character's secondary gender is less obvious to the casual observer."
 
  # ==========================================
  # UNREVEALED SECONDARY GENDER

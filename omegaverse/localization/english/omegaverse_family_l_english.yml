@@ -50,3 +50,14 @@
  # ==========================================
  omegaverse_cv_children_heading:0 "$CHILDREN$ #weak ([GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children'))])#!"
  omegaverse_cv_siblings_heading:0 "$SIBLINGS$ #weak ([GetDataModelSize(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings'))])#!"
+
+ # ==========================================
+ # MARRIAGE WINDOW CHILDREN LINE
+ # ==========================================
+ omegaverse_match_can_have_children:0 "Their secondary genders allow children: one can sire, the other can carry"
+ omegaverse_match_cannot_have_children:0 "Their secondary genders allow no children together"
+ omegaverse_match_chance_0:0 "Chance of children: #V $FERTILITY_LEVEL_0$#!"
+ omegaverse_match_chance_1:0 "Chance of children: #V $FERTILITY_LEVEL_1$#!"
+ omegaverse_match_chance_2:0 "Chance of children: #V $FERTILITY_LEVEL_2$#!"
+ omegaverse_match_chance_3:0 "Chance of children: #V $FERTILITY_LEVEL_3$#!"
+ omegaverse_match_chance_4:0 "Chance of children: #V $FERTILITY_LEVEL_4$#!"

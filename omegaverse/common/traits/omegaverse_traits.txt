@@ -44,7 +44,16 @@ omegaverse_dominant_alpha = {
     flag = omegaverse_cannot_bear
 
     icon = omegaverse_dominant_alpha.dds
-    desc = trait_omegaverse_dominant_alpha_desc
+    # no char (encyclopedia, lists) -> generic, scent line needs a char
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_omegaverse_dominant_alpha_generic_desc
+            }
+            desc = trait_omegaverse_dominant_alpha_desc
+        }
+    }
 }
 
 omegaverse_standard_alpha = {
@@ -89,7 +98,16 @@ omegaverse_standard_alpha = {
     flag = omegaverse_cannot_bear
 
     icon = omegaverse_standard_alpha.dds
-    desc = trait_omegaverse_standard_alpha_desc
+    # no char (encyclopedia, lists) -> generic, scent line needs a char
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_omegaverse_standard_alpha_generic_desc
+            }
+            desc = trait_omegaverse_standard_alpha_desc
+        }
+    }
 }
 
 omegaverse_recessive_alpha = {
@@ -133,7 +151,16 @@ omegaverse_recessive_alpha = {
     flag = omegaverse_cannot_bear
 
     icon = omegaverse_recessive_alpha.dds
-    desc = trait_omegaverse_recessive_alpha_desc
+    # no char (encyclopedia, lists) -> generic, scent line needs a char
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_omegaverse_recessive_alpha_generic_desc
+            }
+            desc = trait_omegaverse_recessive_alpha_desc
+        }
+    }
 }
 
 # ==========================================
@@ -265,7 +292,16 @@ omegaverse_recessive_omega = {
     flag = omegaverse_cannot_sire
 
     icon = omegaverse_recessive_omega.dds
-    desc = trait_omegaverse_recessive_omega_desc
+    # no char (encyclopedia, lists) -> generic, scent line needs a char
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_omegaverse_recessive_omega_generic_desc
+            }
+            desc = trait_omegaverse_recessive_omega_desc
+        }
+    }
 }
 
 omegaverse_standard_omega = {
@@ -312,7 +348,16 @@ omegaverse_standard_omega = {
     flag = omegaverse_cannot_sire
 
     icon = omegaverse_standard_omega.dds
-    desc = trait_omegaverse_standard_omega_desc
+    # no char (encyclopedia, lists) -> generic, scent line needs a char
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_omegaverse_standard_omega_generic_desc
+            }
+            desc = trait_omegaverse_standard_omega_desc
+        }
+    }
 }
 
 omegaverse_dominant_omega = {
@@ -359,7 +404,16 @@ omegaverse_dominant_omega = {
     flag = omegaverse_cannot_sire
 
     icon = omegaverse_dominant_omega.dds
-    desc = trait_omegaverse_dominant_omega_desc
+    # no char (encyclopedia, lists) -> generic, scent line needs a char
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { NOT = { exists = this } }
+                desc = trait_omegaverse_dominant_omega_generic_desc
+            }
+            desc = trait_omegaverse_dominant_omega_desc
+        }
+    }
 }
 
 # ==========================================

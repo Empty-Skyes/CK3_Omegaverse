@@ -1,0 +1,223 @@
+﻿# ==========================================
+# VANILLA OVERRIDES
+#
+# same name as vanilla, zz file loads last
+# so these win over the vanilla ones
+# after a game patch: diff vs vanilla
+# ==========================================
+
+# ==========================================
+# MARRIAGE FERTILITY (ai accept)
+#
+# vanilla: 00_marriage_scripted_modifiers.txt
+# copy of vanilla, only changes:
+#   no fertility debuff -> can_have_children_with
+#     (omegaverse body check) instead of same sex
+#   "old women" / fertile woman checks -> carrier
+#     by body (male omega yes, female alpha no)
+# ==========================================
+marriage_ai_accept_fertility_modifier = {
+	modifier = { # A debuff for no fertility to same-sex marriage
+		add = -200
+		desc = SAME_SEX_MARRIAGE_FERTILITY_REASON
+
+		scope:secondary_recipient = {
+			######### Omegaverse
+			# by body, not sex (alpha + omega same sex can, alpha + alpha cant)
+			NOT = { can_have_children_with = { CHARACTER = scope:secondary_actor } }
+			# same sex not allowed has its own -1000 (vanilla)
+			trigger_if = {
+				limit = { sex_same_as = scope:secondary_actor }
+				allowed_to_marry_same_sex_trigger = yes
+			}
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.primary_heir
+					scope:recipient.primary_heir = { this = scope:secondary_recipient }
+				}
+			}
+			NOT = {
+				any_child = {
+					count >= 2
+				}
+			}
+		}
+	}
+	###############
+	# PROCREATION #
+	###############
+	compare_modifier = { # Recipient is reluctant to marry old women (procreation is a key factor)
+		trigger = {
+			scope:secondary_actor = {
+				effective_age > 29
+				######### Omegaverse
+				omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			}
+			scope:secondary_recipient = {
+				is_adult = yes
+				OR = {
+					is_ruler = yes
+					AND = {
+						exists = scope:recipient.player_heir
+						this = scope:recipient.player_heir
+					}
+					dynasty ?= { dynasty_prestige_level > 1 }
+					is_close_or_extended_family_of = scope:recipient
+					dynasty ?= {
+						any_dynasty_member = {
+							count >= 2
+						}
+					}
+				}
+			}
+		}
+		target = scope:secondary_actor
+		value = effective_age
+		multiplier = -5.0
+		step = 1
+		offset = -29
+		desc = MARRY_AGE
+	}
+
+	compare_modifier = { # Recipient is VERY reluctant to betrothe old women to boys
+		trigger = {
+			scope:secondary_actor = {
+				effective_age > 20
+				######### Omegaverse
+				omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			}
+			scope:secondary_recipient = {
+				is_adult = no
+			}
+		}
+		target = scope:secondary_actor
+		value = effective_age
+		multiplier = -5.0
+		step = 1
+		offset = -20
+		desc = MARRY_AGE
+	}
+
+	modifier = { # A Recipient is unlikely to agree to a marriage where the Secondary_recipient is fertile and the Secondary_actor isn't, and VERY unlikely if the Secondary_recipient doesn't have children
+		add = {
+			value = -100
+			if = {
+				limit = {
+					scope:secondary_recipient = {
+						NOT = { any_child = { } }
+					}
+				}
+				add = -100
+			}
+		}
+
+		scope:secondary_actor = {
+			is_adult = yes
+			OR = {
+				fertility < 0.1
+				AND = {
+					######### Omegaverse
+					omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+					effective_age >= marriage_female_fertility_cutoff_age_value
+				}
+			}
+		}
+		scope:secondary_recipient = {
+			OR = {
+				fertility > 0.1
+				is_adult = no
+			}
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.player_heir
+					this = scope:recipient.player_heir
+				}
+				dynasty ?= { dynasty_prestige_level > 1 }
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 2
+					}
+				}
+			}
+			OR = {
+				######### Omegaverse
+				omegaverse_could_bear_trigger = no # was is_female = no
+				effective_age < 45
+			}
+		}
+		desc = MARRY_LOW_FERTILITY_REASON
+	}
+
+	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_recipient is a fertile woman and the Secondary_actor is an underage boy who won't become an adult before the woman is infertile
+		add = -200
+
+		scope:secondary_actor = {
+			is_adult = no
+		}
+		marriage_fertile_age_reverse_value >= 43
+		scope:secondary_recipient = {
+			######### Omegaverse
+			omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			is_adult = yes
+			effective_age < 45
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.player_heir
+					this = scope:recipient.player_heir
+				}
+				dynasty ?= { dynasty_prestige_level > 1 }
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 2
+					}
+				}
+			}
+		}
+
+		desc = MARRY_LOW_FERTILITY_REASON
+	}
+
+	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_actor is a woman and the Secondary_recipient is an underage boy who won't become an adult before the woman is infertile
+		add = -200
+
+		scope:secondary_actor = {
+			######### Omegaverse
+			omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			is_adult = yes
+		}
+		marriage_fertile_age_value >= 43
+		scope:secondary_recipient = {
+			is_adult = no
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.player_heir
+					this = scope:recipient.player_heir
+				}
+				dynasty ?= { dynasty_prestige_level > 1 }
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 2
+					}
+				}
+			}
+		}
+
+		desc = MARRY_LOW_FERTILITY_REASON
+	}
+
+	modifier = {
+		add = -50
+
+		scope:secondary_actor = {
+			is_incapable = yes
+		}
+		desc = MARRY_INCAPABLE_REASON
+	}
+}

@@ -3,6 +3,7 @@
 #
 # male omegas n female alphas, vanilla
 # pregnancy is off bc omegaverse handles it
+# outdated ;(
 # ==========================================
 omegaverse_pregnancy_suppression = {
     icon = fertility_negative

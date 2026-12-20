@@ -4,10 +4,25 @@
 	} 
 }
 
+# ==========================================
+# LOBBY INIT
+#
+# lobby scope is huge (vanilla game start
+# lists + saved scopes, eg pool_characters)
+# delayed events copy the whole scope n the
+# cycle chain passed it on forever (save size)
+# -> no cycle events from here, faith pulse
+#    starts them (omegaverse_start_pending_cycles)
+# ==========================================
 omegaverse_initialization = {
     effect = {
+        set_global_variable = {
+            name = omegaverse_lobby_init
+            value = yes
+        }
         omegaverse_initialize_save = yes
         # rest of logic moved to initialize save FROM initial_setup!
+        remove_global_variable = omegaverse_lobby_init
     }
 }
 
@@ -23,6 +38,31 @@ omegaverse_initialization = {
 on_faith_monthly = {
     on_actions = {
         omegaverse_auto_initialization
+        omegaverse_start_pending_cycles
+    }
+}
+
+# ==========================================
+# CYCLES FROM THE LOBBY
+#
+# lobby init only marks them (see above)
+# first faith pulse starts the chains w a
+# clean scope, global var so it runs once
+# ==========================================
+omegaverse_start_pending_cycles = {
+    trigger = {
+        has_global_variable = omegaverse_cycles_pending
+    }
+    effect = {
+        remove_global_variable = omegaverse_cycles_pending
+        every_living_character = {
+            limit = {
+                is_adult = yes
+                NOT = { has_character_flag = omegaverse_cycle_chain_active }
+                omegaverse_is_alpha_or_omega_trigger = yes
+            }
+            omegaverse_schedule_cycle = yes
+        }
     }
 }
 
@@ -195,6 +235,7 @@ omegaverse_ensure_abo_action = {
 # had their sex memories checked
 quarterly_playable_pulse = {
     on_actions = {
+        omegaverse_pregnancy_cleanup_pulse
         omegaverse_conception_pulse
         omegaverse_court_conception_pulse
 
@@ -202,6 +243,7 @@ quarterly_playable_pulse = {
             months = 1
         }
 
+        omegaverse_pregnancy_cleanup_pulse
         omegaverse_conception_pulse
         omegaverse_court_conception_pulse
 
@@ -209,8 +251,30 @@ quarterly_playable_pulse = {
             months = 2
         }
 
+        omegaverse_pregnancy_cleanup_pulse
         omegaverse_conception_pulse
         omegaverse_court_conception_pulse
+    }
+}
+
+# ==========================================
+# PREGNANCY CLEANUP
+#
+# ruler + court, quarterly
+# stuck vanilla pregnant trait, old -10 modifier,
+# wrong vanilla pregnancy -> fixed faster than
+# the yearly fallback
+# ==========================================
+omegaverse_pregnancy_cleanup_pulse = {
+    effect = {
+        if = {
+            limit = { omegaverse_pregnancy_suppression_broken_trigger = yes }
+            omegaverse_update_pregnancy_suppression = yes
+        }
+        every_courtier = {
+            limit = { omegaverse_pregnancy_suppression_broken_trigger = yes }
+            omegaverse_update_pregnancy_suppression = yes
+        }
     }
 }
 
@@ -492,13 +556,40 @@ on_pregnancy_mother = {
     }
 }
 
+# no more fertility -10 (engine hid them from marriage lists)
+# so vanilla conceives normally n we end the wrong ones here:
+# mother cant carry (fem alpha) or real father cant sire (male omega)
 omegaverse_vanilla_pregnancy_guard = {
     trigger = {
-        omegaverse_needs_pregnancy_suppression_trigger = yes
+        OR = {
+            omegaverse_could_bear_trigger = no
+            scope:real_father ?= { omegaverse_could_be_sire_trigger = no }
+        }
     }
 
     effect = {
-        omegaverse_update_pregnancy_suppression = yes
+        # monthly cleanup can end it first
+        if = {
+            limit = { is_pregnant = yes }
+            end_pregnancy = yes
+        }
+    }
+
+    # engine adds the vanilla pregnant trait after this
+    # on_action, end_pregnancy doesnt take it back
+    on_actions = {
+        delay = { days = 1 }
+        omegaverse_remove_stuck_pregnant_trait
+    }
+}
+
+omegaverse_remove_stuck_pregnant_trait = {
+    trigger = {
+        has_trait = pregnant
+        is_pregnant = no
+    }
+    effect = {
+        remove_trait = pregnant
     }
 }
 

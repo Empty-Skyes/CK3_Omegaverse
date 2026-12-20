@@ -1,20 +1,35 @@
 ﻿# ==========================================
 # PREGNANCY SUPPRESSION
+#
+# was fertility -10 (omegaverse_pregnancy_suppression)
+# but the engine hides 0 fertility chars from the
+# marriage/concubine lists n vanilla ai reads it as
+# infertile -> modifier gone, fertility stays vanilla
+# wrong vanilla pregnancies end at reveal instead
+# (omegaverse_vanilla_pregnancy_guard)
+# here: old modifier off + end a pregnancy the body cant carry
 # ==========================================
 omegaverse_update_pregnancy_suppression = {
     remove_character_modifier = omegaverse_pregnancy_suppression
 
     if = {
-        limit = { omegaverse_needs_pregnancy_suppression_trigger = yes }
-
-        add_character_modifier = omegaverse_pregnancy_suppression
-
-        # vanilla pregnancy slipped through (make_pregnant
-        # ignores fertility, or it started before reveal)
-        if = {
-            limit = { is_pregnant = yes }
-            end_pregnancy = yes
+        limit = {
+            is_pregnant = yes
+            OR = {
+                omegaverse_could_bear_trigger = no
+                pregnancy_real_father ?= { omegaverse_could_be_sire_trigger = no }
+            }
         }
+        end_pregnancy = yes
+    }
+
+    # vanilla trait left over from an ended pregnancy
+    if = {
+        limit = {
+            has_trait = pregnant
+            is_pregnant = no
+        }
+        remove_trait = pregnant
     }
 }
 
