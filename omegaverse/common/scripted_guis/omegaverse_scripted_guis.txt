@@ -42,6 +42,7 @@ omegaverse_match_abo_cannot_have_children = {
     is_shown = {
         exists = scope:target
         sex_opposite_of = scope:target
-        NOT = { can_have_children_with = { CHARACTER = scope:target } }
+        # body only, so the tooltip reason is always right
+        NOT = { omegaverse_could_have_children_with_trigger = { CHARACTER = scope:target } }
     }
 }

@@ -74,7 +74,7 @@ Pregnancies involving a female bearer and a male sire continue to be handled thr
 ### Marriage
 
 - Male Omegas and female Alphas show up in the marriage and concubine lists
-- The marriage window shows the chance of children by secondary gender. Same sex Alpha and Omega couples get a real chance, couples whose secondary genders allow no children show None. The tooltip explains why
+- The marriage and concubine windows show the chance of children by secondary gender. Same sex Alpha and Omega couples get a real chance, couples whose secondary genders allow no children show None. The tooltip explains why
 - The AI judges fertility by secondary gender when it accepts or refuses a marriage
 
 ### Parentage
@@ -176,7 +176,7 @@ Ensure that the mod descriptor points to the correct installation directory, the
 
 Place Omegaverse below most other mods in your playset.
 
-Omegaverse replaces `gui/window_character.gui`, `gui/shared/cooltip.gui` plus `gui/interaction_templates.gui`. If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows, the relation tooltips plus the marriage window chances.
+Omegaverse replaces `gui/window_character.gui`, `gui/shared/cooltip.gui`, `gui/interaction_templates.gui` plus `gui/interaction_concubine.gui`. If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows, the relation tooltips plus the marriage and concubine window chances.
 
 It also overrides the vanilla scripted trigger `can_have_children_with` plus the scripted modifier `marriage_ai_accept_fertility_modifier` (files starting with `zz_`) so marriages read secondary genders.
 
@@ -216,9 +216,11 @@ Older saves update the same way, by themselves within a month or right away thro
 
 Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
 
-Mods that replace `gui/window_character.gui`, `gui/shared/cooltip.gui` or `gui/interaction_templates.gui` may require a compatibility patch (see [Load Order](#load-order)).
+Mods that replace `gui/window_character.gui`, `gui/shared/cooltip.gui`, `gui/interaction_templates.gui` or `gui/interaction_concubine.gui` may require a compatibility patch (see [Load Order](#load-order)).
 
 Mods that significantly alter pregnancy, birth, genetics, family relationships or character creation may also require compatibility adjustments.
+
+Making a compatibility patch? See the [dev notes](DEV_NOTES.md).
 
 The dynasty tree is built by the game itself. It can only show parents who hold a vanilla parent slot, so a sire without a slot does not appear there. The character window shows them.
 
@@ -372,6 +374,11 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 ---
 
 ## Changelog
+
+### Version 2.1.2
+
+**Marriage**
+- the concubine window shows the right chance of children too, by secondary gender like the marriage window
 
 ### Version 2.1.1
 

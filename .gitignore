@@ -4,6 +4,7 @@
 # Allow repository metadata
 !/.gitignore
 !/README.md
+!/DEV_NOTES.md
 
 # Allow Omegaverse mod files
 !/omegaverse.mod
