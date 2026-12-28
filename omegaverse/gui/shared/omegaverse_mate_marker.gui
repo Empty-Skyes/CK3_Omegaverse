@@ -1,0 +1,86 @@
+﻿######### Omegaverse
+# ==========================================
+# MATE MARKER
+#
+# marriage + concubine window, mate portrait in the char window
+# own art: gfx/interface/icons/omegaverse/omegaverse_mate.dds
+# ==========================================
+types OmegaverseMateMarker
+{
+	type omegaverse_mate_icon = icon {
+		visible = "[GetScriptedGui( 'omegaverse_has_mate' ).IsShown( GuiScope.SetRoot( Character.MakeScope ).End )]"
+		size = { 23 23 }
+		texture = "gfx/interface/icons/omegaverse/omegaverse_mate.dds"
+		tooltip = "omegaverse_has_mate_tooltip"
+	}
+
+	# picked char at the top of the window
+	type omegaverse_mate_icon_picked = container {
+		visible = "[Character.IsValid]"
+
+		omegaverse_mate_icon = {
+			size = { 30 30 }
+		}
+	}
+
+	# mate row in the char window, icon in the corner like friends
+	# size without framesize, so bigger art still fits
+	type omegaverse_mate_relation_icon = icon {
+		name = "omegaverse_mate"
+		datacontext = "[GetRelation( 'omegaverse_mate' )]"
+		visible = "[ScriptedRelation.HasRelationBetween( CharacterWindow.GetCharacter, Character.Self )]"
+		size = { 24 24 }
+		texture = "gfx/interface/icons/omegaverse/omegaverse_mate.dds"
+
+		tooltipwidget = {
+			scripted_relation_tooltip = {
+				blockoverride "description_text"
+				{
+					text = "[GetScriptedRelationTooltip( ScriptedRelation, CharacterWindow.GetCharacter, Character )]"
+				}
+			}
+		}
+	}
+
+	type omegaverse_portrait_head_small_mate = portrait_head_small_relationship {
+		blockoverride "portrait_button"
+		{
+			using = tooltip_ne
+		}
+		blockoverride "glow_visible"
+		{
+			visible = no
+		}
+		blockoverride "scripted_relation_status_icons"
+		{
+			omegaverse_mate_relation_icon = {}
+			using = Portrait_Relation_Icons_Character_Window
+		}
+	}
+
+	# list row, secondary gender + marker + the vanilla relation text
+	type omegaverse_character_relation = hbox {
+		layoutpolicy_horizontal = expanding
+		spacing = 5
+
+		omegaverse_gender_icon = {}
+
+		omegaverse_mate_icon = {}
+
+		text_single = {
+			name = "character_relation"
+			layoutpolicy_horizontal = expanding
+			raw_text = "|  [Character.GetRelationToString( GetPlayer )]"
+			tooltip = "EXTENDED_RELATIONS_TOOLTIP"
+			default_format = "#low"
+			autoresize = no
+			align = nobaseline
+			visible = "[Character.HasRelationTo( GetPlayer )]"
+			alwaystransparent = yes
+		}
+
+		expand = {
+			visible = "[Not( Character.HasRelationTo( GetPlayer ) )]"
+		}
+	}
+}

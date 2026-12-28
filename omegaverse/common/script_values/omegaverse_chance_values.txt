@@ -7,15 +7,15 @@
 # the user picks ONE preset = the mix the
 # world should have (what courtiers etc roll)
 # births: parents shift the odds around that
-# mix (pair / basic roll x preset), then the
-# floor: every possible gender keeps 10%
+# mix (pair / basic roll x preset)
+# 0 in the preset = never
 # default preset = basic roll = old %
 # ==========================================
 
 # ---- preset ----
 # global var omegaverse_setting_preset
 # 0 / not set = default (old %)
-# 1 = alpha n omega (no betas, floor keeps 10%)
+# 1 = alpha & omega (no betas)
 # 2 = even (33 / 33 / 33)
 # 3 = granular, global vars omegaverse_setting_pref_alpha/beta/omega (0 - 5, not set = 3)
 omegaverse_preset = {
@@ -27,7 +27,6 @@ omegaverse_preset = {
 }
 
 omegaverse_pref_alpha = {
-    # default -> basic roll, parents roll the old %
     value = omegaverse_chance_base_alpha
     if = {
         limit = {
@@ -57,7 +56,6 @@ omegaverse_pref_alpha = {
 }
 
 omegaverse_pref_beta = {
-    # default -> basic roll, parents roll the old %
     value = omegaverse_chance_base_beta
     if = {
         limit = {
@@ -87,7 +85,6 @@ omegaverse_pref_beta = {
 }
 
 omegaverse_pref_omega = {
-    # default -> basic roll, parents roll the old %
     value = omegaverse_chance_base_omega
     if = {
         limit = {
@@ -119,11 +116,10 @@ omegaverse_pref_omega = {
 # ---- subtype preset ----
 # global var omegaverse_setting_sub_preset
 # 0 / not set = default (old %)
-# 1 = dominant n recessive (no standard, floor keeps 10%)
+# 1 = dominant n recessive (no standard)
 # 2 = even (33 / 33 / 33)
 # 3 = granular, global vars omegaverse_setting_sub_pref_dominant/standard/recessive (0 - 5, not set = 3)
 omegaverse_sub_pref_dominant = {
-    # default -> basic subtype roll, parents roll the old %
     value = omegaverse_chance_basesub_dominant
     if = {
         limit = {
@@ -153,7 +149,6 @@ omegaverse_sub_pref_dominant = {
 }
 
 omegaverse_sub_pref_standard = {
-    # default -> basic subtype roll, parents roll the old %
     value = omegaverse_chance_basesub_standard
     if = {
         limit = {
@@ -183,7 +178,6 @@ omegaverse_sub_pref_standard = {
 }
 
 omegaverse_sub_pref_recessive = {
-    # default -> basic subtype roll, parents roll the old %
     value = omegaverse_chance_basesub_recessive
     if = {
         limit = {
@@ -210,14 +204,6 @@ omegaverse_sub_pref_recessive = {
             value = global_var:omegaverse_setting_sub_pref_recessive
         }
     }
-}
-
-# ---- diversity floor ----
-# min % every gender n subtype keeps in a roll
-# fixed by us, no setting, so no gender can
-# die out in a line whatever the user picks
-omegaverse_diversity_floor = {
-    value = 10
 }
 
 # ---- alpha + omega ----
@@ -287,15 +273,15 @@ omegaverse_chance_base_omega = {
 
 # ---- dominant + dominant ----
 omegaverse_chance_dd_dominant = {
-    value = 80
+    value = 76
 }
 
 omegaverse_chance_dd_standard = {
-    value = 15
+    value = 14
 }
 
 omegaverse_chance_dd_recessive = {
-    value = 5
+    value = 10
 }
 
 # ---- dominant + recessive ----
@@ -313,41 +299,41 @@ omegaverse_chance_dr_recessive = {
 
 # ---- recessive + recessive ----
 omegaverse_chance_rr_dominant = {
-    value = 5
+    value = 10
 }
 
 omegaverse_chance_rr_standard = {
-    value = 15
+    value = 14
 }
 
 omegaverse_chance_rr_recessive = {
-    value = 80
+    value = 76
 }
 
 # ---- dominant + standard ----
 omegaverse_chance_ds_dominant = {
-    value = 45
+    value = 43
 }
 
 omegaverse_chance_ds_standard = {
-    value = 50
+    value = 47
 }
 
 omegaverse_chance_ds_recessive = {
-    value = 5
+    value = 10
 }
 
 # ---- recessive + standard ----
 omegaverse_chance_rs_dominant = {
-    value = 5
+    value = 10
 }
 
 omegaverse_chance_rs_standard = {
-    value = 50
+    value = 47
 }
 
 omegaverse_chance_rs_recessive = {
-    value = 45
+    value = 43
 }
 
 # ---- basic subtype roll (standard + standard, no parents, game start) ----

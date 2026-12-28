@@ -1,0 +1,323 @@
+﻿# ==========================================
+# SEX OF NEW CHARACTERS
+#
+# game rule omegaverse_new_characters, picked before
+# the game
+# ==========================================
+omegaverse_only_males_trigger = {
+    OR = {
+        has_game_rule = omegaverse_new_characters_males
+        has_game_rule = omegaverse_new_characters_new_males
+    }
+}
+
+omegaverse_only_females_trigger = {
+    OR = {
+        has_game_rule = omegaverse_new_characters_females
+        has_game_rule = omegaverse_new_characters_new_females
+    }
+}
+
+omegaverse_one_sex_trigger = {
+    OR = {
+        omegaverse_only_males_trigger = yes
+        omegaverse_only_females_trigger = yes
+    }
+}
+
+omegaverse_wrong_sex_trigger = {
+    OR = {
+        AND = {
+            is_female = yes
+            omegaverse_only_males_trigger = yes
+        }
+        AND = {
+            is_male = yes
+            omegaverse_only_females_trigger = yes
+        }
+    }
+}
+
+# scope: rite
+omegaverse_new_sex_can_be_clergy_trigger = {
+    trigger_if = {
+        limit = { omegaverse_only_males_trigger = yes }
+        NOT = { rite_has_doctrine = doctrine_clerical_gender_female_only }
+    }
+    trigger_else = {
+        NOT = { rite_has_doctrine = doctrine_clerical_gender_male_only }
+    }
+}
+
+# made by the game, no family n nobody important
+omegaverse_generated_nobody_trigger = {
+    is_alive = yes
+    omegaverse_wrong_sex_trigger = yes
+    is_ai = yes
+    is_ruler = no
+    is_lowborn = yes
+    NOR = {
+        exists = father
+        exists = mother
+        has_variable = omegaverse_sire
+        has_variable = omegaverse_bearer
+        any_child = { always = yes }
+        is_betrothed = yes
+        is_concubine = yes
+        is_pregnant = yes
+        is_in_army = yes
+        is_travelling = yes
+        is_imprisoned = yes
+    }
+    # court physicians hand over their job, other positions stay
+    trigger_if = {
+        limit = { has_any_court_position = yes }
+        exists = employer
+        has_court_position = court_physician_court_position
+    }
+    # council seat goes to the new one, only if the faith allows it
+    trigger_if = {
+        limit = { is_councillor = yes }
+        exists = employer
+        OR = {
+            has_council_position = councillor_spymaster
+            # both faiths count, like can_be_court_chaplain_trigger
+            AND = {
+                has_council_position = councillor_court_chaplain
+                rite = { omegaverse_new_sex_can_be_clergy_trigger = yes }
+                employer.rite = { omegaverse_new_sex_can_be_clergy_trigger = yes }
+            }
+            AND = {
+                OR = {
+                    has_council_position = councillor_chancellor
+                    has_council_position = councillor_steward
+                    has_council_position = councillor_marshal
+                }
+                employer.rite = {
+                    trigger_if = {
+                        limit = { omegaverse_only_males_trigger = yes }
+                        NOT = { rite_has_doctrine = doctrine_gender_female_dominated }
+                    }
+                    trigger_else = {
+                        NOT = { rite_has_doctrine = doctrine_gender_male_dominated }
+                    }
+                }
+            }
+        }
+    }
+    # holy orders have their own gender laws
+    trigger_if = {
+        limit = { exists = employer }
+        employer = {
+            NOT = { government_has_flag = government_is_holy_order }
+        }
+    }
+}
+
+# courtier the game made for a new ruler, nobody knows them yet
+omegaverse_swappable_new_courtier_trigger = {
+    omegaverse_generated_nobody_trigger = yes
+    is_married = no
+    exists = employer
+    days_since_joined_court <= 2
+    employer = {
+        is_ruler = yes
+        OR = {
+            days_as_ruler <= 2
+            government_has_flag = government_is_mercenary
+        }
+    }
+}
+
+# wanderers, guests n chaplains the game made itself
+# chaplains come from the pool too, but sit at a court right away
+omegaverse_swappable_new_wanderer_trigger = {
+    omegaverse_generated_nobody_trigger = yes
+    is_married = no
+    trigger_if = {
+        limit = { exists = employer }
+        days_since_joined_court <= 2
+    }
+}
+
+# everyone generated at the start, spouses only if
+# their partner may marry the new one
+omegaverse_swappable_start_character_trigger = {
+    omegaverse_generated_nobody_trigger = yes
+    NOT = { has_character_flag = omegaverse_history_character }
+    trigger_if = {
+        limit = { is_married = yes }
+        any_spouse = { count = 1 }
+        primary_spouse ?= {
+            allowed_to_marry_same_sex_trigger = yes
+            omegaverse_wrong_sex_trigger = no
+            any_spouse = { count = 1 }
+        }
+    }
+}
+
+# ==========================================
+# ONE SEX - WHO THE AI PROPOSES TO
+#
+# in both marriage interactions, players are free
+# only males / only females:
+#   other sex: no, if the one of the right sex likes
+#     their own sex n may marry it
+#     (ai rulers from 35 w/o kids take who they get)
+#   own sex: both have to like each other n be able to
+#     have kids (hidden gender = could still be)
+# ==========================================
+omegaverse_ai_one_sex_marriage_trigger = {
+    trigger_if = {
+        limit = {
+            scope:puppet_or_actor = { is_ai = yes }
+            omegaverse_one_sex_trigger = yes
+            exists = scope:secondary_actor
+            exists = scope:secondary_recipient
+            # keep betrothals
+            scope:secondary_actor.betrothed != scope:secondary_recipient
+        }
+        trigger_if = {
+            limit = {
+                scope:secondary_actor = { sex_same_as = scope:secondary_recipient }
+            }
+            scope:secondary_actor = {
+                trigger_if = {
+                    limit = {
+                        NOT = { omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:secondary_recipient } }
+                    }
+                    omegaverse_could_have_children_with_trigger = { CHARACTER = scope:secondary_recipient }
+                }
+                trigger_if = {
+                    limit = { omegaverse_sexuality_open_trigger = no }
+                    is_attracted_to_gender_of = scope:secondary_recipient
+                }
+            }
+            scope:secondary_recipient = {
+                trigger_if = {
+                    limit = { omegaverse_sexuality_open_trigger = no }
+                    is_attracted_to_gender_of = scope:secondary_actor
+                }
+            }
+        }
+        trigger_else = {
+            scope:secondary_actor = { omegaverse_wants_own_sex_trigger = no }
+            scope:secondary_recipient = { omegaverse_wants_own_sex_trigger = no }
+        }
+    }
+}
+
+# kids: no sexuality yet, but the game rule makes
+# most of them bi / gay later
+omegaverse_sexuality_open_trigger = {
+    has_sexuality = none
+    omegaverse_same_sex_sexuality_rule_trigger = yes
+}
+
+omegaverse_wants_own_sex_trigger = {
+    omegaverse_wrong_sex_trigger = no
+    allowed_to_marry_same_sex_trigger = yes
+    OR = {
+        has_sexuality = homosexual
+        has_sexuality = bisexual
+        omegaverse_sexuality_open_trigger = yes
+    }
+    NAND = {
+        is_ruler = yes
+        age >= 35
+        NOR = {
+            any_child = { always = yes }
+            has_variable_list = omegaverse_children
+        }
+    }
+}
+
+# clear cases only: ruler over non ruler, noble over lowborn
+# both false -> sires house like always
+omegaverse_keeps_house_with_trigger = {
+    OR = {
+        AND = {
+            is_ruler = yes
+            $SPOUSE$ = { is_ruler = no }
+        }
+        AND = {
+            is_lowborn = no
+            $SPOUSE$ = {
+                is_ruler = no
+                is_lowborn = yes
+            }
+        }
+    }
+}
+
+# ==========================================
+# SAME SEX MATCHES FOR THE AI
+#
+# omegaverse_same_sex_match_effects.txt
+# ==========================================
+omegaverse_match_single_trigger = {
+    is_ai = yes
+    # younger ones are left to the games own search
+    age >= 20
+    age <= 50
+    is_married = no
+    is_betrothed = no
+    is_concubine = no
+    is_imprisoned = no
+    is_travelling = no
+    is_hostage = no
+    has_trait_with_flag = omegaverse_secondary_gender
+    can_marry_trigger = yes
+}
+
+# $WITH$ = the one we search for
+# only pairs who can have kids, players courts are left alone
+omegaverse_match_candidate_trigger = {
+    omegaverse_match_single_trigger = yes
+    is_ruler = no
+    sex_same_as = $WITH$
+    omegaverse_could_have_children_with_trigger = { CHARACTER = $WITH$ }
+    trigger_if = {
+        limit = { exists = matchmaker }
+        matchmaker = { is_ai = yes }
+    }
+    trigger_if = {
+        limit = { exists = employer }
+        employer = { is_ai = yes }
+        NOT = { is_primary_heir_of = employer }
+    }
+    NOT = { is_close_or_extended_family_of = $WITH$ }
+    NOT = { omegaverse_is_close_family_or_grandparent_of_trigger = { CHARACTER = $WITH$ } }
+    is_attracted_to_gender_of = $WITH$
+    allowed_to_marry_same_sex_trigger = yes
+    $WITH$ = {
+        is_attracted_to_gender_of = prev
+        allowed_to_marry_same_sex_trigger = yes
+    }
+    can_marry_character_trigger = { CHARACTER = $WITH$ }
+    faith = {
+        faith_hostility_level = {
+            target = $WITH$.faith
+            value < faith_evil_level
+        }
+    }
+}
+
+# noble from another court, root = ruler who asks
+# their matchmaker has to say yes by the vanilla rules
+# (opinion, rank, alliance, faith, age, diplomatic range...)
+omegaverse_noble_match_trigger = {
+    is_lowborn = no
+    exists = matchmaker
+    omegaverse_match_candidate_trigger = { WITH = scope:omegaverse_single }
+    save_temporary_scope_as = omegaverse_match_check
+    root = {
+        is_character_interaction_potentially_accepted = {
+            recipient = scope:omegaverse_match_check.matchmaker
+            interaction = arrange_marriage_interaction
+            secondary_actor = scope:omegaverse_single
+            secondary_recipient = scope:omegaverse_match_check
+            required_response = yes
+        }
+    }
+}

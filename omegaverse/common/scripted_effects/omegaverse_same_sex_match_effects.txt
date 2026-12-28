@@ -1,0 +1,176 @@
+﻿# ==========================================
+# SAME SEX MATCHES FOR THE AI
+#
+# backup for only males / only females, the games own
+# search comes first (omegaverse_ai_one_sex_marriage_trigger)
+# still single from 20 on -> ai rulers look here for
+# themselves + unmarried nobles of their dynasty in court
+# only pairs who can have kids (sire + bearer)
+# 50% a year each
+# ==========================================
+
+# root = ai ruler
+omegaverse_same_sex_matches_effect = {
+    if = {
+        limit = { omegaverse_match_single_trigger = yes }
+        random = {
+            chance = 50
+            omegaverse_find_same_sex_match_effect = yes
+        }
+    }
+    if = {
+        limit = { is_lowborn = no }
+        every_courtier = {
+            limit = {
+                is_lowborn = no
+                dynasty ?= root.dynasty
+                omegaverse_match_single_trigger = yes
+            }
+            random = {
+                chance = 50
+                omegaverse_find_same_sex_match_effect = yes
+            }
+        }
+    }
+}
+
+# scope: the one who marries, root = their ruler
+# nobles of the realm, then neighbors (their matchmaker has to
+# accept), from 26 on also own court n pool
+# (vanilla: less picky over 25, MARRIAGE_MALE_DESPERATION_AGE)
+omegaverse_find_same_sex_match_effect = {
+    save_temporary_scope_as = omegaverse_single
+    clear_saved_scope = omegaverse_match
+    root = {
+        liege ?= { omegaverse_match_from_vassals_effect = yes }
+        if = {
+            limit = { NOT = { exists = scope:omegaverse_match } }
+            omegaverse_match_from_vassals_effect = yes
+        }
+        if = {
+            limit = { NOT = { exists = scope:omegaverse_match } }
+            random_neighboring_top_liege_realm_owner = {
+                limit = {
+                    is_ai = yes
+                    any_courtier = { omegaverse_noble_match_trigger = yes }
+                }
+                random_courtier = {
+                    limit = { omegaverse_noble_match_trigger = yes }
+                    # family first, thats an alliance
+                    weight = {
+                        base = 1
+                        modifier = {
+                            add = 9
+                            employer ?= { is_close_family_of = prev }
+                        }
+                    }
+                    save_scope_as = omegaverse_match
+                }
+            }
+        }
+        if = {
+            limit = {
+                NOT = { exists = scope:omegaverse_match }
+                scope:omegaverse_single = { age > 25 }
+            }
+            random_courtier_or_guest = {
+                limit = { omegaverse_match_candidate_trigger = { WITH = scope:omegaverse_single } }
+                save_scope_as = omegaverse_match
+            }
+        }
+        if = {
+            limit = {
+                NOT = { exists = scope:omegaverse_match }
+                scope:omegaverse_single = { age > 25 }
+                exists = capital_province
+            }
+            random_pool_character = {
+                province = root.capital_province
+                limit = { omegaverse_match_candidate_trigger = { WITH = scope:omegaverse_single } }
+                save_scope_as = omegaverse_match
+            }
+        }
+    }
+    if = {
+        limit = { exists = scope:omegaverse_match }
+        # their family, before they move
+        if = {
+            limit = {
+                scope:omegaverse_match = {
+                    exists = employer
+                    NOT = { employer = root }
+                    is_close_family_of = employer
+                }
+            }
+            scope:omegaverse_match.employer = { save_scope_as = omegaverse_match_family }
+        }
+        else = {
+            clear_saved_scope = omegaverse_match_family
+        }
+        marry = scope:omegaverse_match
+        omegaverse_keep_own_house_effect = { SPOUSE = scope:omegaverse_match }
+        if = {
+            limit = {
+                scope:omegaverse_match = { NOT = { is_courtier_of = root } }
+            }
+            root = { add_courtier = scope:omegaverse_match }
+        }
+        # like vanilla: a wedding between two ruling families
+        if = {
+            limit = {
+                exists = scope:omegaverse_match_family
+                OR = {
+                    this = root
+                    is_close_family_of = root
+                }
+                root = {
+                    NOT = { is_allied_to = scope:omegaverse_match_family }
+                    NOT = { is_at_war_with = scope:omegaverse_match_family }
+                }
+            }
+            root = {
+                create_alliance = {
+                    target = scope:omegaverse_match_family
+                    allied_through_owner = scope:omegaverse_single
+                    allied_through_target = scope:omegaverse_match
+                }
+            }
+        }
+    }
+}
+
+# scope: ruler whose vassals we ask, scope:omegaverse_single = who marries
+omegaverse_match_from_vassals_effect = {
+    random_vassal = {
+        limit = {
+            is_ai = yes
+            NOT = { this = root }
+            any_courtier = { omegaverse_noble_match_trigger = yes }
+        }
+        random_courtier = {
+            limit = { omegaverse_noble_match_trigger = yes }
+            weight = {
+                base = 1
+                modifier = {
+                    add = 9
+                    employer ?= { is_close_family_of = prev }
+                }
+            }
+            save_scope_as = omegaverse_match
+        }
+    }
+}
+
+# scope: char, $SPOUSE$ = just married, kids join the house of scope char
+omegaverse_keep_own_house_effect = {
+    if = {
+        limit = {
+            omegaverse_could_bear_trigger = yes
+            $SPOUSE$ = { omegaverse_could_be_sire_trigger = yes }
+        }
+        omegaverse_pick_house_effect = { TARGET = $SPOUSE$ BEARER = yes }
+    }
+    else = {
+        omegaverse_pick_house_effect = { TARGET = $SPOUSE$ BEARER = no }
+    }
+}

@@ -1,9 +1,7 @@
 ﻿# ==========================================
 # PREGNANCY SUPPRESSION
 #
-# male omegas n female alphas, vanilla
-# pregnancy is off bc omegaverse handles it
-# outdated ;(
+# outdated ;( only here so old saves can drop it
 # ==========================================
 omegaverse_pregnancy_suppression = {
     icon = fertility_negative

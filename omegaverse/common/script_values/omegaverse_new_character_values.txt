@@ -1,0 +1,29 @@
+﻿# ==========================================
+# SEX OF NEW CHARACTERS
+#
+# 0 - 100, chance to be female
+# used by zz_omegaverse_vanilla_values.txt
+# n the pool templates
+# ==========================================
+omegaverse_new_sex_multiply = {
+    value = 1
+    if = {
+        limit = { omegaverse_one_sex_trigger = yes }
+        value = 0
+    }
+}
+
+omegaverse_new_sex_add = {
+    value = 0
+    if = {
+        limit = { omegaverse_only_females_trigger = yes }
+        value = 100
+    }
+}
+
+# vanilla has a plain 50 there
+omegaverse_even_female_chance = {
+    value = 50
+    multiply = omegaverse_new_sex_multiply
+    add = omegaverse_new_sex_add
+}

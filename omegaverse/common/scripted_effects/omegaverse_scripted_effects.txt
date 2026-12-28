@@ -7,7 +7,6 @@
 #   roll_abo_effect
 #       abo_weights_effect
 #           weights_effect
-#               diversity_floor_effect
 #   basic_abo_roll (fallback)
 #   determine_subtype
 #       roll_sub_effect (same as abo)
@@ -46,8 +45,7 @@
 # weights are script values (omegaverse_chance_*)
 # base % below, user preference multiplies
 # them (omegaverse_pref_*, see roll_abo_effect)
-# every gender keeps at least the diversity
-# floor (10%) so no line runs out of one
+# a gender the preset sets to 0 never rolls
 #
 # Pair:  A / B / O  % for child
 # A+O   40% / 20% / 40%
@@ -134,7 +132,7 @@ omegaverse_determine_abo = {
 # ABO ROLL
 #
 # PREF = yes/no, use the preset
-#   (no at game start, nothing set yet)
+#   (no = plain odds, only the debug preview)
 # ALPHA/BETA/OMEGA = base weights (script
 # values or numbers), 0 = not possible here
 # (eg game start: pregnant cant be alpha)
@@ -172,7 +170,6 @@ omegaverse_roll_abo_effect = {
 # same as abo roll w dominant/standard/recessive
 # ======================================
 omegaverse_roll_sub_effect = {
-    # hidden, tooltip pass cant read the local vars
     hidden_effect = {
         omegaverse_sub_weights_effect = {
             PREF = $PREF$
@@ -244,8 +241,9 @@ omegaverse_sub_weights_effect = {
 # 2 - x preset mix / basic roll (if PREF = yes)
 #     so the basic roll gives exactly the preset
 #     n parents shift around it
-# 3 - diversity floor (2 passes, raising one
-#     can push another under)
+# 3 - turned into % of the total
+# nothing left (custom 0/0/0, or a pregnant man
+# with omega turned off) -> even split of whats possible
 # ======================================
 omegaverse_weights_effect = {
     set_local_variable = { name = omegaverse_w_1 value = $W1$ }
@@ -309,22 +307,6 @@ omegaverse_weights_effect = {
         set_local_variable = { name = omegaverse_w_3 value = 0 }
     }
 
-    omegaverse_diversity_floor_effect = yes
-    omegaverse_diversity_floor_effect = yes
-}
-
-# ======================================
-# DIVERSITY FLOOR
-#
-# local vars omegaverse_w_1/beta/omega
-# -> turned into % of the total
-# possible option under the floor -> floor,
-# the rest shrinks to fit (keeps its ratio)
-# impossible ones (_ok = 0) stay 0
-# floor = omegaverse_diversity_floor (fixed 10)
-# ======================================
-omegaverse_diversity_floor_effect = {
-    set_local_variable = { name = omegaverse_w_floor value = omegaverse_diversity_floor }
     set_local_variable = {
         name = omegaverse_w_total
         value = {
@@ -333,8 +315,6 @@ omegaverse_diversity_floor_effect = {
             add = local_var:omegaverse_w_3
         }
     }
-
-    # all 0 (preference 0 on everything possible) -> even split
     if = {
         limit = { local_var:omegaverse_w_total <= 0 }
         if = {
@@ -359,7 +339,6 @@ omegaverse_diversity_floor_effect = {
         }
     }
 
-    # weights -> %
     set_local_variable = {
         name = omegaverse_w_1
         value = { value = local_var:omegaverse_w_1 multiply = 100 divide = local_var:omegaverse_w_total }
@@ -372,116 +351,20 @@ omegaverse_diversity_floor_effect = {
         name = omegaverse_w_3
         value = { value = local_var:omegaverse_w_3 multiply = 100 divide = local_var:omegaverse_w_total }
     }
-
-    # low = % taken by the floor, high = % of the rest
-    set_local_variable = { name = omegaverse_w_low value = 0 }
-    set_local_variable = { name = omegaverse_w_high value = 0 }
-    if = {
-        limit = {
-            local_var:omegaverse_w_1_ok = 1
-            local_var:omegaverse_w_1 < local_var:omegaverse_w_floor
-        }
-        change_local_variable = { name = omegaverse_w_low add = local_var:omegaverse_w_floor }
-    }
-    else = {
-        change_local_variable = { name = omegaverse_w_high add = local_var:omegaverse_w_1 }
-    }
-    if = {
-        limit = {
-            local_var:omegaverse_w_2_ok = 1
-            local_var:omegaverse_w_2 < local_var:omegaverse_w_floor
-        }
-        change_local_variable = { name = omegaverse_w_low add = local_var:omegaverse_w_floor }
-    }
-    else = {
-        change_local_variable = { name = omegaverse_w_high add = local_var:omegaverse_w_2 }
-    }
-    if = {
-        limit = {
-            local_var:omegaverse_w_3_ok = 1
-            local_var:omegaverse_w_3 < local_var:omegaverse_w_floor
-        }
-        change_local_variable = { name = omegaverse_w_low add = local_var:omegaverse_w_floor }
-    }
-    else = {
-        change_local_variable = { name = omegaverse_w_high add = local_var:omegaverse_w_3 }
-    }
-
-    # nothing under the floor -> done
-    if = {
-        limit = {
-            local_var:omegaverse_w_low > 0
-            local_var:omegaverse_w_high > 0
-        }
-        if = {
-            limit = {
-                local_var:omegaverse_w_1_ok = 1
-                local_var:omegaverse_w_1 < local_var:omegaverse_w_floor
-            }
-            set_local_variable = { name = omegaverse_w_1 value = local_var:omegaverse_w_floor }
-        }
-        else = {
-            set_local_variable = {
-                name = omegaverse_w_1
-                value = {
-                    value = 100
-                    subtract = local_var:omegaverse_w_low
-                    multiply = local_var:omegaverse_w_1
-                    divide = local_var:omegaverse_w_high
-                }
-            }
-        }
-        if = {
-            limit = {
-                local_var:omegaverse_w_2_ok = 1
-                local_var:omegaverse_w_2 < local_var:omegaverse_w_floor
-            }
-            set_local_variable = { name = omegaverse_w_2 value = local_var:omegaverse_w_floor }
-        }
-        else = {
-            set_local_variable = {
-                name = omegaverse_w_2
-                value = {
-                    value = 100
-                    subtract = local_var:omegaverse_w_low
-                    multiply = local_var:omegaverse_w_2
-                    divide = local_var:omegaverse_w_high
-                }
-            }
-        }
-        if = {
-            limit = {
-                local_var:omegaverse_w_3_ok = 1
-                local_var:omegaverse_w_3 < local_var:omegaverse_w_floor
-            }
-            set_local_variable = { name = omegaverse_w_3 value = local_var:omegaverse_w_floor }
-        }
-        else = {
-            set_local_variable = {
-                name = omegaverse_w_3
-                value = {
-                    value = 100
-                    subtract = local_var:omegaverse_w_low
-                    multiply = local_var:omegaverse_w_3
-                    divide = local_var:omegaverse_w_high
-                }
-            }
-        }
-    }
 }
 
 # ======================================
 # SUBTYPE GENETICS
 #
 # same system as abo: base %, the subtype
-# preset shifts the mix, 10% floor
+# preset shifts the mix
 #
 # Pair:  D / S / R  % for child
-# D+D   80% / 15% / 5%
+# D+D   76% / 14% / 10%
 # D+R   25% / 50% / 25%
-# R+R   5%  / 15% / 80%
-# D+S   45% / 50% / 5%
-# R+S   5%  / 50% / 45%
+# R+R   10% / 14% / 76%
+# D+S   43% / 47% / 10%
+# R+S   10% / 47% / 43%
 # S+S   10% / 80% / 10%
 # ======================================
 omegaverse_determine_subtype = {
@@ -667,8 +550,7 @@ omegaverse_basic_abo_roll = {
 # BASIC SUBTYPE ROLL
 #
 # fallback basically
-# 10% / 80% / 10%, preset n floor like births
-# game start calls roll_sub_effect w PREF = no
+# 10% / 80% / 10%, preset like births
 # ======================================
 omegaverse_basic_sub_roll = {
     omegaverse_roll_sub_effect = {
@@ -873,6 +755,9 @@ omegaverse_reveal_secondary_gender = {
     omegaverse_assign_scent_effect = yes
 
     omegaverse_schedule_cycle = yes
+
+    # marriage set while hidden -> pick the childrens house
+    omegaverse_house_pick_check_effect = yes
 }
 
 # ======================================
@@ -1025,6 +910,32 @@ omegaverse_schedule_cycle = {
         trigger_event = {
             id = omegaverse_cycle.0010
             months = { 6 18 }
+        }
+    }
+}
+
+# ==========================================
+# RECURRING CYCLE NOTICE
+#
+# corner popup by default, full event if
+# omegaverse_setting_cycle_events is set
+# players only, the events have no effects
+# EVENT = 1012 rut, 1013 heat
+# ==========================================
+omegaverse_recurring_cycle_notice_effect = {
+    if = {
+        limit = { is_ai = no }
+
+        if = {
+            limit = { has_global_variable = omegaverse_setting_cycle_events }
+            trigger_event = { id = omegaverse_cycle.$EVENT$ }
+        }
+        else = {
+            send_interface_message = {
+                type = msg_omegaverse_cycle
+                title = omegaverse_cycle.$EVENT$.t
+                desc = omegaverse_cycle.$EVENT$.message
+            }
         }
     }
 }

@@ -2352,7 +2352,6 @@ window = {
 							vbox_character_row_item = {
 								name = "children"
 								######### Omegaverse
-								# Code added by 'Omegaverse' mod
 								# Only display 'regular parents' if no 'omegaverse parents' exists
 								visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_parents'))]"
 								layoutpolicy_vertical = expanding
@@ -2511,7 +2510,6 @@ window = {
 							vbox_character_row_item = {
 								name = "grandparents_contracted"
 								######### Omegaverse
-								# Only display regular grandparents if no omegaverse grandparents exist
 								visible = "[And(Or(GreaterThan_int32( Character.GetMaxSpouses, '(int32)1' ), GreaterThan_int32( Character.GetMaxConsorts, '(int32)0' )), IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_grandparents')))]"
 								layoutpolicy_vertical = expanding
 
@@ -2941,7 +2939,7 @@ window = {
 
 					blockoverride "scrollbox_replace_vbox" {
 						######### Omegaverse
-						# Omegaverse: scrollwidget only takes one child
+						# scrollwidget only takes one child
 						vbox = {
 							layoutpolicy_horizontal = expanding
 
@@ -2986,7 +2984,6 @@ window = {
 							}
 
 							######### Omegaverse
-							# Only display regular siblings if no omegaverse siblings exist
 							vbox_character_row_item = {
 								name = "siblings"
 								visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_siblings'))]"
@@ -3022,7 +3019,6 @@ window = {
 
 					blockoverride "scrollbox_replace_vbox" {
 						######### Omegaverse
-						# Omegaverse: scrollwidget only takes one child
 						vbox = {
 							layoutpolicy_horizontal = expanding
 
@@ -3067,7 +3063,6 @@ window = {
 							}
 
 							######### Omegaverse
-							# Only display regular children if no omegaverse children exist
 							vbox_character_row_item = {
 								name = "children"
 								visible = "[IsDataModelEmpty(CharacterWindow.GetCharacter.MakeScope.GetList('omegaverse_children'))]"
@@ -3520,7 +3515,6 @@ window = {
 
 						hbox = {
 							######### Omegaverse
-							# Code added by 'Omegaverse' mod
 							# FATED (only while unclaimed) + MATE, next to friends
 							vbox_character_row_item = {
 								name = "omegaverse_fated_mate"
@@ -3552,6 +3546,11 @@ window = {
 									text = "OMEGAVERSE_MATE_LABEL"
 								}
 
+								######### Omegaverse
+								blockoverride "portrait_head_widget" {
+									omegaverse_portrait_head_small_mate = {}
+								}
+
 								blockoverride "expand_button" {}
 							}
 							# OMEGAVERSE END
@@ -3560,7 +3559,7 @@ window = {
 							vbox_character_row_relationship_item = {
 								name = "friends"
 								######### Omegaverse
-								# omegaverse: also 4 slots when a mate or fated row shows
+								# also 4 slots when a mate or fated row shows
 								visible = "[And( Not( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ) ), Not( Or( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_mate' ) ) ), '(int32)0' ), GetScriptedGui( 'omegaverse_show_fated_row' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) ) ) )]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
@@ -3589,7 +3588,6 @@ window = {
 							vbox_character_row_relationship_item = {
 								name = "friends_with_disciples"
 								######### Omegaverse
-								# omegaverse: also 4 slots when a mate or fated row shows
 								visible = "[Or( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'disciple' ) ) ), '(int32)0' ), Or( GreaterThan_int32( GetDataModelSize( CharacterWindow.GetRelationsOfType( GetRelation( 'omegaverse_mate' ) ) ), '(int32)0' ), GetScriptedGui( 'omegaverse_show_fated_row' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) ) )]"
 								layoutpolicy_vertical = expanding
 								layoutpolicy_horizontal = expanding
@@ -5995,15 +5993,43 @@ types CharacterWindow
 					using = tooltip_below
 				}
 
+				######### Omegaverse
+				# vanilla icon only when the game saved the same house as ours
 				icon = {
 					name = "marriage_type_icon"
-					visible = "[CharacterWindow.ShowMarriageIcon]"
+					visible = "[And( CharacterWindow.ShowMarriageIcon, Not( Or( GetScriptedGui( 'omegaverse_marriage_icon_sire' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ), GetScriptedGui( 'omegaverse_marriage_icon_bearer' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) ) ) )]"
 					parentanchor = vcenter
 					size = { 30 30 }
 					framesize = { 60 60 }
 					texture = "gfx/interface/icons/marriage_types.dds"
 					frame = "[CharacterWindow.GetMarriageIcon]"
 					tooltip = "[CharacterWindow.GetMarriageIconTooltip]"
+					using = tooltip_below
+				}
+
+				######### Omegaverse
+				# our pick differs from what the game saved (two women, two men, settings swap)
+				icon = {
+					name = "omegaverse_marriage_icon_sire"
+					visible = "[And( CharacterWindow.ShowMarriageIcon, GetScriptedGui( 'omegaverse_marriage_icon_sire' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) )]"
+					parentanchor = vcenter
+					size = { 30 30 }
+					framesize = { 60 60 }
+					texture = "gfx/interface/icons/marriage_types.dds"
+					frame = 1
+					tooltip = "REGULAR_MARRIAGE"
+					using = tooltip_below
+				}
+
+				icon = {
+					name = "omegaverse_marriage_icon_bearer"
+					visible = "[And( CharacterWindow.ShowMarriageIcon, GetScriptedGui( 'omegaverse_marriage_icon_bearer' ).IsShown( GuiScope.SetRoot( CharacterWindow.GetCharacter.MakeScope ).End ) )]"
+					parentanchor = vcenter
+					size = { 30 30 }
+					framesize = { 60 60 }
+					texture = "gfx/interface/icons/marriage_types.dds"
+					frame = 2
+					tooltip = "MATRILINEAL_MARRIAGE"
 					using = tooltip_below
 				}
 

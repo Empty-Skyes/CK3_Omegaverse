@@ -38,3 +38,87 @@ omegaverse_beardless_omega = {
         }
     }
 }
+
+# ==========================================
+# OMEGA PREGNANCY BUMP :D
+# ==========================================
+omegaverse_pregnancy = {
+    usage = game
+    selection_behavior = weighted_random
+    priority = 15
+
+    pregnancy_bump = {
+        ignore_outfit_tags = yes
+
+        dna_modifiers = {
+            morph = {
+                mode = add
+                gene = omegaverse_gene_pregnancy
+                template = omegaverse_pregnant
+
+                value = {
+                    value = current_date
+                    subtract = var:omegaverse_conception_date
+                    subtract = 40
+                    min = 0
+
+                    divide = 10
+                    round = yes
+                    multiply = 10
+
+                    # bump reaches fullness on 200 days ;D
+                    divide = 160
+                    max = 1.0
+
+                    # reduce bump visibility based on weight
+                    if = {
+                        limit = {
+                            current_weight > overweight_threshold
+                        }
+                        multiply = {
+                            value = scope:weight_for_portrait
+                            multiply = -1.0
+                            add = 1.5
+                            min = 0.5
+                            max = 1.0
+                        }
+                    }
+                }
+            }
+        }
+
+        weight = {
+            base = 0
+            modifier = {
+                add = 100
+                exists = this
+                is_male = yes
+                has_trait = omegaverse_carrying_child
+                exists = var:omegaverse_conception_date
+            }
+        }
+    }
+}
+
+# omegaverse_pregnancy_test = {
+#     usage = game
+#     selection_behavior = weighted_random
+#     priority = 100
+
+#     test_bump = {
+#         ignore_outfit_tags = yes
+
+#         dna_modifiers = {
+#             morph = {
+#                 mode = add
+#                 gene = omegaverse_gene_pregnancy
+#                 template = omegaverse_pregnant
+#                 value = 1.0
+#             }
+#         }
+
+#         weight = {
+#             base = 100
+#         }
+#     }
+# }

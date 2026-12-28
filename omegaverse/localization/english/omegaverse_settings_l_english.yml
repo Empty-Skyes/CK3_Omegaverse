@@ -3,7 +3,7 @@
  # INTERACTION
  # ==========================================
  omegaverse_settings_interaction:0 "Omegaverse Settings"
- omegaverse_settings_interaction_desc:0 "Change a character's secondary gender or set how often each gender and subtype is born."
+ omegaverse_settings_interaction_desc:0 "Change a character's secondary gender, set how often each gender and subtype is born or read how the mod works."
 
  # ==========================================
  # SHARED
@@ -11,50 +11,74 @@
  omegaverse_settings.close:0 "Close"
  omegaverse_settings.back:0 "Back"
  omegaverse_settings.preset:0 "Preset: "
- omegaverse_settings.preset_recommended:0 "Recommended"
+ omegaverse_settings.preset_recommended:0 "Default"
  omegaverse_settings.preset_alpha_omega:0 "Alpha & Omega"
  omegaverse_settings.preset_dom_rec:0 "Dominant & Recessive"
  omegaverse_settings.preset_even:0 "Even"
  omegaverse_settings.preset_custom:0 "Custom"
- omegaverse_settings.preset_recommended_o:0 "Recommended (Preset)"
+ omegaverse_settings.preset_recommended_o:0 "Default (Preset)"
  omegaverse_settings.preset_alpha_omega_o:0 "Alpha & Omega (Preset)"
  omegaverse_settings.preset_dom_rec_o:0 "Dominant & Recessive (Preset)"
  omegaverse_settings.preset_even_o:0 "Even (Preset)"
+ omegaverse_settings.custom_tt:0 "Switches to your own mix. You set a value from 0 to 5 for each."
 
  # ==========================================
  # MAIN MENU
  # ==========================================
  omegaverse_settings.0001.t:0 "Omegaverse Settings"
- omegaverse_settings.0001.d:0 "Pick a new secondary gender for [omegaverse_settings_target.GetShortUIName] or set how often each gender and subtype is born from now on."
+ omegaverse_settings.0001.d:0 "Settings for [omegaverse_settings_target.Custom('OmegaverseFirstNameOrYou')] and the whole world. New here? Start with $omegaverse_settings.6001.t$."
+ omegaverse_settings.0001.guide_tt:0 "Read about secondary genders, children, houses, heats and ruts, mates and the settings."
  omegaverse_settings.0001.a:0 "Secondary Gender"
- omegaverse_settings.0001.b:0 "Gender Chances"
- omegaverse_settings.0001.c:0 "Subtype Chances"
+ omegaverse_settings.0001.a_tt:0 "Change the secondary gender of the character you opened this menu on. For a child you pick what they will manifest as."
+ omegaverse_settings.0001.b:0 "Chances"
+ omegaverse_settings.0001.b_tt:0 "Set how often each secondary gender and subtype shows up among births and new characters."
+ omegaverse_settings.0001.cycle_popup:0 "Repeat Heats & Ruts: Corner Popup"
+ omegaverse_settings.0001.cycle_popup_tt:0 "Your heats and ruts after the first one show as a small message in the corner. Click to switch to full events."
+ omegaverse_settings.0001.cycle_event:0 "Repeat Heats & Ruts: Full Event"
+ omegaverse_settings.0001.cycle_event_tt:0 "Your heats and ruts after the first one show as a full event. Click to switch to a small message in the corner."
+ omegaverse_settings.0001.house_bearer:0 "Children's House: Bearer's House"
+ omegaverse_settings.0001.house_bearer_tt:0 "The children of the marriage with [omegaverse_settings_spouse.Custom('OmegaverseFirstNameOrYou')] join the house of whoever bears them. Click to switch to the Sire's House.\nChildren already born move too."
+ omegaverse_settings.0001.house_sire:0 "Children's House: Sire's House"
+ omegaverse_settings.0001.house_sire_tt:0 "The children of the marriage with [omegaverse_settings_spouse.Custom('OmegaverseFirstNameOrYou')] join the house of whoever sired them. Click to switch to the Bearer's House.\nChildren already born move too."
  omegaverse_settings.0001.e:0 "Advanced Settings"
+ omegaverse_settings.0001.e_tt:0 "Tools for testing and fixing things, like pregnancies, bonds and cycles. Some of them can't be undone, so save your game first."
 
  # ==========================================
  # SECONDARY GENDER
  # ==========================================
  omegaverse_settings.1001.t:0 "Secondary Gender"
- omegaverse_settings.cur_dominant_alpha:0 "Current: $trait_omegaverse_dominant_alpha$\n\n"
- omegaverse_settings.cur_standard_alpha:0 "Current: $trait_omegaverse_standard_alpha$\n\n"
- omegaverse_settings.cur_recessive_alpha:0 "Current: $trait_omegaverse_recessive_alpha$\n\n"
- omegaverse_settings.cur_standard_beta:0 "Current: $trait_omegaverse_standard_beta$\n\n"
- omegaverse_settings.cur_unstable_beta:0 "Current: $trait_omegaverse_unstable_beta$\n\n"
- omegaverse_settings.cur_dominant_omega:0 "Current: $trait_omegaverse_dominant_omega$\n\n"
- omegaverse_settings.cur_standard_omega:0 "Current: $trait_omegaverse_standard_omega$\n\n"
- omegaverse_settings.cur_recessive_omega:0 "Current: $trait_omegaverse_recessive_omega$\n\n"
- omegaverse_settings.cur_unrevealed_secondary_gender:0 "Current: $trait_omegaverse_unrevealed_secondary_gender$\n\n"
- omegaverse_settings.1001.d:0 "Pick the secondary gender [omegaverse_settings_target.GetShortUIName] should have. It changes right away."
- omegaverse_settings.1001.d_hidden:0 "[omegaverse_settings_target.GetShortUIName] has not manifested yet. Your pick decides what [omegaverse_settings_target.GetSheHe] will manifest as."
- omegaverse_settings.1001.d_pregnant:0 "[omegaverse_settings_target.GetShortUIName] is pregnant. The secondary gender can only be changed after the birth."
+ omegaverse_settings.cur_dominant_alpha:0 "Current: $trait_omegaverse_dominant_alpha$\n"
+ omegaverse_settings.cur_standard_alpha:0 "Current: $trait_omegaverse_standard_alpha$\n"
+ omegaverse_settings.cur_recessive_alpha:0 "Current: $trait_omegaverse_recessive_alpha$\n"
+ omegaverse_settings.cur_standard_beta:0 "Current: $trait_omegaverse_standard_beta$\n"
+ omegaverse_settings.cur_unstable_beta:0 "Current: $trait_omegaverse_unstable_beta$\n"
+ omegaverse_settings.cur_dominant_omega:0 "Current: $trait_omegaverse_dominant_omega$\n"
+ omegaverse_settings.cur_standard_omega:0 "Current: $trait_omegaverse_standard_omega$\n"
+ omegaverse_settings.cur_recessive_omega:0 "Current: $trait_omegaverse_recessive_omega$\n"
+ omegaverse_settings.cur_unrevealed_secondary_gender:0 "Current: $trait_omegaverse_unrevealed_secondary_gender$\n"
+ omegaverse_settings.1001.d:0 "Pick the secondary gender [omegaverse_settings_target.Custom('OmegaverseFirstNameOrYou')] should have. It changes right away."
+ omegaverse_settings.1001.d_hidden:0 "Not manifested yet. Pick what [omegaverse_settings_target.Custom('OmegaverseFirstNameOrYou')] will manifest as."
+ omegaverse_settings.1001.d_pregnant:0 "[omegaverse_settings_target.Custom('OmegaverseFirstNameOrYou')|U] [CharAreIs(omegaverse_settings_target)] pregnant. The secondary gender can only be changed after the birth."
+ omegaverse_settings.cur_dominant_destiny:0 "Destiny: Dominant "
+ omegaverse_settings.cur_standard_destiny:0 "Destiny: Standard "
+ omegaverse_settings.cur_recessive_destiny:0 "Destiny: Recessive "
+ omegaverse_settings.cur_alpha_destiny:0 "Alpha\n"
+ omegaverse_settings.cur_beta_destiny:0 "Beta\n"
+ omegaverse_settings.cur_omega_destiny:0 "Omega\n"
 
  # ==========================================
  # GENDER CHANCES
  # ==========================================
+ omegaverse_settings.2000.d:0 "What do you want to change? Both count for births and new characters from now on."
+ omegaverse_settings.2000.a_tt:0 "Set how common Alphas, Betas and Omegas are."
+ omegaverse_settings.2000.b_tt:0 "Set how common Dominant, Standard and Recessive are."
  omegaverse_settings.2001.t:0 "Gender Chances"
- omegaverse_settings.2001.d:0 "\n\nThese chances count for births from now on. Parents still shape the odds. Every gender keeps at least 10%."
+ omegaverse_settings.2001.d:0 "\n\nThese chances count for births and new characters from now on. Parents still shape the odds, but a gender your preset leaves out never shows up."
+ omegaverse_settings.2001.recommended_tt:0 "Mostly Betas. Alphas and Omegas are rarer and run in families."
+ omegaverse_settings.2001.alpha_omega_tt:0 "Only Alphas and Omegas, about as many of each. No Betas are born anymore."
+ omegaverse_settings.2001.even_tt:0 "Alphas, Betas and Omegas are about equally common."
  omegaverse_settings.2002.t:0 "Custom Gender Chances"
- omegaverse_settings.2002.d:0 "\n\nAlpha: [ROOT.Var('omegaverse_debug_pref_alpha').GetValue|0] Beta: [ROOT.Var('omegaverse_debug_pref_beta').GetValue|0] Omega: [ROOT.Var('omegaverse_debug_pref_omega').GetValue|0]\n\n0 to 5 each, weighed against each other. Every gender keeps at least 10%."
+ omegaverse_settings.2002.d:0 "\n\nAlpha: [ROOT.Var('omegaverse_debug_pref_alpha').GetValue|0] Beta: [ROOT.Var('omegaverse_debug_pref_beta').GetValue|0] Omega: [ROOT.Var('omegaverse_debug_pref_omega').GetValue|0]\n\n0 to 5 each, weighed against each other. A gender at 0 never shows up. All at 0 counts as Even.\n\nHeads up, only alphas or only omegas means no births at all, someone has to sire and someone has to bear."
  omegaverse_settings.alpha_plus:0 "Alpha +1"
  omegaverse_settings.alpha_minus:0 "Alpha -1"
  omegaverse_settings.beta_plus:0 "Beta +1"
@@ -66,12 +90,81 @@
  # SUBTYPE CHANCES
  # ==========================================
  omegaverse_settings.3001.t:0 "Subtype Chances"
- omegaverse_settings.3001.d:0 "\n\nThese chances count for births from now on. Parents still shape the odds. Every subtype keeps at least 10%."
+ omegaverse_settings.3001.d:0 "\n\nThese chances count for births and new characters from now on. Parents still shape the odds, but a subtype your preset leaves out never shows up."
+ omegaverse_settings.3001.recommended_tt:0 "Mostly Standard. Dominant and Recessive are rarer and run in families."
+ omegaverse_settings.3001.dom_rec_tt:0 "Only Dominant and Recessive, about as many of each. No new Standard ones anymore and every new Beta is an Unstable Beta."
+ omegaverse_settings.3001.even_tt:0 "Dominant, Standard and Recessive are about equally common."
  omegaverse_settings.3002.t:0 "Custom Subtype Chances"
- omegaverse_settings.3002.d:0 "\n\nDominant: [ROOT.Var('omegaverse_debug_sub_pref_dominant').GetValue|0] Standard: [ROOT.Var('omegaverse_debug_sub_pref_standard').GetValue|0] Recessive: [ROOT.Var('omegaverse_debug_sub_pref_recessive').GetValue|0]\n\n0 to 5 each, weighed against each other. Every subtype keeps at least 10%."
+ omegaverse_settings.3002.d:0 "\n\nDominant: [ROOT.Var('omegaverse_debug_sub_pref_dominant').GetValue|0] Standard: [ROOT.Var('omegaverse_debug_sub_pref_standard').GetValue|0] Recessive: [ROOT.Var('omegaverse_debug_sub_pref_recessive').GetValue|0]\n\n0 to 5 each, weighed against each other. A subtype at 0 never shows up. All at 0 counts as Even."
  omegaverse_settings.dominant_plus:0 "Dominant +1"
  omegaverse_settings.dominant_minus:0 "Dominant -1"
  omegaverse_settings.standard_plus:0 "Standard +1"
  omegaverse_settings.standard_minus:0 "Standard -1"
  omegaverse_settings.recessive_plus:0 "Recessive +1"
  omegaverse_settings.recessive_minus:0 "Recessive -1"
+
+ # ==========================================
+ # HOUSE
+ # ==========================================
+ omegaverse_settings.4001.t:0 "The Children's House"
+ omegaverse_settings.4001.d_betrothed:0 "[omegaverse_house_a.Custom('OmegaverseFirstNameOrYou')|U] and [omegaverse_house_b.Custom('OmegaverseFirstNameOrYou')] were promised to each other before both had shown their secondary gender. Now it's clear that [omegaverse_house_bearer.Custom('OmegaverseFirstNameOrYou')] will carry the children.\n\nWhose house should the children join after the wedding?\n\n#italic This can be changed later in the Omegaverse Settings.#!"
+ omegaverse_settings.4001.d_married:0 "[omegaverse_house_a.Custom('OmegaverseFirstNameOrYou')|U] and [omegaverse_house_b.Custom('OmegaverseFirstNameOrYou')] were wed before both had shown their secondary gender. Now it's clear that [omegaverse_house_bearer.Custom('OmegaverseFirstNameOrYou')] will carry the children.\n\nWhose house should the children join? Children already born move too.\n\n#italic This can be changed later in the Omegaverse Settings.#!"
+ omegaverse_settings.4001.a:0 "Bearer's House ([omegaverse_house_bearer.GetHouse.GetName])"
+ omegaverse_settings.4001.b:0 "Sire's House ([omegaverse_house_sire.GetHouse.GetName])"
+ omegaverse_settings.4001.a_no_house:0 "Bearer's House"
+ omegaverse_settings.4001.b_no_house:0 "Sire's House"
+
+ # ==========================================
+ # WORLD TYPE
+ # ==========================================
+ rule_omegaverse_new_characters:0 "Omegaverse: World Type"
+ setting_omegaverse_new_characters_both:0 "Default"
+ setting_omegaverse_new_characters_both_desc:0 "Men and women like in vanilla. The vanilla rules decide about sexuality, same-sex couples and equal rights."
+ setting_omegaverse_new_characters_equal:0 "#high Full Equality#!"
+ setting_omegaverse_new_characters_equal_desc:0 "Men and women like in vanilla. Everyone is bisexual, all faiths accept same-sex couples and men and women have equal rights. This overrides the vanilla rules."
+ setting_omegaverse_new_characters_new_males:0 "#high New Characters Male#!"
+ setting_omegaverse_new_characters_new_males_desc:0 "New characters are male, historical ones stay as they are. Full Equality is always on. Best with the Alpha & Omega preset, two Betas of the same sex can't have children."
+ setting_omegaverse_new_characters_males:0 "#high Everyone Male#!"
+ setting_omegaverse_new_characters_males_desc:0 "Everyone is male, even characters from history. Full Equality is always on. Best with the Alpha & Omega preset, two Betas of the same sex can't have children."
+ setting_omegaverse_new_characters_new_females:0 "#high New Characters Female#!"
+ setting_omegaverse_new_characters_new_females_desc:0 "New characters are female, historical ones stay as they are. Full Equality is always on. Best with the Alpha & Omega preset, two Betas of the same sex can't have children."
+ setting_omegaverse_new_characters_females:0 "#high Everyone Female#!"
+ setting_omegaverse_new_characters_females_desc:0 "Everyone is female, even characters from history. Full Equality is always on. Best with the Alpha & Omega preset, two Betas of the same sex can't have children."
+
+ omegaverse_sweep_truce:0 "\nTruce kept from before"
+
+ # ==========================================
+ # PRESET GAME RULES
+ # ==========================================
+ rule_omegaverse_gender_preset:0 "Omegaverse: Secondary Genders"
+ setting_omegaverse_gender_preset_recommended:0 "$omegaverse_settings.preset_recommended$"
+ setting_omegaverse_gender_preset_recommended_desc:0 "Mostly Betas, Alphas and Omegas are rarer. Counts for everyone at the start and for births afterwards. You can change it later in the Omegaverse Settings."
+ setting_omegaverse_gender_preset_alpha_omega:0 "#high $omegaverse_settings.preset_alpha_omega$#!"
+ setting_omegaverse_gender_preset_alpha_omega_desc:0 "Only Alphas and Omegas, no Betas. Best for only men or only women. Counts for everyone at the start and for births afterwards. Fathers start as Alphas, mothers as Omegas. You can change it later."
+ setting_omegaverse_gender_preset_even:0 "#high $omegaverse_settings.preset_even$#!"
+ setting_omegaverse_gender_preset_even_desc:0 "Alphas, Betas and Omegas are about equally common. Counts for everyone at the start and for births afterwards. Fathers never start as Omegas, mothers never as Alphas. You can change it later."
+ rule_omegaverse_subtype_preset:0 "Omegaverse: Subtypes"
+ setting_omegaverse_subtype_preset_recommended:0 "$omegaverse_settings.preset_recommended$"
+ setting_omegaverse_subtype_preset_recommended_desc:0 "Mostly Standard, Dominant and Recessive are rarer. Counts for everyone at the start and for births afterwards. You can change it later in the Omegaverse Settings."
+ setting_omegaverse_subtype_preset_dominant_recessive:0 "#high $omegaverse_settings.preset_dom_rec$#!"
+ setting_omegaverse_subtype_preset_dominant_recessive_desc:0 "Only Dominant and Recessive, no Standard. Counts for everyone at the start and for births afterwards. You can change it later in the Omegaverse Settings."
+ setting_omegaverse_subtype_preset_even:0 "#high $omegaverse_settings.preset_even$#!"
+ setting_omegaverse_subtype_preset_even_desc:0 "Dominant, Standard and Recessive are equally common. Counts for everyone at the start and for births afterwards. You can change it later in the Omegaverse Settings."
+
+ # ==========================================
+ # HOW IT WORKS
+ # ==========================================
+ omegaverse_settings.6001.t:0 "How It Works"
+ omegaverse_settings.6001.d:0 "Everyone here has a secondary gender next to being a man or a woman: Alpha, Beta or Omega. It decides who can have children with whom.\n\nIn short, Alphas sire children, Omegas bear them and Betas work like people in the normal game."
+ omegaverse_settings.6002.t:0 "Secondary Genders"
+ omegaverse_settings.6002.d:0 "#high Alphas#!\n • Good fighters and commanders\n • Sire children, no matter if they are a man or a woman\n\n#high Omegas#!\n • Weaker in a fight, but better diplomats. Dominant and Standard ones are also more attractive\n • Bear children, no matter if they are a man or a woman\n\n#high Betas#!\n • No bonuses or penalties, no scent, no heat or rut and no mates\n • Men sire and women bear, like in the normal game\n\n#high Subtypes#!\n • Alphas and Omegas can be Dominant, Standard or Recessive. Dominant ones have the strongest effects, Recessive ones the weakest\n • A Beta with a Dominant or Recessive side is an Unstable Beta. They can pass it on to their children\n\n#high Growing up#!\n • Everyone finds out at 16. Until then the trait says Unrevealed Secondary Gender and they count as a normal man or woman\n • At 10 your child gives a first hint. Read the description of that trait to see it\n • The secondary genders of both parents shape what a child becomes"
+ omegaverse_settings.6003.t:0 "Having Children"
+ omegaverse_settings.6003.d:0 "Every child needs someone who can sire and someone who can bear.\n\n#high Can have children#!\n • An Alpha and an Omega, always\n • An Alpha and a Beta woman\n • A Beta man and an Omega\n • A Beta man and a Beta woman\n\n#high Cannot have children#!\n • Two Alphas or two Omegas\n • An Alpha and a Beta man\n • An Omega and a Beta woman\n • Two Betas of the same sex\n\n#high Good to know#!\n • Age and [fertility|E] count like in the normal game\n • Spouses and concubines can conceive every month. Everyone else has to sleep together first\n • The marriage window shows the chance of children. None means they can't have any, Unknown means a secondary gender is not revealed yet\n • If you are pregnant by someone else and your spouse can't sire children, the affair is obvious"
+ omegaverse_settings.6004.t:0 "Houses & Titles"
+ omegaverse_settings.6004.d:0 "#high Married#!\n • You pick the [house|E] of the children in the marriage window\n • Bearer's House means they join the house of the parent who carries them. The normal game calls this matrilineal\n • Sire's House means they join the house of the other parent. The normal game calls this patrilineal\n • The window already picks the one that keeps the children in your house, as long as both secondary genders are known\n • You can change it for your own marriage in the Omegaverse Settings at any time\n\n#high Not married#!\n • Children of concubines join the house of whoever holds the concubine. They are not bastards\n • Other children born out of wedlock follow the bastard rules of the Faith\n\n#high Titles#!\n • With a man and a woman as parents children inherit from both, like in the normal game\n • With two men or two women the game only has room for one of them. The children inherit from the parent whose house they join and get claims on the counties and higher titles of the other one\n • Both parents show up in the character window, the family tree can only show one"
+ omegaverse_settings.6005.t:0 "Heat & Rut"
+ omegaverse_settings.6005.d:0 "#high When#!\n • Omegas go into heat and Alphas into rut. Betas have neither\n • The first one starts 6 to 18 months after the secondary gender is revealed\n • It lasts about a year and a half, then there are 3 to 5 years of peace\n • It doesn't start during a pregnancy, it comes later instead\n\n#high What it does#!\n • More [fertility|E] and more attractive to others\n • Stress builds up faster\n • When it starts, Alphas or Omegas in the same court who could be attracted like the character more for half a year. That is their scent\n\n#high Induce Cycle#!\n • A [scheme|E] that starts someone's heat or rut early. Right click an adult Alpha or Omega to find it\n • It takes about a year, less if they like you"
+ omegaverse_settings.6006.t:0 "Mates & Fated Mates"
+ omegaverse_settings.6006.d:0 "#high Mates#!\n • A bond between an Alpha and an Omega. You don't have to be married\n • Right click someone and pick Claim as Mate. This is a [scheme|E] and goes faster with a spouse, friend, lover or soulmate\n • Mates like each other a lot and have children more easily\n • You can only have one mate at a time. The bond lasts until death or until one of you follows a fated mate\n • A heart in the marriage and concubine windows shows who already has a mate\n\n#high Fated Mates#!\n • Destiny picks them, you can't. An Alpha and an Omega in the same court can find out by chance that they are fated\n • It can only happen once in a lifetime. If one of you refuses, the chance is gone\n • If you both accept you become mates right away. If one of you already has a mate, they have to choose\n • The bond is stronger than a normal one, but being apart is stressful and losing them hurts badly\n\n#high Family#!\n • Close family can't become mates unless both faiths allow it. For fated mates this counts for more distant family too"
+ omegaverse_settings.6007.t:0 "Settings & Game Rules"
+ omegaverse_settings.6007.d:0 "#high In this menu, at any time#!\n • $omegaverse_settings.0001.a$: change one character\n • $omegaverse_settings.0001.b$: how often each secondary gender and subtype is born from now on. Nobody who already has one changes\n • Repeat Heats & Ruts: a small message in the corner or the full event\n • Children's House: switch your marriage between Bearer's House and Sire's House. Only shown if you are married\n • $omegaverse_settings.0001.e$: tools for testing. You don't need them to play\n\n#high Game rules, only before a new game#!\n • $rule_omegaverse_gender_preset$ and $rule_omegaverse_subtype_preset$: the same presets, but they count for everyone from day one\n • $rule_omegaverse_new_characters$: choose if men and women both exist or only one of them\n • #high Always on#! with every choice but $setting_omegaverse_new_characters_both$, no matter what the vanilla rules say: everyone is bisexual, all faiths accept same-sex couples and men and women have equal rights. Once a year new or changed faiths, cultures and laws are set back to that\n • New Characters Male or Female: characters from history stay as they are\n • Everyone Male or Female: characters from history are replaced by a copy who keeps their name, titles and family. Their own story events, achievements and nicknames are lost. Whoever is busy at the start, like rulers at war, is replaced later. The start of a new game takes longer\n\n#high Tips#!\n • For a world of only men or only women use the Alpha & Omega preset. Two Betas of the same sex can't have children"

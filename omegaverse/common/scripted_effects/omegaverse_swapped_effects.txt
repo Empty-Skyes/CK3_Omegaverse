@@ -1,0 +1,1233 @@
+﻿# ==========================================
+# SWAP PREMADE CHARACTERS
+#
+# game rule omegaverse_new_characters, only males / only
+# females. script cant change the sex, so a copy
+# takes their place: name, looks, traits, skills, house,
+# titles, claims, court, relations n family
+# 
+# everything by character id stays w the old one
+# (story events, achievements), nicknames n perks are lost
+# 
+# scope:omegaverse_hs_old = premade, omegaverse_hs_new = copy
+# ==========================================
+omegaverse_history_swap_effect = {
+    # the player first
+    every_player = {
+        limit = { omegaverse_history_swap_trigger = yes }
+        add_to_temporary_list = omegaverse_hs_olds
+    }
+    every_living_character = {
+        limit = {
+            omegaverse_history_swap_trigger = yes
+            is_ai = yes
+        }
+        add_to_temporary_list = omegaverse_hs_olds
+    }
+    omegaverse_hs_swap_list_effect = yes
+}
+
+# everyone in the list omegaverse_hs_olds
+omegaverse_hs_swap_list_effect = {
+    # all copies first, families are swapped together
+    every_in_list = {
+        list = omegaverse_hs_olds
+        omegaverse_hs_create_effect = yes
+    }
+    every_in_list = {
+        list = omegaverse_hs_olds
+        omegaverse_hs_collect_kids_effect = yes
+    }
+    # before the first kid gets new parents
+    every_in_list = {
+        list = omegaverse_hs_kids
+        omegaverse_hs_mark_heir_effect = yes
+    }
+    every_in_list = {
+        list = omegaverse_hs_kids
+        omegaverse_hs_parents_effect = yes
+    }
+    every_in_list = {
+        list = omegaverse_hs_kids
+        limit = { has_character_flag = omegaverse_hs_bearers_heir }
+        remove_character_flag = omegaverse_hs_bearers_heir
+    }
+    if = {
+        limit = { omegaverse_hs_late_trigger = yes }
+        every_in_list = {
+            list = omegaverse_hs_olds
+            omegaverse_hs_late_lists_effect = yes
+        }
+    }
+    # save everything before the first title moves
+    every_in_list = {
+        list = omegaverse_hs_olds
+        omegaverse_hs_save_effect = yes
+    }
+    every_in_list = {
+        list = omegaverse_hs_rulers
+        omegaverse_hs_titles_effect = yes
+    }
+    omegaverse_hs_lieges_effect = yes
+    # councils n courts need all titles in place
+    every_in_list = {
+        list = omegaverse_hs_rulers
+        omegaverse_hs_realm_effect = yes
+    }
+    every_in_list = {
+        list = omegaverse_hs_olds
+        omegaverse_hs_seats_effect = yes
+    }
+    if = {
+        limit = { omegaverse_hs_late_trigger = yes }
+        every_in_list = {
+            list = omegaverse_hs_employers
+            omegaverse_hs_late_jobs_effect = yes
+        }
+    }
+    every_in_list = {
+        list = omegaverse_hs_olds
+        omegaverse_hs_remove_effect = yes
+    }
+}
+
+# scope: old one
+omegaverse_hs_scopes_effect = {
+    save_temporary_scope_as = omegaverse_hs_old
+    var:omegaverse_hs_new = { save_temporary_scope_as = omegaverse_hs_new }
+}
+
+omegaverse_hs_save_effect = {
+    omegaverse_hs_scopes_effect = yes
+    omegaverse_hs_relations_effect = yes
+    omegaverse_hs_save_marriages_effect = yes
+    if = {
+        limit = { omegaverse_hs_late_trigger = yes }
+        omegaverse_hs_late_save_jobs_effect = yes
+    }
+    if = {
+        limit = { is_councillor = yes }
+        omegaverse_hs_save_own_seat_effect = { POSITION = councillor_chancellor }
+        omegaverse_hs_save_own_seat_effect = { POSITION = councillor_steward }
+        omegaverse_hs_save_own_seat_effect = { POSITION = councillor_marshal }
+        omegaverse_hs_save_own_seat_effect = { POSITION = councillor_spymaster }
+        omegaverse_hs_save_own_seat_effect = { POSITION = councillor_court_chaplain }
+    }
+    every_owned_story = {
+        make_story_owner = scope:omegaverse_hs_new
+    }
+    if = {
+        limit = { is_ruler = yes }
+        add_to_temporary_list = omegaverse_hs_rulers
+        omegaverse_hs_save_liege_effect = yes
+        every_vassal = { omegaverse_hs_save_liege_effect = yes }
+        omegaverse_hs_save_realm_effect = yes
+    }
+}
+
+# ==========================================
+# COPY
+# ==========================================
+omegaverse_hs_create_effect = {
+    save_temporary_scope_as = omegaverse_hs_old
+    if = {
+        limit = { is_female = yes }
+        omegaverse_hs_create_copy_effect = { SEX = male }
+    }
+    else = {
+        omegaverse_hs_create_copy_effect = { SEX = female }
+    }
+    set_variable = { name = omegaverse_hs_new value = scope:omegaverse_hs_new }
+    scope:omegaverse_hs_new = {
+        set_variable = { name = omegaverse_hs_old value = scope:omegaverse_hs_old }
+        add_character_flag = omegaverse_hs_copy
+        change_first_name = { template_character = scope:omegaverse_hs_old }
+        # they got a random gender already
+        if = {
+            limit = { omegaverse_hs_late_trigger = yes }
+            omegaverse_hs_late_clear_gender_effect = yes
+        }
+        copy_traits = scope:omegaverse_hs_old
+        if = {
+            limit = { omegaverse_hs_late_trigger = yes }
+            omegaverse_hs_late_gender_effect = yes
+        }
+        copy_inheritable_appearance_from = scope:omegaverse_hs_old
+        add_diplomacy_skill = { value = scope:omegaverse_hs_old.diplomacy subtract = diplomacy }
+        add_martial_skill = { value = scope:omegaverse_hs_old.martial subtract = martial }
+        add_stewardship_skill = { value = scope:omegaverse_hs_old.stewardship subtract = stewardship }
+        add_intrigue_skill = { value = scope:omegaverse_hs_old.intrigue subtract = intrigue }
+        add_learning_skill = { value = scope:omegaverse_hs_old.learning subtract = learning }
+        add_prowess_skill = { value = scope:omegaverse_hs_old.prowess subtract = prowess }
+        omegaverse_hs_sexuality_effect = yes
+        add_prestige = scope:omegaverse_hs_old.prestige
+        add_piety = scope:omegaverse_hs_old.piety
+        add_prestige_level = { value = scope:omegaverse_hs_old.prestige_level subtract = prestige_level }
+        add_piety_level = { value = scope:omegaverse_hs_old.piety_level subtract = piety_level }
+    }
+    if = {
+        limit = { gold > 0 }
+        scope:omegaverse_hs_new = { add_gold = scope:omegaverse_hs_old.gold }
+        remove_short_term_gold = gold
+    }
+    if = {
+        limit = { exists = employer }
+        employer = { add_courtier = scope:omegaverse_hs_new }
+    }
+    every_claim = {
+        explicit = yes
+        pressed = yes
+        save_temporary_scope_as = omegaverse_hs_claim
+        scope:omegaverse_hs_new = { add_pressed_claim = scope:omegaverse_hs_claim }
+    }
+    every_claim = {
+        explicit = yes
+        pressed = no
+        save_temporary_scope_as = omegaverse_hs_claim
+        scope:omegaverse_hs_new = { add_unpressed_claim = scope:omegaverse_hs_claim }
+    }
+    every_character_artifact = {
+        save_temporary_scope_as = omegaverse_hs_artifact
+        if = {
+            limit = { is_equipped = yes }
+            set_owner = { target = scope:omegaverse_hs_new }
+            equip_artifact_to_owner = yes
+        }
+        else = {
+            set_owner = { target = scope:omegaverse_hs_new }
+        }
+    }
+}
+
+omegaverse_hs_create_copy_effect = {
+    if = {
+        limit = { is_lowborn = yes }
+        create_character = {
+            location = scope:omegaverse_hs_old.location
+            gender = $SEX$
+            age = scope:omegaverse_hs_old.age
+            culture = scope:omegaverse_hs_old.culture
+            faith = scope:omegaverse_hs_old.faith
+            rite = scope:omegaverse_hs_old.rite
+            random_traits = no
+            dynasty = none
+            save_temporary_scope_as = omegaverse_hs_new
+        }
+    }
+    else = {
+        create_character = {
+            location = scope:omegaverse_hs_old.location
+            gender = $SEX$
+            age = scope:omegaverse_hs_old.age
+            culture = scope:omegaverse_hs_old.culture
+            faith = scope:omegaverse_hs_old.faith
+            rite = scope:omegaverse_hs_old.rite
+            random_traits = no
+            dynasty_house = scope:omegaverse_hs_old.house
+            save_temporary_scope_as = omegaverse_hs_new
+        }
+    }
+}
+
+# still likes the same people
+# scope: copy, kids have none yet
+omegaverse_hs_sexuality_effect = {
+    if = {
+        limit = { scope:omegaverse_hs_old = { has_sexuality = heterosexual } }
+        set_sexuality = homosexual
+    }
+    else_if = {
+        limit = { scope:omegaverse_hs_old = { has_sexuality = homosexual } }
+        set_sexuality = heterosexual
+    }
+    else_if = {
+        limit = { scope:omegaverse_hs_old = { has_sexuality = bisexual } }
+        set_sexuality = bisexual
+    }
+    else_if = {
+        limit = { scope:omegaverse_hs_old = { has_sexuality = asexual } }
+        set_sexuality = asexual
+    }
+}
+
+# ==========================================
+# FAMILY
+#
+# mother -> bearer, father -> sire
+# two of the same sex share one vanilla slot, it decides
+# who can inherit from whom: the ruler gets it, two rulers
+# -> the bearer if the sire has other kids n they dont,
+# else the one whose house the kid has
+# ==========================================
+omegaverse_hs_collect_kids_effect = {
+    # own parents
+    var:omegaverse_hs_new = { add_to_temporary_list = omegaverse_hs_kids }
+    every_child = {
+        even_if_dead = yes
+        limit = { NOT = { exists = var:omegaverse_hs_new } }
+        add_to_temporary_list = omegaverse_hs_kids
+    }
+    # kids w/o a vanilla slot for them
+    if = {
+        limit = {
+            omegaverse_hs_late_trigger = yes
+            has_variable_list = omegaverse_children
+        }
+        every_in_list = {
+            variable = omegaverse_children
+            limit = { is_alive = yes }
+            if = {
+                limit = { NOT = { exists = var:omegaverse_hs_new } }
+                add_to_temporary_list = omegaverse_hs_kids
+            }
+        }
+    }
+}
+
+omegaverse_hs_mark_heir_effect = {
+    if = {
+        limit = {
+            trigger_if = {
+                limit = { exists = var:omegaverse_hs_old }
+                var:omegaverse_hs_old = { omegaverse_hs_mothers_only_heir_trigger = yes }
+            }
+            trigger_else = { omegaverse_hs_mothers_only_heir_trigger = yes }
+        }
+        add_character_flag = omegaverse_hs_bearers_heir
+    }
+}
+
+# scope: kid, copy or not
+omegaverse_hs_parents_effect = {
+    save_temporary_scope_as = omegaverse_hs_kid
+    if = {
+        limit = { exists = var:omegaverse_hs_old }
+        var:omegaverse_hs_old = { save_temporary_scope_as = omegaverse_hs_kid_old }
+    }
+    else = {
+        save_temporary_scope_as = omegaverse_hs_kid_old
+    }
+    # scopes stay from the kid before, so remember if there is one
+    save_temporary_scope_value_as = { name = omegaverse_hs_has_sire value = 0 }
+    save_temporary_scope_value_as = { name = omegaverse_hs_has_bearer value = 0 }
+    # our own parents win, the slots only count w/o them
+    if = {
+        limit = {
+            scope:omegaverse_hs_kid_old = { omegaverse_hs_known_parent_trigger = { VAR = omegaverse_sire } }
+        }
+        save_temporary_scope_value_as = { name = omegaverse_hs_has_sire value = 1 }
+        scope:omegaverse_hs_kid_old.var:omegaverse_sire = { omegaverse_hs_save_parent_effect = { ROLE = sire } }
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_hs_kid_old.father
+            scope:omegaverse_hs_kid_old = {
+                NAND = {
+                    omegaverse_hs_known_parent_trigger = { VAR = omegaverse_bearer }
+                    var:omegaverse_bearer = father
+                }
+            }
+        }
+        save_temporary_scope_value_as = { name = omegaverse_hs_has_sire value = 1 }
+        scope:omegaverse_hs_kid_old.father = { omegaverse_hs_save_parent_effect = { ROLE = sire } }
+    }
+    if = {
+        limit = {
+            scope:omegaverse_hs_kid_old = { omegaverse_hs_known_parent_trigger = { VAR = omegaverse_bearer } }
+        }
+        save_temporary_scope_value_as = { name = omegaverse_hs_has_bearer value = 1 }
+        scope:omegaverse_hs_kid_old.var:omegaverse_bearer = { omegaverse_hs_save_parent_effect = { ROLE = bearer } }
+    }
+    else_if = {
+        limit = {
+            exists = scope:omegaverse_hs_kid_old.mother
+            scope:omegaverse_hs_kid_old = {
+                NAND = {
+                    omegaverse_hs_known_parent_trigger = { VAR = omegaverse_sire }
+                    var:omegaverse_sire = mother
+                }
+            }
+        }
+        save_temporary_scope_value_as = { name = omegaverse_hs_has_bearer value = 1 }
+        scope:omegaverse_hs_kid_old.mother = { omegaverse_hs_save_parent_effect = { ROLE = bearer } }
+    }
+
+    if = {
+        limit = {
+            scope:omegaverse_hs_has_sire = 1
+            scope:omegaverse_hs_has_bearer = 1
+        }
+        if = {
+            limit = {
+                scope:omegaverse_hs_sire = { sex_same_as = scope:omegaverse_hs_bearer }
+            }
+            if = {
+                limit = { omegaverse_hs_bearer_gets_slot_trigger = yes }
+                omegaverse_hs_two_parents_effect = { SLOT = scope:omegaverse_hs_bearer }
+            }
+            else = {
+                omegaverse_hs_two_parents_effect = { SLOT = scope:omegaverse_hs_sire }
+            }
+        }
+        else = {
+            omegaverse_hs_slot_effect = { PARENT = scope:omegaverse_hs_sire }
+            omegaverse_hs_slot_effect = { PARENT = scope:omegaverse_hs_bearer }
+        }
+    }
+    else_if = {
+        limit = { scope:omegaverse_hs_has_bearer = 1 }
+        omegaverse_hs_slot_effect = { PARENT = scope:omegaverse_hs_bearer }
+        if = {
+            limit = { scope:omegaverse_hs_bearer = { is_male = yes } }
+            omegaverse_hs_drop_slots_effect = { KEEP = scope:omegaverse_hs_bearer }
+            omegaverse_start_swapped_single_kid_effect = {
+                BEARER = scope:omegaverse_hs_bearer
+                SLOT = scope:omegaverse_hs_bearer
+            }
+        }
+        scope:omegaverse_hs_bearer = { omegaverse_hs_bearer_role_effect = yes }
+    }
+    else_if = {
+        limit = { scope:omegaverse_hs_has_sire = 1 }
+        omegaverse_hs_slot_effect = { PARENT = scope:omegaverse_hs_sire }
+        if = {
+            limit = { scope:omegaverse_hs_sire = { is_female = yes } }
+            omegaverse_hs_drop_slots_effect = { KEEP = scope:omegaverse_hs_sire }
+            omegaverse_start_swapped_single_sire_kid_effect = {
+                SIRE = scope:omegaverse_hs_sire
+                SLOT = scope:omegaverse_hs_sire
+            }
+        }
+        scope:omegaverse_hs_sire = { omegaverse_hs_sire_role_effect = yes }
+    }
+}
+
+# scope: old parent, saves the copy if there is one
+omegaverse_hs_save_parent_effect = {
+    if = {
+        limit = { exists = var:omegaverse_hs_new }
+        var:omegaverse_hs_new = { save_temporary_scope_as = omegaverse_hs_$ROLE$ }
+    }
+    else = {
+        save_temporary_scope_as = omegaverse_hs_$ROLE$
+    }
+}
+
+# scope: kid
+omegaverse_hs_two_parents_effect = {
+    omegaverse_hs_slot_effect = { PARENT = $SLOT$ }
+    omegaverse_hs_drop_slots_effect = { KEEP = $SLOT$ }
+    omegaverse_start_swapped_kid_effect = {
+        BEARER = scope:omegaverse_hs_bearer
+        SIRE = scope:omegaverse_hs_sire
+        SLOT = $SLOT$
+    }
+    scope:omegaverse_hs_sire = { omegaverse_hs_sire_role_effect = yes }
+    scope:omegaverse_hs_bearer = { omegaverse_hs_bearer_role_effect = yes }
+}
+
+omegaverse_hs_slot_effect = {
+    if = {
+        limit = {
+            $PARENT$ = { is_male = yes }
+            NOT = { father ?= $PARENT$ }
+        }
+        set_father = $PARENT$
+    }
+    else_if = {
+        limit = {
+            $PARENT$ = { is_female = yes }
+            NOT = { mother ?= $PARENT$ }
+        }
+        set_mother = $PARENT$
+    }
+}
+
+omegaverse_hs_drop_slots_effect = {
+    if = {
+        limit = {
+            exists = father
+            NOT = { father = $KEEP$ }
+        }
+        clear_father = yes
+    }
+    if = {
+        limit = {
+            exists = mother
+            NOT = { mother = $KEEP$ }
+        }
+        clear_mother = yes
+    }
+}
+
+# copies: mothers n wives always omega,
+# fathers n husbands always alpha
+omegaverse_hs_bearer_role_effect = {
+    if = {
+        limit = { exists = var:omegaverse_hs_old }
+        omegaverse_start_swapped_bearer_effect = yes
+    }
+    else = {
+        omegaverse_start_swapped_mother_effect = yes
+    }
+}
+
+omegaverse_hs_sire_role_effect = {
+    if = {
+        limit = { exists = var:omegaverse_hs_old }
+        omegaverse_start_swapped_alpha_effect = yes
+    }
+    else = {
+        omegaverse_start_swapped_sire_effect = yes
+    }
+}
+
+# ==========================================
+# RELATIONS
+#
+# scope: old one, from here on
+# ==========================================
+omegaverse_hs_relations_effect = {
+    omegaverse_hs_relation_effect = { RELATION = friend }
+    omegaverse_hs_relation_effect = { RELATION = best_friend }
+    omegaverse_hs_relation_effect = { RELATION = lover }
+    omegaverse_hs_relation_effect = { RELATION = soulmate }
+    omegaverse_hs_relation_effect = { RELATION = rival }
+    omegaverse_hs_relation_effect = { RELATION = nemesis }
+    omegaverse_hs_relation_effect = { RELATION = guardian }
+    omegaverse_hs_relation_effect = { RELATION = ward }
+    omegaverse_hs_relation_effect = { RELATION = mentor }
+    omegaverse_hs_relation_effect = { RELATION = student }
+    if = {
+        limit = { omegaverse_hs_late_trigger = yes }
+        omegaverse_hs_late_relations_effect = yes
+    }
+}
+
+omegaverse_hs_relation_effect = {
+    every_relation = {
+        type = $RELATION$
+        omegaverse_hs_save_parent_effect = { ROLE = other }
+        if = {
+            limit = {
+                scope:omegaverse_hs_other = {
+                    is_alive = yes
+                    NOT = { has_relation_$RELATION$ = scope:omegaverse_hs_new }
+                }
+            }
+            scope:omegaverse_hs_new = { set_relation_$RELATION$ = scope:omegaverse_hs_other }
+        }
+    }
+}
+
+# ==========================================
+# MARRIAGES
+#
+# only saved here, the weddings are after the setup
+# roll (omegaverse_history_swap_weddings_effect)
+# ==========================================
+omegaverse_hs_save_marriages_effect = {
+    every_spouse = {
+        save_temporary_scope_as = omegaverse_hs_spouse
+        omegaverse_hs_couple_roles_effect = yes
+        scope:omegaverse_hs_new = {
+            add_to_variable_list = { name = omegaverse_hs_spouses target = scope:omegaverse_hs_spouse }
+        }
+        if = {
+            limit = { omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = scope:omegaverse_hs_old } }
+            scope:omegaverse_hs_new = {
+                add_to_variable_list = { name = omegaverse_hs_matrilineal target = scope:omegaverse_hs_spouse }
+            }
+        }
+        if = {
+            limit = { primary_spouse ?= scope:omegaverse_hs_old }
+            scope:omegaverse_hs_new = {
+                add_to_variable_list = { name = omegaverse_hs_primary_of target = scope:omegaverse_hs_spouse }
+            }
+        }
+    }
+    if = {
+        limit = { exists = primary_spouse }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_primary value = scope:omegaverse_hs_old.primary_spouse }
+        }
+    }
+    every_concubine = {
+        save_temporary_scope_as = omegaverse_hs_spouse
+        omegaverse_hs_couple_roles_effect = yes
+        scope:omegaverse_hs_new = {
+            add_to_variable_list = { name = omegaverse_hs_concubines target = scope:omegaverse_hs_spouse }
+        }
+    }
+    if = {
+        limit = { is_concubine = yes }
+        concubinist = { omegaverse_hs_couple_roles_effect = yes }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_concubinist value = scope:omegaverse_hs_old.concubinist }
+        }
+    }
+    if = {
+        limit = { exists = betrothed }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_betrothed value = scope:omegaverse_hs_old.betrothed }
+        }
+    }
+}
+
+# husband = sire, wife = bearer, w or w/o kids. so patrilineal
+# n matrilineal stay what they were in vanilla
+# scope: spouse / concubine / concubinist of the old one
+omegaverse_hs_couple_roles_effect = {
+    if = {
+        limit = { sex_opposite_of = scope:omegaverse_hs_old }
+        if = {
+            limit = { is_male = yes }
+            omegaverse_hs_sire_role_effect = yes
+            scope:omegaverse_hs_new = { omegaverse_hs_bearer_role_effect = yes }
+        }
+        else = {
+            omegaverse_hs_bearer_role_effect = yes
+            scope:omegaverse_hs_new = { omegaverse_hs_sire_role_effect = yes }
+        }
+    }
+}
+
+# ==========================================
+# TITLES, COURT + PLAYER
+#
+# the player goes to the copy once it has the titles,
+# before the old one is removed
+# ==========================================
+omegaverse_hs_save_realm_effect = {
+    every_courtier = {
+        save_temporary_scope_as = omegaverse_hs_courtier
+        scope:omegaverse_hs_new = {
+            add_to_variable_list = { name = omegaverse_hs_court target = scope:omegaverse_hs_courtier }
+        }
+    }
+    omegaverse_hs_save_seat_effect = { POSITION = councillor_chancellor }
+    omegaverse_hs_save_seat_effect = { POSITION = councillor_steward }
+    omegaverse_hs_save_seat_effect = { POSITION = councillor_marshal }
+    omegaverse_hs_save_seat_effect = { POSITION = councillor_spymaster }
+    omegaverse_hs_save_law_effect = { LAW = confederate_partition_succession_law }
+    omegaverse_hs_save_law_effect = { LAW = partition_succession_law }
+    omegaverse_hs_save_law_effect = { LAW = high_partition_succession_law }
+    omegaverse_hs_save_law_effect = { LAW = single_heir_succession_law }
+    omegaverse_hs_save_law_effect = { LAW = single_heir_succession_law_youngest }
+    omegaverse_hs_save_law_effect = { LAW = male_only_law }
+    omegaverse_hs_save_law_effect = { LAW = male_preference_law }
+    omegaverse_hs_save_law_effect = { LAW = equal_law }
+    omegaverse_hs_save_law_effect = { LAW = female_preference_law }
+    omegaverse_hs_save_law_effect = { LAW = female_only_law }
+    omegaverse_hs_save_law_effect = { LAW = crown_authority_0 }
+    omegaverse_hs_save_law_effect = { LAW = crown_authority_1 }
+    omegaverse_hs_save_law_effect = { LAW = crown_authority_2 }
+    omegaverse_hs_save_law_effect = { LAW = crown_authority_3 }
+    omegaverse_hs_save_law_effect = { LAW = tribal_authority_0 }
+    omegaverse_hs_save_law_effect = { LAW = tribal_authority_1 }
+    omegaverse_hs_save_law_effect = { LAW = tribal_authority_2 }
+    omegaverse_hs_save_law_effect = { LAW = tribal_authority_3 }
+    if = {
+        limit = { exists = capital_county }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_capital value = scope:omegaverse_hs_old.capital_county }
+        }
+    }
+    if = {
+        limit = { influence > 0 }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_influence value = scope:omegaverse_hs_old.influence }
+        }
+    }
+    if = {
+        limit = { has_legitimacy = yes }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_legitimacy value = scope:omegaverse_hs_old.legitimacy }
+        }
+    }
+    # camps: why they left home, vanilla events need it
+    if = {
+        limit = { exists = var:adventurer_creation_reason }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = adventurer_creation_reason value = scope:omegaverse_hs_old.var:adventurer_creation_reason }
+        }
+    }
+}
+
+# ==========================================
+# LIEGES
+#
+# vassals outside their lieges de jure land often end up
+# under the lieges liege when the titles move, so everyone
+# gets the one from before back (or their copy)
+# ==========================================
+omegaverse_hs_save_liege_effect = {
+    if = {
+        limit = {
+            is_independent_ruler = no
+            exists = liege
+        }
+        liege = { omegaverse_hs_save_parent_effect = { ROLE = liege } }
+        omegaverse_hs_save_parent_effect = { ROLE = vassal }
+        scope:omegaverse_hs_vassal = {
+            set_variable = { name = omegaverse_hs_liege value = scope:omegaverse_hs_liege }
+            add_to_temporary_list = omegaverse_hs_vassals
+        }
+    }
+}
+
+omegaverse_hs_lieges_effect = {
+    create_title_and_vassal_change = {
+        type = appointment
+        save_scope_as = omegaverse_hs_change
+        add_claim_on_loss = no
+    }
+    every_in_list = {
+        list = omegaverse_hs_vassals
+        if = {
+            limit = {
+                is_alive = yes
+                is_ruler = yes
+                exists = var:omegaverse_hs_liege
+                var:omegaverse_hs_liege = {
+                    is_alive = yes
+                    is_ruler = yes
+                }
+                highest_held_title_tier < var:omegaverse_hs_liege.highest_held_title_tier
+                NOT = { liege ?= var:omegaverse_hs_liege }
+            }
+            change_liege = {
+                liege = var:omegaverse_hs_liege
+                change = scope:omegaverse_hs_change
+            }
+        }
+        remove_variable = omegaverse_hs_liege
+    }
+    resolve_title_and_vassal_change = scope:omegaverse_hs_change
+}
+
+# camps, estates n nomad camps belong to the title, so
+# they come along
+omegaverse_hs_titles_effect = {
+    omegaverse_hs_scopes_effect = yes
+    create_title_and_vassal_change = {
+        type = appointment
+        save_scope_as = omegaverse_hs_change
+        add_claim_on_loss = no
+    }
+    # capital baronies come w their county
+    every_held_title = {
+        limit = { is_capital_barony = no }
+        change_title_holder_include_vassals = {
+            holder = scope:omegaverse_hs_new
+            change = scope:omegaverse_hs_change
+            government_base = scope:omegaverse_hs_old
+        }
+    }
+    if = {
+        limit = {
+            is_independent_ruler = no
+            exists = liege
+        }
+        scope:omegaverse_hs_new = {
+            change_liege = {
+                liege = scope:omegaverse_hs_old.liege
+                change = scope:omegaverse_hs_change
+            }
+        }
+    }
+    resolve_title_and_vassal_change = scope:omegaverse_hs_change
+
+    if = {
+        limit = { is_ai = no }
+        set_player_character = scope:omegaverse_hs_new
+    }
+}
+
+omegaverse_hs_realm_effect = {
+    omegaverse_hs_scopes_effect = yes
+    scope:omegaverse_hs_new = {
+        if = {
+            limit = {
+                exists = var:omegaverse_hs_capital
+                var:omegaverse_hs_capital.holder = this
+                NOT = { capital_county ?= var:omegaverse_hs_capital }
+            }
+            set_realm_capital = var:omegaverse_hs_capital
+        }
+        omegaverse_hs_restore_law_effect = { LAW = confederate_partition_succession_law }
+        omegaverse_hs_restore_law_effect = { LAW = partition_succession_law }
+        omegaverse_hs_restore_law_effect = { LAW = high_partition_succession_law }
+        omegaverse_hs_restore_law_effect = { LAW = single_heir_succession_law }
+        omegaverse_hs_restore_law_effect = { LAW = single_heir_succession_law_youngest }
+        omegaverse_hs_restore_law_effect = { LAW = male_only_law }
+        omegaverse_hs_restore_law_effect = { LAW = male_preference_law }
+        omegaverse_hs_restore_law_effect = { LAW = equal_law }
+        omegaverse_hs_restore_law_effect = { LAW = female_preference_law }
+        omegaverse_hs_restore_law_effect = { LAW = female_only_law }
+        omegaverse_hs_restore_law_effect = { LAW = crown_authority_0 }
+        omegaverse_hs_restore_law_effect = { LAW = crown_authority_1 }
+        omegaverse_hs_restore_law_effect = { LAW = crown_authority_2 }
+        omegaverse_hs_restore_law_effect = { LAW = crown_authority_3 }
+        omegaverse_hs_restore_law_effect = { LAW = tribal_authority_0 }
+        omegaverse_hs_restore_law_effect = { LAW = tribal_authority_1 }
+        omegaverse_hs_restore_law_effect = { LAW = tribal_authority_2 }
+        omegaverse_hs_restore_law_effect = { LAW = tribal_authority_3 }
+        every_in_list = {
+            variable = omegaverse_hs_court
+            limit = {
+                # some temporary titles cant move
+                scope:omegaverse_hs_new = { is_ruler = yes }
+                is_alive = yes
+                is_ruler = no
+                NOT = { this = scope:omegaverse_hs_old }
+                NOT = { employer ?= scope:omegaverse_hs_new }
+            }
+            save_temporary_scope_as = omegaverse_hs_courtier
+            scope:omegaverse_hs_new = { add_courtier = scope:omegaverse_hs_courtier }
+        }
+        omegaverse_hs_restore_seat_effect = { POSITION = councillor_chancellor VALID = can_be_chancellor_trigger }
+        omegaverse_hs_restore_seat_effect = { POSITION = councillor_steward VALID = can_be_steward_trigger }
+        omegaverse_hs_restore_seat_effect = { POSITION = councillor_marshal VALID = can_be_marshal_trigger }
+        omegaverse_hs_restore_seat_effect = { POSITION = councillor_spymaster VALID = can_be_spymaster_trigger }
+        if = {
+            limit = { exists = var:omegaverse_hs_influence }
+            change_influence = { value = var:omegaverse_hs_influence subtract = influence }
+            remove_variable = omegaverse_hs_influence
+        }
+        if = {
+            limit = {
+                exists = var:omegaverse_hs_legitimacy
+                has_legitimacy = yes
+            }
+            add_legitimacy = { value = var:omegaverse_hs_legitimacy subtract = legitimacy }
+        }
+        remove_variable = omegaverse_hs_legitimacy
+        clear_variable_list = omegaverse_hs_court
+        remove_variable = omegaverse_hs_capital
+    }
+}
+
+omegaverse_hs_save_law_effect = {
+    if = {
+        limit = { has_realm_law = $LAW$ }
+        scope:omegaverse_hs_new = { add_character_flag = omegaverse_hs_$LAW$ }
+    }
+}
+
+omegaverse_hs_restore_law_effect = {
+    if = {
+        limit = { has_character_flag = omegaverse_hs_$LAW$ }
+        if = {
+            limit = {
+                is_ruler = yes
+                NOT = { has_realm_law = $LAW$ }
+            }
+            add_realm_law_skip_effects = $LAW$
+        }
+        remove_character_flag = omegaverse_hs_$LAW$
+    }
+}
+
+# councillors who are swapped too -> their copy
+omegaverse_hs_save_seat_effect = {
+    if = {
+        limit = { exists = cp:$POSITION$ }
+        cp:$POSITION$ = { omegaverse_hs_save_parent_effect = { ROLE = other } }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = omegaverse_hs_$POSITION$ value = scope:omegaverse_hs_other }
+        }
+    }
+}
+
+omegaverse_hs_restore_seat_effect = {
+    if = {
+        limit = { exists = var:omegaverse_hs_$POSITION$ }
+        save_temporary_scope_as = omegaverse_hs_council
+        if = {
+            limit = {
+                var:omegaverse_hs_$POSITION$ = { omegaverse_hs_seat_trigger = { VALID = $VALID$ } }
+                NOT = { cp:$POSITION$ ?= var:omegaverse_hs_$POSITION$ }
+            }
+            assign_councillor_type = {
+                type = $POSITION$
+                target = var:omegaverse_hs_$POSITION$
+                remove_existing_councillor = yes
+            }
+        }
+        remove_variable = omegaverse_hs_$POSITION$
+    }
+}
+
+# their own seat at someone elses council
+omegaverse_hs_save_own_seat_effect = {
+    if = {
+        limit = { has_council_position = $POSITION$ }
+        scope:omegaverse_hs_new = { add_character_flag = omegaverse_hs_seat_$POSITION$ }
+    }
+}
+
+omegaverse_hs_seats_effect = {
+    omegaverse_hs_scopes_effect = yes
+    omegaverse_hs_seat_effect = { POSITION = councillor_chancellor VALID = can_be_chancellor_trigger }
+    omegaverse_hs_seat_effect = { POSITION = councillor_steward VALID = can_be_steward_trigger }
+    omegaverse_hs_seat_effect = { POSITION = councillor_marshal VALID = can_be_marshal_trigger }
+    omegaverse_hs_seat_effect = { POSITION = councillor_spymaster VALID = can_be_spymaster_trigger }
+    omegaverse_hs_seat_effect = { POSITION = councillor_court_chaplain VALID = can_be_court_chaplain_trigger }
+    omegaverse_hs_house_head_effect = yes
+}
+
+# vassals sit at their lieges council, courtiers at their employers
+# the chaplain flag (vanilla) keeps the game from picking someone else
+omegaverse_hs_seat_effect = {
+    if = {
+        limit = {
+            scope:omegaverse_hs_new = { has_character_flag = omegaverse_hs_seat_$POSITION$ }
+        }
+        scope:omegaverse_hs_new = {
+            remove_character_flag = omegaverse_hs_seat_$POSITION$
+            if = {
+                limit = { exists = employer }
+                employer = { save_temporary_scope_as = omegaverse_hs_council }
+            }
+            else_if = {
+                limit = { exists = liege }
+                liege = { save_temporary_scope_as = omegaverse_hs_council }
+            }
+        }
+        scope:omegaverse_hs_council = {
+            if = {
+                limit = {
+                    scope:omegaverse_hs_new = { omegaverse_hs_seat_trigger = { VALID = $VALID$ } }
+                    NOT = { cp:$POSITION$ ?= scope:omegaverse_hs_new }
+                }
+                add_character_flag = { flag = pam_church_replacing_realm_priest days = 1 }
+                assign_councillor_type = {
+                    type = $POSITION$
+                    target = scope:omegaverse_hs_new
+                    remove_existing_councillor = yes
+                }
+                remove_character_flag = pam_church_replacing_realm_priest
+            }
+        }
+    }
+}
+
+omegaverse_hs_house_head_effect = {
+    if = {
+        limit = {
+            exists = house
+            house.house_head ?= this
+        }
+        house = { set_house_head = scope:omegaverse_hs_new }
+    }
+}
+
+# ==========================================
+# REMOVE THE OLD ONE
+#
+# no spouses n relations left, so nobody mourns
+# ==========================================
+omegaverse_hs_remove_effect = {
+    save_temporary_scope_as = omegaverse_hs_old
+    every_spouse = {
+        divorce = scope:omegaverse_hs_old
+    }
+    if = {
+        limit = { exists = betrothed }
+        break_betrothal = betrothed
+    }
+    omegaverse_hs_end_relation_effect = { RELATION = best_friend }
+    omegaverse_hs_end_relation_effect = { RELATION = soulmate }
+    omegaverse_hs_end_relation_effect = { RELATION = nemesis }
+    omegaverse_hs_end_relation_effect = { RELATION = friend }
+    omegaverse_hs_end_relation_effect = { RELATION = lover }
+    omegaverse_hs_end_relation_effect = { RELATION = rival }
+    omegaverse_hs_end_relation_effect = { RELATION = guardian }
+    omegaverse_hs_end_relation_effect = { RELATION = ward }
+    omegaverse_hs_end_relation_effect = { RELATION = mentor }
+    omegaverse_hs_end_relation_effect = { RELATION = student }
+    if = {
+        limit = { omegaverse_hs_late_trigger = yes }
+        omegaverse_hs_late_end_relations_effect = yes
+    }
+    if = {
+        limit = { exists = father }
+        clear_father = yes
+    }
+    if = {
+        limit = { exists = mother }
+        clear_mother = yes
+    }
+    silent_disappearance_effect = yes
+}
+
+omegaverse_hs_end_relation_effect = {
+    every_relation = {
+        type = $RELATION$
+        save_temporary_scope_as = omegaverse_hs_other
+        scope:omegaverse_hs_old = { remove_relation_$RELATION$ = scope:omegaverse_hs_other }
+    }
+}
+
+# ==========================================
+# WEDDINGS
+#
+# after the setup roll, needs the genders
+# ==========================================
+omegaverse_history_swap_weddings_effect = {
+    every_living_character = {
+        limit = { has_character_flag = omegaverse_hs_copy }
+        save_temporary_scope_as = omegaverse_hs_new
+        if = {
+            limit = { exists = var:omegaverse_hs_primary }
+            var:omegaverse_hs_primary = { omegaverse_hs_wedding_effect = yes }
+        }
+        every_in_list = {
+            variable = omegaverse_hs_spouses
+            omegaverse_hs_wedding_effect = yes
+        }
+        if = {
+            limit = {
+                exists = var:omegaverse_hs_primary
+                is_spouse_of = var:omegaverse_hs_primary
+            }
+            set_primary_spouse = var:omegaverse_hs_primary
+        }
+        every_in_list = {
+            variable = omegaverse_hs_concubines
+            limit = { is_alive = yes }
+            save_temporary_scope_as = omegaverse_hs_spouse
+            scope:omegaverse_hs_new = { make_concubine = scope:omegaverse_hs_spouse }
+        }
+        if = {
+            limit = {
+                var:omegaverse_hs_concubinist ?= { is_alive = yes }
+            }
+            var:omegaverse_hs_concubinist = { make_concubine = scope:omegaverse_hs_new }
+        }
+        if = {
+            limit = {
+                var:omegaverse_hs_betrothed ?= {
+                    is_alive = yes
+                    is_betrothed = no
+                }
+            }
+            create_betrothal = var:omegaverse_hs_betrothed
+            # kids: only their hidden gender
+            # sweep: they have one already, only betas dont fit
+            if = {
+                limit = {
+                    OR = {
+                        omegaverse_hs_late_trigger = no
+                        has_character_flag = omegaverse_destined_beta
+                        has_trait = omegaverse_standard_beta
+                        has_trait = omegaverse_unstable_beta
+                    }
+                }
+                if = {
+                    limit = { is_male = yes }
+                    omegaverse_settings_set_gender_effect = { GENDER = omega SUB = standard }
+                }
+                else = {
+                    omegaverse_settings_set_gender_effect = { GENDER = alpha SUB = standard }
+                }
+            }
+        }
+        clear_variable_list = omegaverse_hs_spouses
+        clear_variable_list = omegaverse_hs_matrilineal
+        clear_variable_list = omegaverse_hs_primary_of
+        clear_variable_list = omegaverse_hs_concubines
+        remove_variable = omegaverse_hs_primary
+        remove_variable = omegaverse_hs_concubinist
+        remove_variable = omegaverse_hs_betrothed
+        remove_variable = omegaverse_hs_old
+        remove_character_flag = omegaverse_hs_copy
+        add_character_flag = omegaverse_from_history
+    }
+}
+
+# scope: spouse
+omegaverse_hs_wedding_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            NOT = { is_spouse_of = scope:omegaverse_hs_new }
+        }
+        save_temporary_scope_as = omegaverse_hs_spouse
+        marry = scope:omegaverse_hs_new
+        if = {
+            limit = {
+                scope:omegaverse_hs_new = {
+                    is_target_in_variable_list = { name = omegaverse_hs_primary_of target = scope:omegaverse_hs_spouse }
+                }
+                is_spouse_of = scope:omegaverse_hs_new
+            }
+            set_primary_spouse = scope:omegaverse_hs_new
+        }
+
+        # same lineality as before
+        if = {
+            limit = {
+                scope:omegaverse_hs_new = {
+                    is_target_in_variable_list = { name = omegaverse_hs_matrilineal target = scope:omegaverse_hs_spouse }
+                }
+            }
+            omegaverse_hs_lineality_effect = { WRONG = no }
+        }
+        else = {
+            omegaverse_hs_lineality_effect = { WRONG = yes }
+        }
+    }
+}
+
+# $WRONG$ = yes: matrilineal would be wrong
+# only the marriage, the kids already have their house
+omegaverse_hs_lineality_effect = {
+    if = {
+        limit = {
+            is_spouse_of = scope:omegaverse_hs_new
+            omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = scope:omegaverse_hs_new }
+            always = $WRONG$
+        }
+        omegaverse_hs_flip_lineality_effect = yes
+    }
+    else_if = {
+        limit = {
+            is_spouse_of = scope:omegaverse_hs_new
+            NOT = { omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = scope:omegaverse_hs_new } }
+            NOT = { always = $WRONG$ }
+        }
+        omegaverse_hs_flip_lineality_effect = yes
+    }
+}
+
+omegaverse_hs_flip_lineality_effect = {
+    if = {
+        limit = { is_male = yes }
+        if = {
+            limit = { omegaverse_husbands_matrilineal_trigger = { CHARACTER = scope:omegaverse_hs_new } }
+            omegaverse_remove_husbands_matrilineal_effect = { CHARACTER = scope:omegaverse_hs_new }
+        }
+        else = {
+            omegaverse_set_husbands_matrilineal_effect = { CHARACTER = scope:omegaverse_hs_new }
+        }
+    }
+    else = {
+        add_to_variable_list = { name = omegaverse_lineality_swapped target = scope:omegaverse_hs_new }
+        scope:omegaverse_hs_new = {
+            add_to_variable_list = { name = omegaverse_lineality_swapped target = scope:omegaverse_hs_spouse }
+        }
+    }
+}
+
+# ==========================================
+# KID
+#
+# scope: kid, $SLOT$ = parent w the vanilla slot
+# same data as our own same sex births
+# ==========================================
+omegaverse_start_swapped_kid_effect = {
+    omegaverse_start_swapped_single_kid_effect = { BEARER = $BEARER$ SLOT = $SLOT$ }
+    if = {
+        limit = { is_alive = yes }
+        save_temporary_scope_as = omegaverse_swapped_kid
+        set_variable = { name = omegaverse_sire value = $SIRE$ }
+        add_to_variable_list = { name = omegaverse_parents target = $SIRE$ }
+        $SIRE$ = {
+            omegaverse_add_child_to_list_effect = { CHILD = scope:omegaverse_swapped_kid }
+        }
+    }
+}
+
+# no known father
+omegaverse_start_swapped_single_kid_effect = {
+    if = {
+        limit = { is_alive = yes }
+        save_temporary_scope_as = omegaverse_swapped_kid
+        clear_variable_list = omegaverse_parents
+        set_variable = { name = omegaverse_bearer value = $BEARER$ }
+        set_variable = { name = omegaverse_slot_parent value = $SLOT$ }
+        add_to_variable_list = { name = omegaverse_parents target = $BEARER$ }
+        $BEARER$ = {
+            omegaverse_add_child_to_list_effect = { CHILD = scope:omegaverse_swapped_kid }
+        }
+    }
+}
+
+# no known mother
+omegaverse_start_swapped_single_sire_kid_effect = {
+    if = {
+        limit = { is_alive = yes }
+        save_temporary_scope_as = omegaverse_swapped_kid
+        clear_variable_list = omegaverse_parents
+        set_variable = { name = omegaverse_sire value = $SIRE$ }
+        set_variable = { name = omegaverse_slot_parent value = $SLOT$ }
+        add_to_variable_list = { name = omegaverse_parents target = $SIRE$ }
+        $SIRE$ = {
+            omegaverse_add_child_to_list_effect = { CHILD = scope:omegaverse_swapped_kid }
+        }
+    }
+}
+
+# ==========================================
+# PARENTS
+#
+# scope: parent
+# setup would roll them by sex n vanilla kids
+# bearer = always omega, two men need one
+# sire = plain father odds, even w/o the slot
+# ==========================================
+omegaverse_start_swapped_bearer_effect = {
+    if = {
+        limit = { omegaverse_start_swapped_unrolled_trigger = yes }
+        add_character_flag = omegaverse_destined_omega
+        omegaverse_start_swapped_reveal_effect = yes
+    }
+}
+
+omegaverse_start_swapped_sire_effect = {
+    if = {
+        limit = { omegaverse_start_swapped_unrolled_trigger = yes }
+        omegaverse_roll_abo_effect = {
+            PREF = yes
+            ALPHA = omegaverse_chance_start_father_alpha
+            BETA = omegaverse_chance_start_father_beta
+            OMEGA = 0
+        }
+        omegaverse_start_swapped_reveal_effect = yes
+    }
+}
+
+# father who is a woman now
+omegaverse_start_swapped_alpha_effect = {
+    if = {
+        limit = { omegaverse_start_swapped_unrolled_trigger = yes }
+        add_character_flag = omegaverse_destined_alpha
+        omegaverse_start_swapped_reveal_effect = yes
+    }
+}
+
+# mother who stays a woman
+omegaverse_start_swapped_mother_effect = {
+    if = {
+        limit = { omegaverse_start_swapped_unrolled_trigger = yes }
+        omegaverse_roll_abo_effect = {
+            PREF = yes
+            ALPHA = 0
+            BETA = omegaverse_chance_start_mother_beta
+            OMEGA = omegaverse_chance_start_mother_omega
+        }
+        omegaverse_start_swapped_reveal_effect = yes
+    }
+}
+
+omegaverse_start_swapped_reveal_effect = {
+    omegaverse_roll_sub_effect = {
+        PREF = yes
+        DOMINANT = omegaverse_chance_basesub_dominant
+        STANDARD = omegaverse_chance_basesub_standard
+        RECESSIVE = omegaverse_chance_basesub_recessive
+    }
+    omegaverse_reveal_secondary_gender = yes
+}

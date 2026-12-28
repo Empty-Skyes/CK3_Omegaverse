@@ -7,6 +7,8 @@
 # 0001 - manifestation processor
 # 0002 - child manifestation event
 # 0003 - parent manifestation event
+# 0004 - childless betrothal, keep or break
+# 0005 - childless betrothal broken, letter
 #
 # HINTS
 # 4000 - hint processor
@@ -77,6 +79,8 @@ omegaverse_manifestation.0001 = {
                 }
             }
         }
+
+        omegaverse_check_childless_betrothal_effect = yes
     }
 }
 
@@ -124,6 +128,129 @@ omegaverse_manifestation.0003 = {
 }
 
 # ==========================================
+# CHILDLESS BETROTHAL
+#
+# root = player who decides for scope:omegaverse_betrothal_ours
+# scope:omegaverse_betrothal_theirs = the other one
+# pairs who can have kids get omegaverse_settings.4001 instead
+# ==========================================
+omegaverse_manifestation.0004 = {
+    type = character_event
+
+    title = omegaverse_manifestation.0004.t
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_betrothal_ours = root }
+                desc = omegaverse_manifestation.0004.d_self
+            }
+            desc = omegaverse_manifestation.0004.d
+        }
+    }
+
+    theme = marriage
+
+    left_portrait = {
+        character = scope:omegaverse_betrothal_ours
+    }
+    right_portrait = {
+        character = scope:omegaverse_betrothal_theirs
+    }
+
+    trigger = {
+        scope:omegaverse_betrothal_ours = {
+            is_alive = yes
+            betrothed ?= scope:omegaverse_betrothal_theirs
+            omegaverse_is_childless_betrothal_trigger = { PARTNER = scope:omegaverse_betrothal_theirs }
+        }
+    }
+
+    on_trigger_fail = {
+        scope:omegaverse_betrothal_ours = { omegaverse_release_betrothal_hold_effect = yes }
+    }
+
+    immediate = {
+        omegaverse_break_betrothal_scopes_effect = yes
+    }
+
+    option = {
+        name = omegaverse_manifestation.0004.a
+        hidden_effect = {
+            scope:omegaverse_betrothal_ours = { omegaverse_release_betrothal_hold_effect = yes }
+        }
+    }
+
+    # the vanilla interaction does it, we only show the costs
+    option = {
+        name = omegaverse_manifestation.0004.b
+        trigger = {
+            scope:omegaverse_betrothal_theirs = { NOT = { has_strong_hook = root } }
+        }
+        show_as_unavailable = { always = yes }
+        show_as_tooltip = {
+            scope:rejecting_betrothed = { break_betrothal = scope:rejected_betrothed }
+            omegaverse_childless_break_costs_effect = yes
+        }
+        hidden_effect = {
+            if = {
+                limit = {
+                    scope:omegaverse_betrothal_ours = { betrothed ?= scope:omegaverse_betrothal_theirs }
+                }
+                run_interaction = {
+                    interaction = break_betrothal_interaction
+                    actor = root
+                    recipient = scope:omegaverse_betrothal_theirs
+                    secondary_actor = scope:omegaverse_betrothal_ours
+                    execute_threshold = accept
+                }
+            }
+            scope:omegaverse_betrothal_ours = { omegaverse_release_betrothal_hold_effect = yes }
+        }
+    }
+}
+
+# ==========================================
+# CHILDLESS BETROTHAL BROKEN (letter)
+#
+# root = who arranged it for the other side
+# our version of marriage_interaction.0001, already
+# broken when it arrives, scopes from the interaction
+# ==========================================
+omegaverse_manifestation.0005 = {
+    type = letter_event
+    opening = {
+        desc = char_interaction.0020.opening
+    }
+    desc = {
+        desc = marriage_interaction.0001.desc.start
+        first_valid = {
+            triggered_desc = {
+                trigger = {
+                    scope:actor = scope:rejecting_betrothed
+                    this = scope:rejected_betrothed
+                }
+                desc = marriage_interaction.0001.desc.betrothedtobetrothed
+            }
+            triggered_desc = {
+                trigger = { scope:actor = scope:rejecting_betrothed }
+                desc = marriage_interaction.0001.desc.betrothedtoliege
+            }
+            triggered_desc = {
+                trigger = { this = scope:rejected_betrothed }
+                desc = marriage_interaction.0001.desc.liegetobetrothed
+            }
+            desc = marriage_interaction.0001.desc.liegetoliege
+        }
+        desc = omegaverse_manifestation.0005.d_end
+    }
+    sender = scope:actor
+
+    option = {
+        name = omegaverse_manifestation.0005.a
+    }
+}
+
+# ==========================================
 # HINT PROCESSOR
 # ==========================================
 omegaverse_manifestation.4000 = {
@@ -142,7 +269,6 @@ omegaverse_manifestation.4000 = {
         save_scope_as = omegaverse_child
         save_scope_as = child
 
-        # vanilla parents as fallback for parent events
         omegaverse_ensure_parents_list_effect = yes
 
         omegaverse_ensure_valid_destiny = yes

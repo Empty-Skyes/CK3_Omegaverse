@@ -90,7 +90,9 @@ omegaverse_has_valid_birth_sire_trigger = {
 # scope: char, CHARACTER = other char
 # vanilla family + omegaverse lists
 # close = parents, kids, siblings
-# extended = + grandparents/grandkids n
+# close or grandparent = + grandparents/grandkids,
+#   same as vanillas close family
+# extended = all that +
 #   vanillas extended family (uncles etc)
 # ==========================================
 omegaverse_is_close_family_of_trigger = {
@@ -102,15 +104,180 @@ omegaverse_is_close_family_of_trigger = {
     }
 }
 
-omegaverse_is_close_or_extended_family_of_trigger = {
+omegaverse_is_close_family_or_grandparent_of_trigger = {
     save_temporary_scope_as = omegaverse_family_check
     OR = {
         omegaverse_is_close_family_of_trigger = { CHARACTER = $CHARACTER$ }
-        is_close_or_extended_family_of = $CHARACTER$
         is_target_in_variable_list = { name = omegaverse_grandparents target = $CHARACTER$ }
         $CHARACTER$ = {
             is_alive = yes
             is_target_in_variable_list = { name = omegaverse_grandparents target = scope:omegaverse_family_check }
+        }
+    }
+}
+
+omegaverse_is_close_or_extended_family_of_trigger = {
+    OR = {
+        omegaverse_is_close_family_or_grandparent_of_trigger = { CHARACTER = $CHARACTER$ }
+        is_close_or_extended_family_of = $CHARACTER$
+    }
+}
+
+# ==========================================
+# MATES IN THE FAMILY
+#
+# scope: char, CHARACTER = other char
+# only if both faiths (n their lieges) allow it
+# vanilla doesnt know omegaverse parents,
+# so close family checks the doctrine itself
+# ==========================================
+omegaverse_faith_forbids_family_trigger = {
+    OR = {
+        relation_with_character_is_incestuous_in_my_or_lieges_rite_trigger = { CHARACTER = $CHARACTER$ }
+        AND = {
+            omegaverse_is_close_family_or_grandparent_of_trigger = { CHARACTER = $CHARACTER$ }
+            OR = {
+                rite = { NOT = { rite_has_parameter = consanguinity_unrestricted_incest } }
+                liege ?= { rite = { NOT = { rite_has_parameter = consanguinity_unrestricted_incest } } }
+            }
+        }
+    }
+}
+
+# claim as mate, close family only
+omegaverse_is_mate_blocked_family_trigger = {
+    save_temporary_scope_as = omegaverse_blocked_check
+    omegaverse_is_close_family_or_grandparent_of_trigger = { CHARACTER = $CHARACTER$ }
+    OR = {
+        omegaverse_faith_forbids_family_trigger = { CHARACTER = $CHARACTER$ }
+        $CHARACTER$ = { omegaverse_faith_forbids_family_trigger = { CHARACTER = scope:omegaverse_blocked_check } }
+    }
+}
+
+# fated mates, extended family too
+omegaverse_is_fated_blocked_family_trigger = {
+    save_temporary_scope_as = omegaverse_blocked_check
+    omegaverse_is_close_or_extended_family_of_trigger = { CHARACTER = $CHARACTER$ }
+    OR = {
+        omegaverse_faith_forbids_family_trigger = { CHARACTER = $CHARACTER$ }
+        $CHARACTER$ = { omegaverse_faith_forbids_family_trigger = { CHARACTER = scope:omegaverse_blocked_check } }
+    }
+}
+
+# ==========================================
+# SPOUSE + CONCUBINE PREGNANCIES
+#
+# scope: bearer, $SIRE$ = sire of the pregnancy
+#   (or the presumed parent of a secret bastard)
+# flags n var:omegaverse_family_partner are set at
+# conception, so nothing changes if they divorced, the
+# concubine got set aside or one died before the birth
+# flags only count for that partner
+# ==========================================
+
+# married to the sire
+omegaverse_sire_is_spouse_trigger = {
+    OR = {
+        is_spouse_of = $SIRE$
+        AND = {
+            var:omegaverse_family_partner ?= $SIRE$
+            has_character_flag = omegaverse_conceived_in_marriage
+        }
+    }
+}
+
+# still married -> that marriage, else how it was at conception
+# (the bearer could have a new spouse by now)
+omegaverse_marriage_w_sire_is_matrilineal_trigger = {
+    OR = {
+        AND = {
+            is_spouse_of = $SIRE$
+            omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = $SIRE$ }
+        }
+        AND = {
+            NOT = { is_spouse_of = $SIRE$ }
+            var:omegaverse_family_partner ?= $SIRE$
+            has_character_flag = omegaverse_conceived_matrilineal
+        }
+    }
+}
+
+# bearer is the concubine of the sire
+omegaverse_bearer_is_concubine_trigger = {
+    OR = {
+        is_concubine_of = $SIRE$
+        AND = {
+            var:omegaverse_family_partner ?= $SIRE$
+            NOT = { is_spouse_of = $SIRE$ }
+            has_character_flag = omegaverse_conceived_as_concubine
+        }
+    }
+}
+
+# sire is the concubine of the bearer
+omegaverse_sire_is_concubine_trigger = {
+    OR = {
+        any_concubine = { this = $SIRE$ }
+        AND = {
+            var:omegaverse_family_partner ?= $SIRE$
+            NOT = { is_spouse_of = $SIRE$ }
+            has_character_flag = omegaverse_conceived_by_concubine
+        }
+    }
+}
+
+# sire is spouse, concubine or holds the bearer
+omegaverse_sire_is_consort_trigger = {
+    OR = {
+        is_consort_of = $SIRE$
+        var:omegaverse_family_partner ?= $SIRE$
+    }
+}
+
+# any spouse/concubine/holder, or had one at conception
+omegaverse_has_consort_trigger = {
+    OR = {
+        any_consort = { is_alive = yes }
+        exists = var:omegaverse_family_partner
+    }
+}
+
+# any of them could be the sire by body
+omegaverse_has_presumed_partner_trigger = {
+    OR = {
+        exists = var:omegaverse_family_partner
+        any_consort = { omegaverse_could_be_sire_trigger = yes }
+    }
+}
+
+# ==========================================
+# SLOTLESS PARENT CLAIM OK
+#
+# scope: kid, $PARENT$ = parent w/o vanilla slot
+# like vanilla eligible children: no bastards,
+# gender law of the parent decides
+# ==========================================
+omegaverse_slotless_claim_ok_trigger = {
+    is_alive = yes
+    # list, not the sire/bearer vars: own pregnancy overwrites those
+    is_target_in_variable_list = { name = omegaverse_parents target = $PARENT$ }
+    NOT = { has_trait = bastard }
+    NOT = { father ?= $PARENT$ }
+    NOT = { mother ?= $PARENT$ }
+    OR = {
+        NOT = { has_character_flag = omegaverse_secret_bastard }
+        has_character_flag = omegaverse_heritage_revealed
+        var:omegaverse_presumed_parent ?= $PARENT$
+    }
+    $PARENT$ = { is_alive = yes }
+    NOR = {
+        AND = {
+            is_female = yes
+            $PARENT$ = { has_realm_law = male_only_law }
+        }
+        AND = {
+            is_male = yes
+            $PARENT$ = { has_realm_law = female_only_law }
         }
     }
 }

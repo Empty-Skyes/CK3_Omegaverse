@@ -1,13 +1,10 @@
 ﻿# ==========================================
 # PREGNANCY SUPPRESSION
 #
-# was fertility -10 (omegaverse_pregnancy_suppression)
-# but the engine hides 0 fertility chars from the
-# marriage/concubine lists n vanilla ai reads it as
-# infertile -> modifier gone, fertility stays vanilla
-# wrong vanilla pregnancies end at reveal instead
-# (omegaverse_vanilla_pregnancy_guard)
-# here: old modifier off + end a pregnancy the body cant carry
+# takes off the old fertility modifier (old saves)
+# n ends a pregnancy the body cant carry
+# fertility stays vanilla, at 0 the engine hides them
+# from the marriage lists
 # ==========================================
 omegaverse_update_pregnancy_suppression = {
     remove_character_modifier = omegaverse_pregnancy_suppression
@@ -240,6 +237,276 @@ omegaverse_calculate_pregnancy_chance = {
 }
 
 # ==========================================
+# CONCEIVE
+#
+# scope: bearer, needs scope:omegaverse_conception_bearer
+# n scope:omegaverse_conception_sire
+# caller sets var:omegaverse_conception_date
+# ==========================================
+omegaverse_conceive_effect = {
+    # cleaning old child scope bc cleaning afterwards is ass
+    if = {
+        limit = {
+            has_variable = omegaverse_child
+        }
+
+        remove_variable = omegaverse_child
+    }
+
+    remove_character_flag = omegaverse_unborn_male
+    remove_character_flag = omegaverse_unborn_female
+
+    add_character_flag = omegaverse_pregnancy_pending
+
+    # other partners from this window dont count anymore
+    omegaverse_mark_sex_memories_checked_effect = yes
+
+    set_variable = {
+        name = omegaverse_bearer
+        value = scope:omegaverse_conception_bearer
+    }
+
+    remove_character_flag = omegaverse_conceived_as_concubine
+    remove_character_flag = omegaverse_conceived_by_concubine
+    remove_character_flag = omegaverse_conceived_in_marriage
+    remove_character_flag = omegaverse_conceived_matrilineal
+    remove_variable = omegaverse_family_partner
+
+    # who counts as the other parent, stays even if they die first
+    # (like vanillas pregnancy_assumed_father)
+    if = {
+        limit = { omegaverse_sire_is_consort_trigger = { SIRE = scope:omegaverse_conception_sire } }
+        set_variable = { name = omegaverse_family_partner value = scope:omegaverse_conception_sire }
+    }
+    else_if = {
+        limit = { omegaverse_has_presumed_partner_trigger = yes }
+        omegaverse_save_presumed_partner_effect = { SCOPE = omegaverse_conceived_partner }
+        set_variable = { name = omegaverse_family_partner value = scope:omegaverse_conceived_partner }
+    }
+    if = {
+        limit = { exists = var:omegaverse_family_partner }
+        var:omegaverse_family_partner = { save_scope_as = omegaverse_conceived_partner }
+        if = {
+            limit = { is_spouse_of = scope:omegaverse_conceived_partner }
+            add_character_flag = omegaverse_conceived_in_marriage
+            if = {
+                limit = { omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = scope:omegaverse_conceived_partner } }
+                add_character_flag = omegaverse_conceived_matrilineal
+            }
+        }
+        else_if = {
+            limit = { is_concubine_of = scope:omegaverse_conceived_partner }
+            add_character_flag = omegaverse_conceived_as_concubine
+        }
+        else_if = {
+            limit = { any_concubine = { this = scope:omegaverse_conceived_partner } }
+            add_character_flag = omegaverse_conceived_by_concubine
+        }
+    }
+
+    set_variable = {
+        name = omegaverse_sire
+        value = scope:omegaverse_conception_sire
+    }
+
+    add_character_flag = {
+        flag = omegaverse_pregnancy_too_early
+        days = 200
+    }
+
+    random_list = {
+        50 = {
+            trigger = { omegaverse_only_males_trigger = no }
+            add_character_flag = omegaverse_unborn_female
+        }
+        50 = {
+            trigger = { omegaverse_only_females_trigger = no }
+            add_character_flag = omegaverse_unborn_male
+        }
+    }
+
+    random_list = {
+        200 = {
+            # all goes smoothly
+            modifier = {
+                health <= fine_health
+                add = -10
+            }
+
+            modifier = {
+                health <= poor_health
+                add = -15
+            }
+
+            modifier = {
+                add = 5
+                any_child = {
+                    even_if_dead = yes
+                    count >= 2
+                }
+            }
+
+            modifier = {
+                add = 5
+                any_child = {
+                    even_if_dead = yes
+                    count >= 4
+                }
+            }
+
+            modifier = {
+                factor = 2
+                faith = {
+                    has_doctrine_parameter = safer_childbirths_active
+                }
+            }
+
+            modifier = {
+                factor = 1.5
+                has_dynasty = yes
+                dynasty = {
+                    has_dynasty_perk = kin_legacy_3
+                }
+            }
+
+            add_character_flag = {
+                flag = omegaverse_pregnancy_will_go_smoothly
+                days = 270
+            }
+        }
+        10 = {
+            # ends prematurely
+            trigger_event = {
+                id = omegaverse_pregnancy.2101
+                days = { 100 150 }
+            }
+        }
+        3 = {
+            # child dies
+            trigger_event = {
+                id = omegaverse_birth.3001
+                days = { 180 200 }
+            }
+        }
+        2 = {
+            # bearer dies
+            modifier = {
+                add = -2
+                is_ai = no
+            }
+
+            add_character_flag = {
+                flag = omegaverse_bearer_will_die
+                days = 270
+            }
+        }
+        2 = {
+            # bearer and child die
+            modifier = {
+                add = -2
+                is_ai = no
+            }
+
+            trigger_event = {
+                id = omegaverse_birth.3021
+                days = { 180 200 }
+            }
+        }
+        10 = {
+            # child sickly
+            modifier = {
+                factor = 0.5
+                faith = {
+                    has_doctrine_parameter = healthier_children_active
+                }
+            }
+
+            add_character_flag = {
+                flag = omegaverse_child_will_become_sickly
+                days = 270
+            }
+        }
+        5 = {
+            # bearer ill
+            modifier = {
+                add = -4
+                is_ai = no
+            }
+
+            add_character_flag = {
+                flag = omegaverse_bearer_will_become_ill
+                days = 270
+            }
+        }
+    }
+
+    trigger_event = {
+        id = omegaverse_pregnancy.0012
+        days = { 35 50 }
+    }
+
+    trigger_event = {
+        id = omegaverse_birth.2001
+        days = { 240 270 }
+    }
+}
+
+# ==========================================
+# MONTHLY CONCEPTION
+#
+# scope: possible bearer
+# vanilla rolls every couple each month, but only
+# male sire + female bearer -> same roll for the rest
+# lovers still need sex (had_sex memory)
+# ==========================================
+omegaverse_monthly_conception_effect = {
+    save_scope_as = omegaverse_conception_bearer
+
+    every_consort = {
+        limit = {
+            omegaverse_can_sire_trigger = yes
+            fertility > 0
+        }
+        save_scope_as = omegaverse_conception_sire
+
+        scope:omegaverse_conception_bearer = {
+            if = {
+                limit = {
+                    # a consort before this one can hit first
+                    NOT = { has_character_flag = omegaverse_pregnancy_pending }
+                    omegaverse_needs_custom_pregnancy_trigger = yes
+                    omegaverse_couple_living_children < omegaverse_couple_child_limit
+                }
+                random = {
+                    chance = omegaverse_monthly_conception_chance
+
+                    omegaverse_conceive_effect = yes
+                    set_variable = {
+                        name = omegaverse_conception_date
+                        value = current_date
+                    }
+                }
+            }
+        }
+    }
+
+    clear_saved_scope = omegaverse_conception_bearer
+    clear_saved_scope = omegaverse_conception_sire
+}
+
+# scope: char, sex memories + monthly roll in one
+omegaverse_check_conception_effect = {
+    if = {
+        limit = { omegaverse_has_unchecked_sex_memory_trigger = yes }
+        trigger_event = omegaverse_pregnancy.0010
+    }
+    if = {
+        limit = { omegaverse_can_roll_monthly_conception_trigger = yes }
+        omegaverse_monthly_conception_effect = yes
+    }
+}
+
+# ==========================================
 # PREGNANCY CLEAN UP
 # ==========================================
 omegaverse_clear_pregnancy = {
@@ -254,6 +521,11 @@ omegaverse_clear_pregnancy = {
 
     remove_variable = omegaverse_conception_date
     remove_character_flag = omegaverse_bastard_known
+    remove_character_flag = omegaverse_conceived_as_concubine
+    remove_character_flag = omegaverse_conceived_by_concubine
+    remove_character_flag = omegaverse_conceived_in_marriage
+    remove_character_flag = omegaverse_conceived_matrilineal
+    remove_variable = omegaverse_family_partner
 
     # sex during the pregnancy doesnt count after
     omegaverse_mark_sex_memories_checked_effect = yes
@@ -336,8 +608,6 @@ omegaverse_setup_newborn_effect = {
             }
         }
 
-        # vanilla slots come after the adultery check
-        # (omegaverse_set_newborn_slots_effect)
 
         clear_variable_list = omegaverse_parents
 
@@ -365,6 +635,12 @@ omegaverse_setup_newborn_effect = {
     set_variable = {
         name = omegaverse_child
         value = scope:child
+    }
+
+    # vanilla CHILD_BIRTH_TO_PREGNANCY_WAIT, 3 months
+    add_character_flag = {
+        flag = omegaverse_recent_birth
+        days = 90
     }
 
     # give parents access to child
@@ -474,7 +750,6 @@ omegaverse_roll_twins_effect = {
                     culture = root.culture
                     location = root.location
                     save_scope_as = child
-                    # no generated dynasty, house is set after
                     dynasty = none
                 }
             }
@@ -487,7 +762,6 @@ omegaverse_roll_twins_effect = {
                     culture = root.culture
                     location = root.location
                     save_scope_as = child
-                    # no generated dynasty, house is set after
                     dynasty = none
                 }
             }
@@ -495,6 +769,7 @@ omegaverse_roll_twins_effect = {
             987 = {
                 random_list = {
                     50 = {
+                        trigger = { omegaverse_only_males_trigger = no }
                         create_character = {
                             age = 0
                             gender = female
@@ -502,11 +777,11 @@ omegaverse_roll_twins_effect = {
                             culture = root.culture
                             location = root.location
                             save_scope_as = child
-                            # no generated dynasty, house is set after
                             dynasty = none
                         }
                     }
                     50 = {
+                        trigger = { omegaverse_only_females_trigger = no }
                         create_character = {
                             age = 0
                             gender = male
@@ -514,7 +789,6 @@ omegaverse_roll_twins_effect = {
                             culture = root.culture
                             location = root.location
                             save_scope_as = child
-                            # no generated dynasty, house is set after
                             dynasty = none
                         }
                     }
@@ -553,8 +827,8 @@ omegaverse_roll_twins_effect = {
 # ==========================================
 # TELL SPOUSE
 #
-# scope: bearer, married to someone who
-# isnt the sire, needs scope:real_father
+# scope: bearer, spouse/concubine/holder isnt
+# the sire, needs scope:real_father
 # $CONFESSED$ yes/no
 # ==========================================
 omegaverse_pregnancy_tell_spouse_effect = {
@@ -568,8 +842,16 @@ omegaverse_pregnancy_tell_spouse_effect = {
         limit = { scope:omegaverse_confessed = yes }
         add_character_flag = omegaverse_bastard_known
     }
-    every_spouse = {
-        limit = { NOT = { this = scope:real_father } }
+    every_consort = {
+        limit = {
+            NOT = { this = scope:real_father }
+            # not confessed -> consorts who cant sire just think its from the one who can
+            OR = {
+                scope:omegaverse_confessed = yes
+                omegaverse_could_be_sire_trigger = yes
+                scope:omegaverse_bearer = { omegaverse_has_presumed_partner_trigger = no }
+            }
+        }
         trigger_event = {
             id = omegaverse_pregnancy.1003
             days = { 1 3 }

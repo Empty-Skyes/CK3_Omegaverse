@@ -209,7 +209,10 @@ omegaverse_mate.0004 = {
             limit = { has_relation_omegaverse_fated_mate = scope:target }
             random_relation = {
                 type = omegaverse_mate
-                limit = { NOT = { this = scope:target } }
+                limit = {
+                    is_alive = yes
+                    NOT = { this = scope:target }
+                }
                 save_scope_as = omegaverse_claim_old_mate
             }
         }

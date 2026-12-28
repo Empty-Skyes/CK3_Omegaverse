@@ -1,5 +1,8 @@
 ﻿# ==========================================
 # INIT SETUP
+#
+# start odds by family x preset, 0 = not possible
+# recommended preset = the plain start odds
 # ==========================================
 omegaverse_initial_setup = {
     every_living_character = {
@@ -22,16 +25,14 @@ omegaverse_initial_setup = {
             }
             
             omegaverse_roll_abo_effect = {
-                # game start: base only, user cant have set anything yet
-                PREF = no
+                PREF = yes
                 ALPHA = 0
                 BETA = omegaverse_chance_start_pregnant_beta
                 OMEGA = omegaverse_chance_start_pregnant_omega
             }
 
-            # game start: base only
             omegaverse_roll_sub_effect = {
-                PREF = no
+                PREF = yes
                 DOMINANT = omegaverse_chance_basesub_dominant
                 STANDARD = omegaverse_chance_basesub_standard
                 RECESSIVE = omegaverse_chance_basesub_recessive
@@ -53,16 +54,14 @@ omegaverse_initial_setup = {
                 }
 
                 omegaverse_roll_abo_effect = {
-                    # game start: base only, user cant have set anything yet
-                    PREF = no
+                    PREF = yes
                     ALPHA = omegaverse_chance_start_father_alpha
                     BETA = omegaverse_chance_start_father_beta
                     OMEGA = 0
                 }
 
-                # game start: base only
                 omegaverse_roll_sub_effect = {
-                    PREF = no
+                    PREF = yes
                     DOMINANT = omegaverse_chance_basesub_dominant
                     STANDARD = omegaverse_chance_basesub_standard
                     RECESSIVE = omegaverse_chance_basesub_recessive
@@ -75,16 +74,14 @@ omegaverse_initial_setup = {
                 }
 
                 omegaverse_roll_abo_effect = {
-                    # game start: base only, user cant have set anything yet
-                    PREF = no
+                    PREF = yes
                     ALPHA = 0
                     BETA = omegaverse_chance_start_mother_beta
                     OMEGA = omegaverse_chance_start_mother_omega
                 }
 
-                # game start: base only
                 omegaverse_roll_sub_effect = {
-                    PREF = no
+                    PREF = yes
                     DOMINANT = omegaverse_chance_basesub_dominant
                     STANDARD = omegaverse_chance_basesub_standard
                     RECESSIVE = omegaverse_chance_basesub_recessive
@@ -95,16 +92,14 @@ omegaverse_initial_setup = {
         # childless adult - any
         else = {
             omegaverse_roll_abo_effect = {
-                # game start: base only, user cant have set anything yet
-                PREF = no
+                PREF = yes
                 ALPHA = omegaverse_chance_start_childless_alpha
                 BETA = omegaverse_chance_start_childless_beta
                 OMEGA = omegaverse_chance_start_childless_omega
             }
 
-            # game start: base only
             omegaverse_roll_sub_effect = {
-                PREF = no
+                PREF = yes
                 DOMINANT = omegaverse_chance_basesub_dominant
                 STANDARD = omegaverse_chance_basesub_standard
                 RECESSIVE = omegaverse_chance_basesub_recessive
@@ -129,9 +124,11 @@ omegaverse_initial_setup = {
         if = {
             limit = {
                 exists = father
+                # swapped family -> already has the right ones
+                NOT = { exists = var:omegaverse_slot_parent }
             }
 
-            # var, determine_abo reads vars (scope did nothing)
+            # determine_abo reads vars, not scopes
             set_variable = {
                 name = omegaverse_sire
                 value = father
@@ -141,9 +138,9 @@ omegaverse_initial_setup = {
         if = {
             limit = {
                 exists = mother
+                NOT = { exists = var:omegaverse_slot_parent }
             }
 
-            # var, determine_abo reads vars (scope did nothing)
             set_variable = {
                 name = omegaverse_bearer
                 value = mother
@@ -158,12 +155,49 @@ omegaverse_initial_setup = {
 }
 
 # ==========================================
+# PRESETS FROM THE GAME RULES
+#
+# recommended = nothing set
+# already picked in the settings -> that stays
+# ==========================================
+omegaverse_apply_preset_rules_effect = {
+    if = {
+        limit = { NOT = { has_global_variable = omegaverse_setting_preset } }
+        if = {
+            limit = { has_game_rule = omegaverse_gender_preset_alpha_omega }
+            omegaverse_debug_set_preset_effect = { PRESET = 1 }
+        }
+        else_if = {
+            limit = { has_game_rule = omegaverse_gender_preset_even }
+            omegaverse_debug_set_preset_effect = { PRESET = 2 }
+        }
+    }
+    if = {
+        limit = { NOT = { has_global_variable = omegaverse_setting_sub_preset } }
+        if = {
+            limit = { has_game_rule = omegaverse_subtype_preset_dominant_recessive }
+            omegaverse_debug_set_sub_preset_effect = { PRESET = 1 }
+        }
+        else_if = {
+            limit = { has_game_rule = omegaverse_subtype_preset_even }
+            omegaverse_debug_set_sub_preset_effect = { PRESET = 2 }
+        }
+    }
+}
+
+# ==========================================
 # INITIALIZE SAVE
 # ==========================================
 omegaverse_initialize_save = {
     if = {
         limit = {
             omegaverse_requires_migration_trigger = yes
+        }
+
+        # first setup only, later the settings menu decides
+        if = {
+            limit = { NOT = { has_global_variable = omegaverse_save_version } }
+            omegaverse_apply_preset_rules_effect = yes
         }
 
         omegaverse_initial_setup = yes
@@ -220,10 +254,18 @@ omegaverse_initialize_save = {
         # cycle chains started in the lobby carried the whole
         # game start scope (huge saves), restart them clean (save version 4)
         # old queued events fail the generation check n drop out
-        every_living_character = {
-            limit = { has_character_flag = omegaverse_cycle_chain_active }
-            omegaverse_reset_cycle = yes
-            omegaverse_schedule_cycle = yes
+        if = {
+            limit = {
+                OR = {
+                    NOT = { has_global_variable = omegaverse_save_version }
+                    global_var:omegaverse_save_version < 4
+                }
+            }
+            every_living_character = {
+                limit = { has_character_flag = omegaverse_cycle_chain_active }
+                omegaverse_reset_cycle = yes
+                omegaverse_schedule_cycle = yes
+            }
         }
 
         # same sex married kids -> house parent slot (save version 3)

@@ -5,7 +5,8 @@
 #
 # root = player, scope:omegaverse_settings_target
 # 1001 gender of the target
-# 2001 gender chances, 3001 subtype chances
+# 2000 chances -> 2001 gender, 3001 subtype
+# 6001 how it works (info pages)
 # advanced -> omegaverse_debug.9000 (for everyone)
 # ==========================================
 omegaverse_settings.0001 = {
@@ -18,28 +19,94 @@ omegaverse_settings.0001 = {
         character = scope:omegaverse_settings_target
     }
 
+    # spouse of the char whose settings are open, for the childrens house tooltip
+    immediate = {
+        scope:omegaverse_settings_target ?= {
+            if = {
+                limit = { exists = primary_spouse }
+                primary_spouse = { save_scope_as = omegaverse_settings_spouse }
+            }
+        }
+    }
+
+    option = {
+        name = omegaverse_settings.6001.t
+        custom_tooltip = omegaverse_settings.0001.guide_tt
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
+    }
+
     option = {
         name = omegaverse_settings.0001.a
+        custom_tooltip = omegaverse_settings.0001.a_tt
         trigger_event = { id = omegaverse_settings.1001 }
     }
 
     option = {
         name = omegaverse_settings.0001.b
-        # hidden, else the tooltip runs the preview math in 2001/3001
-        # immediate w/o the local vars (error.log spam)
-        hidden_effect = { trigger_event = { id = omegaverse_settings.2001 } }
+        custom_tooltip = omegaverse_settings.0001.b_tt
+        hidden_effect = { trigger_event = { id = omegaverse_settings.2000 } }
+    }
+
+    # heats n ruts after the first, label shows the current pick
+    option = {
+        name = omegaverse_settings.0001.cycle_popup
+        trigger = { NOT = { has_global_variable = omegaverse_setting_cycle_events } }
+        custom_tooltip = omegaverse_settings.0001.cycle_popup_tt
+        hidden_effect = {
+            set_global_variable = { name = omegaverse_setting_cycle_events value = yes }
+            trigger_event = { id = omegaverse_settings.0001 }
+        }
     }
 
     option = {
-        name = omegaverse_settings.0001.c
-        # hidden, else the tooltip runs the preview math in 2001/3001
-        # immediate w/o the local vars (error.log spam)
-        hidden_effect = { trigger_event = { id = omegaverse_settings.3001 } }
+        name = omegaverse_settings.0001.cycle_event
+        trigger = { has_global_variable = omegaverse_setting_cycle_events }
+        custom_tooltip = omegaverse_settings.0001.cycle_event_tt
+        hidden_effect = {
+            remove_global_variable = omegaverse_setting_cycle_events
+            trigger_event = { id = omegaverse_settings.0001 }
+        }
+    }
+
+    # whose house the kids join, label shows the current one
+    option = {
+        name = omegaverse_settings.0001.house_bearer
+        trigger = {
+            scope:omegaverse_settings_target ?= {
+                exists = primary_spouse
+                omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = primary_spouse }
+            }
+        }
+        custom_tooltip = omegaverse_settings.0001.house_bearer_tt
+        hidden_effect = {
+            scope:omegaverse_settings_target = {
+                omegaverse_swap_lineality_effect = { SPOUSE = primary_spouse }
+            }
+            trigger_event = { id = omegaverse_settings.0001 }
+        }
+    }
+
+    option = {
+        name = omegaverse_settings.0001.house_sire
+        trigger = {
+            scope:omegaverse_settings_target ?= {
+                exists = primary_spouse
+                NOT = { omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = primary_spouse } }
+            }
+        }
+        custom_tooltip = omegaverse_settings.0001.house_sire_tt
+        hidden_effect = {
+            scope:omegaverse_settings_target = {
+                omegaverse_swap_lineality_effect = { SPOUSE = primary_spouse }
+            }
+            trigger_event = { id = omegaverse_settings.0001 }
+        }
     }
 
     # advanced settings = full debug menu, only entry to it
     option = {
         name = omegaverse_settings.0001.e
+        custom_tooltip = omegaverse_settings.0001.e_tt
 
         save_scope_as = omegaverse_debug_actor
         scope:omegaverse_settings_target = { save_scope_as = omegaverse_debug_target }
@@ -101,6 +168,49 @@ omegaverse_settings.1001 = {
             triggered_desc = {
                 trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_recessive_omega } }
                 desc = omegaverse_settings.cur_recessive_omega
+            }
+            # subtype first, then gender. no destiny rolled yet = plain unrevealed
+            triggered_desc = {
+                trigger = {
+                    scope:omegaverse_settings_target = {
+                        has_trait = omegaverse_unrevealed_secondary_gender
+                        OR = {
+                            has_character_flag = omegaverse_destined_alpha
+                            has_character_flag = omegaverse_destined_beta
+                            has_character_flag = omegaverse_destined_omega
+                        }
+                    }
+                }
+                desc = {
+                    first_valid = {
+                        triggered_desc = {
+                            trigger = { scope:omegaverse_settings_target = { has_character_flag = omegaverse_destined_dominant } }
+                            desc = omegaverse_settings.cur_dominant_destiny
+                        }
+                        triggered_desc = {
+                            trigger = { scope:omegaverse_settings_target = { has_character_flag = omegaverse_destined_standard } }
+                            desc = omegaverse_settings.cur_standard_destiny
+                        }
+                        triggered_desc = {
+                            trigger = { scope:omegaverse_settings_target = { has_character_flag = omegaverse_destined_recessive } }
+                            desc = omegaverse_settings.cur_recessive_destiny
+                        }
+                    }
+                    first_valid = {
+                        triggered_desc = {
+                            trigger = { scope:omegaverse_settings_target = { has_character_flag = omegaverse_destined_alpha } }
+                            desc = omegaverse_settings.cur_alpha_destiny
+                        }
+                        triggered_desc = {
+                            trigger = { scope:omegaverse_settings_target = { has_character_flag = omegaverse_destined_beta } }
+                            desc = omegaverse_settings.cur_beta_destiny
+                        }
+                        triggered_desc = {
+                            trigger = { scope:omegaverse_settings_target = { has_character_flag = omegaverse_destined_omega } }
+                            desc = omegaverse_settings.cur_omega_destiny
+                        }
+                    }
+                }
             }
             triggered_desc = {
                 trigger = { scope:omegaverse_settings_target = { has_trait = omegaverse_unrevealed_secondary_gender } }
@@ -239,6 +349,33 @@ omegaverse_settings.1001 = {
 }
 
 # ==========================================
+# CHANCES
+# ==========================================
+omegaverse_settings.2000 = {
+    type = character_event
+    title = omegaverse_settings.0001.b
+    desc = omegaverse_settings.2000.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.2001.t
+        custom_tooltip = omegaverse_settings.2000.a_tt
+        hidden_effect = { trigger_event = { id = omegaverse_settings.2001 } }
+    }
+
+    option = {
+        name = omegaverse_settings.3001.t
+        custom_tooltip = omegaverse_settings.2000.b_tt
+        hidden_effect = { trigger_event = { id = omegaverse_settings.3001 } }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.0001 } }
+    }
+}
+
+# ==========================================
 # GENDER CHANCES
 # ==========================================
 omegaverse_settings.2001 = {
@@ -246,7 +383,6 @@ omegaverse_settings.2001 = {
     title = omegaverse_settings.2001.t
     theme = learning
 
-    # hidden, tooltip pass cant read the local vars
     immediate = {
         hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
     }
@@ -282,31 +418,35 @@ omegaverse_settings.2001 = {
 
     option = {
         name = omegaverse_settings.preset_recommended_o
+        custom_tooltip = omegaverse_settings.2001.recommended_tt
         omegaverse_debug_set_preset_effect = { PRESET = 0 }
         trigger_event = { id = omegaverse_settings.2001 }
     }
 
     option = {
         name = omegaverse_settings.preset_alpha_omega_o
+        custom_tooltip = omegaverse_settings.2001.alpha_omega_tt
         omegaverse_debug_set_preset_effect = { PRESET = 1 }
         trigger_event = { id = omegaverse_settings.2001 }
     }
 
     option = {
         name = omegaverse_settings.preset_even_o
+        custom_tooltip = omegaverse_settings.2001.even_tt
         omegaverse_debug_set_preset_effect = { PRESET = 2 }
         trigger_event = { id = omegaverse_settings.2001 }
     }
 
     option = {
         name = omegaverse_settings.preset_custom
+        custom_tooltip = omegaverse_settings.custom_tt
         omegaverse_debug_set_preset_effect = { PRESET = 3 }
         trigger_event = { id = omegaverse_settings.2002 }
     }
 
     option = {
         name = omegaverse_settings.back
-        trigger_event = { id = omegaverse_settings.0001 }
+        trigger_event = { id = omegaverse_settings.2000 }
     }
 }
 
@@ -320,7 +460,6 @@ omegaverse_settings.2002 = {
     title = omegaverse_settings.2002.t
     theme = learning
 
-    # hidden, tooltip pass cant read the local vars
     immediate = {
         hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
     }
@@ -404,7 +543,6 @@ omegaverse_settings.3001 = {
     title = omegaverse_settings.3001.t
     theme = learning
 
-    # hidden, tooltip pass cant read the local vars
     immediate = {
         hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
     }
@@ -440,31 +578,35 @@ omegaverse_settings.3001 = {
 
     option = {
         name = omegaverse_settings.preset_recommended_o
+        custom_tooltip = omegaverse_settings.3001.recommended_tt
         omegaverse_debug_set_sub_preset_effect = { PRESET = 0 }
         trigger_event = { id = omegaverse_settings.3001 }
     }
 
     option = {
         name = omegaverse_settings.preset_dom_rec_o
+        custom_tooltip = omegaverse_settings.3001.dom_rec_tt
         omegaverse_debug_set_sub_preset_effect = { PRESET = 1 }
         trigger_event = { id = omegaverse_settings.3001 }
     }
 
     option = {
         name = omegaverse_settings.preset_even_o
+        custom_tooltip = omegaverse_settings.3001.even_tt
         omegaverse_debug_set_sub_preset_effect = { PRESET = 2 }
         trigger_event = { id = omegaverse_settings.3001 }
     }
 
     option = {
         name = omegaverse_settings.preset_custom
+        custom_tooltip = omegaverse_settings.custom_tt
         omegaverse_debug_set_sub_preset_effect = { PRESET = 3 }
         trigger_event = { id = omegaverse_settings.3002 }
     }
 
     option = {
         name = omegaverse_settings.back
-        trigger_event = { id = omegaverse_settings.0001 }
+        trigger_event = { id = omegaverse_settings.2000 }
     }
 }
 
@@ -476,7 +618,6 @@ omegaverse_settings.3002 = {
     title = omegaverse_settings.3002.t
     theme = learning
 
-    # hidden, tooltip pass cant read the local vars
     immediate = {
         hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
     }
@@ -549,5 +690,230 @@ omegaverse_settings.3002 = {
     option = {
         name = omegaverse_settings.back
         trigger_event = { id = omegaverse_settings.3001 }
+    }
+}
+
+# ==========================================
+# CHILDRENS HOUSE POPUP
+#
+# root = player, scope:omegaverse_house_a/b = couple
+# marriage or betrothal set while one was hidden,
+# both revealed now (omegaverse_house_pick_check_effect)
+# betrothed -> wedding uses the pick, married -> swap now
+# ==========================================
+omegaverse_settings.4001 = {
+    type = character_event
+    title = omegaverse_settings.4001.t
+    theme = marriage
+
+    left_portrait = {
+        character = scope:omegaverse_house_a
+    }
+    right_portrait = {
+        character = scope:omegaverse_house_b
+    }
+
+    trigger = {
+        scope:omegaverse_house_a = {
+            is_alive = yes
+            OR = {
+                is_spouse_of = scope:omegaverse_house_b
+                betrothed ?= scope:omegaverse_house_b
+            }
+        }
+        scope:omegaverse_house_b = { is_alive = yes }
+    }
+
+    immediate = {
+        # player in the couple -> always named first ("You and ...")
+        if = {
+            limit = { scope:omegaverse_house_b = root }
+            scope:omegaverse_house_a = { save_scope_as = omegaverse_house_b }
+            root = { save_scope_as = omegaverse_house_a }
+        }
+        if = {
+            limit = {
+                scope:omegaverse_house_a = {
+                    omegaverse_bearers_house_default_trigger = { TARGET = scope:omegaverse_house_b }
+                }
+            }
+            scope:omegaverse_house_a = { save_scope_as = omegaverse_house_bearer }
+            scope:omegaverse_house_b = { save_scope_as = omegaverse_house_sire }
+        }
+        else = {
+            scope:omegaverse_house_b = { save_scope_as = omegaverse_house_bearer }
+            scope:omegaverse_house_a = { save_scope_as = omegaverse_house_sire }
+        }
+    }
+
+    desc = {
+        first_valid = {
+            triggered_desc = {
+                trigger = { scope:omegaverse_house_a = { is_spouse_of = scope:omegaverse_house_b } }
+                desc = omegaverse_settings.4001.d_married
+            }
+            desc = omegaverse_settings.4001.d_betrothed
+        }
+    }
+
+    option = {
+        name = {
+            trigger = { exists = scope:omegaverse_house_bearer.house }
+            text = omegaverse_settings.4001.a
+        }
+        name = {
+            trigger = { NOT = { exists = scope:omegaverse_house_bearer.house } }
+            text = omegaverse_settings.4001.a_no_house
+        }
+        scope:omegaverse_house_a = {
+            omegaverse_pick_house_effect = { TARGET = scope:omegaverse_house_b BEARER = yes }
+        }
+    }
+
+    option = {
+        name = {
+            trigger = { exists = scope:omegaverse_house_sire.house }
+            text = omegaverse_settings.4001.b
+        }
+        name = {
+            trigger = { NOT = { exists = scope:omegaverse_house_sire.house } }
+            text = omegaverse_settings.4001.b_no_house
+        }
+        scope:omegaverse_house_a = {
+            omegaverse_pick_house_effect = { TARGET = scope:omegaverse_house_b BEARER = no }
+        }
+    }
+}
+
+# ==========================================
+# HOW IT WORKS
+#
+# info pages for players, text only
+# 6002 secondary genders, 6003 children
+# 6004 house + titles, 6005 heat + rut
+# 6006 mates, 6007 settings + game rules
+# mechanics changed -> update the text too
+#
+# scope:omegaverse_guide_from_setup = opened in the
+# welcome popup, back leads there
+# ==========================================
+omegaverse_settings.6001 = {
+    type = character_event
+    title = omegaverse_settings.6001.t
+    desc = omegaverse_settings.6001.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.6002.t
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6002 } }
+    }
+
+    option = {
+        name = omegaverse_settings.6003.t
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6003 } }
+    }
+
+    option = {
+        name = omegaverse_settings.6004.t
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6004 } }
+    }
+
+    option = {
+        name = omegaverse_settings.6005.t
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6005 } }
+    }
+
+    option = {
+        name = omegaverse_settings.6006.t
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6006 } }
+    }
+
+    option = {
+        name = omegaverse_settings.6007.t
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6007 } }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger = { NOT = { exists = scope:omegaverse_guide_from_setup } }
+        hidden_effect = { trigger_event = { id = omegaverse_settings.0001 } }
+    }
+
+    option = {
+        name = omegaverse_settings.back
+        trigger = { exists = scope:omegaverse_guide_from_setup }
+        hidden_effect = { trigger_event = { id = omegaverse_setup.0001 } }
+    }
+}
+
+omegaverse_settings.6002 = {
+    type = character_event
+    title = omegaverse_settings.6002.t
+    desc = omegaverse_settings.6002.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
+    }
+}
+
+omegaverse_settings.6003 = {
+    type = character_event
+    title = omegaverse_settings.6003.t
+    desc = omegaverse_settings.6003.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
+    }
+}
+
+omegaverse_settings.6004 = {
+    type = character_event
+    title = omegaverse_settings.6004.t
+    desc = omegaverse_settings.6004.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
+    }
+}
+
+omegaverse_settings.6005 = {
+    type = character_event
+    title = omegaverse_settings.6005.t
+    desc = omegaverse_settings.6005.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
+    }
+}
+
+omegaverse_settings.6006 = {
+    type = character_event
+    title = omegaverse_settings.6006.t
+    desc = omegaverse_settings.6006.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
+    }
+}
+
+omegaverse_settings.6007 = {
+    type = character_event
+    title = omegaverse_settings.6007.t
+    desc = omegaverse_settings.6007.d
+    theme = learning
+
+    option = {
+        name = omegaverse_settings.back
+        hidden_effect = { trigger_event = { id = omegaverse_settings.6001 } }
     }
 }

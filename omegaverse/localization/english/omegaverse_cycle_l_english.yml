@@ -43,7 +43,9 @@
  omegaverse_cycle.1012.t:0 "Rut Again"
  omegaverse_cycle.1012.d:0 "Something is changing. \nYou know this feeling. A sense of unease washes over you. \n\nFor now, all you can do is accept the changes in your body."
  omegaverse_cycle.1012.a:0 "So my rut is starting again."
+ omegaverse_cycle.1012.message:0 "Your rut has started again. Your [fertility|E] is higher until it ends."
 
  omegaverse_cycle.1013.t:0 "Heat Again"
  omegaverse_cycle.1013.d:0 "Something is changing. \nYou know this feeling. A sense of unease washes over you. \n\nFor now, all you can do is accept the changes in your body."
  omegaverse_cycle.1013.a:0 "So my heat is starting again."
+ omegaverse_cycle.1013.message:0 "Your heat has started again. Your [fertility|E] is higher until it ends."

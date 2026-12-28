@@ -153,7 +153,9 @@ types CharacterInteraction
 
 					text_multi = {
 						name = "children_house_info"
-						visible = "[And( StringIsEmpty( MarriageInfo.GetMatrilinealDesc ), Not( MatchOffer.IsSameSex ) )]"
+						######### Omegaverse
+						# vanilla line only when the man sires
+						visible = "[And( StringIsEmpty( MarriageInfo.GetMatrilinealDesc ), Not( Or( MatchOffer.IsSameSex, GetScriptedGui( 'omegaverse_match_house' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) ) )]"
 						max_width = 240
 						min_width = 240
 						autoresize = yes
@@ -162,18 +164,39 @@ types CharacterInteraction
 
 					text_multi = {
 						name = "matrilineal_desc"
-						visible = "[Not( MatchOffer.IsSameSex )]"
+						######### Omegaverse
+						visible = "[Not( Or( MatchOffer.IsSameSex, GetScriptedGui( 'omegaverse_match_house' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) )]"
 						max_width = 240
 						min_width = 240
 						autoresize = yes
 						text = "[MarriageInfo.GetMatrilinealDesc]"
 					}
 
+					######### Omegaverse
+					# house by sire/bearer when vanilla cant know it
+					text_multi = {
+						name = "omegaverse_children_house_patri"
+						visible = "[And( Not( Or( MarriageInfo.IsMatrilineal, GetScriptedGui( 'omegaverse_husbands_matrilineal_chosen' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) ), GetScriptedGui( 'omegaverse_match_house' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) )]"
+						max_width = 240
+						min_width = 240
+						autoresize = yes
+						text = "[MatchOffer.GetSecondaryActor.Custom2('OmegaverseMatchHousePatri', MatchOffer.GetSecondaryRecipient)]"
+					}
+
+					text_multi = {
+						name = "omegaverse_children_house_matri"
+						visible = "[And( Or( MarriageInfo.IsMatrilineal, GetScriptedGui( 'omegaverse_husbands_matrilineal_chosen' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ), GetScriptedGui( 'omegaverse_match_house' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) )]"
+						max_width = 240
+						min_width = 240
+						autoresize = yes
+						text = "[MatchOffer.GetSecondaryActor.Custom2('OmegaverseMatchHouseMatri', MatchOffer.GetSecondaryRecipient)]"
+					}
+
 					text_multi = {
 						name = "children_chance_info"
 						######### Omegaverse
 						# vanilla line only when the secondary gender agrees w the sex
-						visible = "[Not( Or( GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) )]"
+						visible = "[Not( Or( GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), Or( GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), GetScriptedGui( 'omegaverse_match_abo_unknown' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) ) )]"
 						max_width = 240
 						min_width = 240
 						autoresize = yes
@@ -203,6 +226,18 @@ types CharacterInteraction
 						autoresize = yes
 						text = "[MatchOffer.GetSecondaryActor.Custom2('OmegaverseChanceOfChildren', MatchOffer.GetSecondaryRecipient)]"
 						tooltip = "omegaverse_match_cannot_have_children"
+					}
+
+					######### Omegaverse
+					# someone is still unrevealed -> unknown
+					text_multi = {
+						name = "omegaverse_children_chance_unknown"
+						visible = "[GetScriptedGui( 'omegaverse_match_abo_unknown' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
+						max_width = 240
+						min_width = 240
+						autoresize = yes
+						text = "omegaverse_match_chance_unknown"
+						tooltip = "omegaverse_match_unknown"
 					}
 
 					text_multi = {
@@ -374,8 +409,7 @@ types CharacterInteraction
 		text_multi = {
 			name = "children_house_info"
 			######### Omegaverse
-			# vanilla line only when the secondary gender agrees w the sex
-			visible = "[Not( Or( GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) )]"
+			visible = "[Not( Or( GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), Or( GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), GetScriptedGui( 'omegaverse_match_abo_unknown' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) ) )]"
 			layoutpolicy_horizontal = expanding
 			max_width = 510
 			autoresize = yes
@@ -384,7 +418,6 @@ types CharacterInteraction
 		}
 
 		######### Omegaverse
-		# same sex sire + bearer -> vanilla style chance, abo reason in tooltip
 		text_multi = {
 			name = "omegaverse_children_chance_can"
 			visible = "[GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
@@ -396,7 +429,6 @@ types CharacterInteraction
 		}
 
 		######### Omegaverse
-		# opposite sex but no sire + bearer -> vanilla style none, abo reason in tooltip
 		text_multi = {
 			name = "omegaverse_children_chance_cannot"
 			visible = "[GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
@@ -407,9 +439,22 @@ types CharacterInteraction
 			tooltip = "omegaverse_match_cannot_have_children"
 		}
 
+		######### Omegaverse
+		text_multi = {
+			name = "omegaverse_children_chance_unknown"
+			visible = "[GetScriptedGui( 'omegaverse_match_abo_unknown' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
+			layoutpolicy_horizontal = expanding
+			max_width = 510
+			autoresize = yes
+			text = "omegaverse_match_chance_unknown"
+			tooltip = "omegaverse_match_unknown"
+		}
+
 		text_multi = {
 			name = "children_chance_info"
-			visible = "[Not( MatchOffer.IsSameSex )]"
+			######### Omegaverse
+			# same sex too when they can have kids
+			visible = "[Or( Not( MatchOffer.IsSameSex ), GetScriptedGui( 'omegaverse_match_house' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) )]"
 			layoutpolicy_horizontal = expanding
 			max_width = 510
 			autoresize = yes

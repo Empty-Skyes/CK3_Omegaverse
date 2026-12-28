@@ -6,6 +6,11 @@
 # omegaverse_setting_preset n
 # omegaverse_setting_pref_alpha/beta/omega
 # (see omegaverse_chance_values.txt)
+#
+# omegaverse_not_tooltip: the game runs option effects
+# n the immediate of the next event for the tooltip too,
+# hidden_effect doesnt stop it. variables arent set in
+# that pass -> set one, check it, heavy stuff gets skipped
 # ==========================================
 
 # ==========================================
@@ -17,15 +22,20 @@
 # end % as vars for the desc
 # ==========================================
 omegaverse_debug_abo_preview_effect = {
-    omegaverse_abo_weights_effect = {
-        PREF = $PREF$
-        ALPHA = $ALPHA$
-        BETA = $BETA$
-        OMEGA = $OMEGA$
+    set_local_variable = { name = omegaverse_not_tooltip value = yes }
+    if = {
+        limit = { has_local_variable = omegaverse_not_tooltip }
+        remove_local_variable = omegaverse_not_tooltip
+        omegaverse_abo_weights_effect = {
+            PREF = $PREF$
+            ALPHA = $ALPHA$
+            BETA = $BETA$
+            OMEGA = $OMEGA$
+        }
+        set_variable = { name = omegaverse_debug_ch_$KEY$_alpha value = local_var:omegaverse_w_1 }
+        set_variable = { name = omegaverse_debug_ch_$KEY$_beta value = local_var:omegaverse_w_2 }
+        set_variable = { name = omegaverse_debug_ch_$KEY$_omega value = local_var:omegaverse_w_3 }
     }
-    set_variable = { name = omegaverse_debug_ch_$KEY$_alpha value = local_var:omegaverse_w_1 }
-    set_variable = { name = omegaverse_debug_ch_$KEY$_beta value = local_var:omegaverse_w_2 }
-    set_variable = { name = omegaverse_debug_ch_$KEY$_omega value = local_var:omegaverse_w_3 }
 }
 
 omegaverse_debug_abo_preview_all_effect = {
@@ -33,7 +43,6 @@ omegaverse_debug_abo_preview_all_effect = {
     set_variable = { name = omegaverse_debug_pref_alpha value = omegaverse_pref_alpha }
     set_variable = { name = omegaverse_debug_pref_beta value = omegaverse_pref_beta }
     set_variable = { name = omegaverse_debug_pref_omega value = omegaverse_pref_omega }
-    set_variable = { name = omegaverse_debug_floor value = omegaverse_diversity_floor }
     omegaverse_debug_abo_preview_effect = { KEY = ao PREF = yes ALPHA = omegaverse_chance_ao_alpha BETA = omegaverse_chance_ao_beta OMEGA = omegaverse_chance_ao_omega }
     omegaverse_debug_abo_preview_effect = { KEY = ab PREF = yes ALPHA = omegaverse_chance_ab_alpha BETA = omegaverse_chance_ab_beta OMEGA = omegaverse_chance_ab_omega }
     omegaverse_debug_abo_preview_effect = { KEY = bo PREF = yes ALPHA = omegaverse_chance_bo_alpha BETA = omegaverse_chance_bo_beta OMEGA = omegaverse_chance_bo_omega }
@@ -93,22 +102,26 @@ omegaverse_debug_reset_pref_effect = {
 # SUBTYPE PREVIEW
 # ==========================================
 omegaverse_debug_sub_preview_effect = {
-    omegaverse_sub_weights_effect = {
-        PREF = $PREF$
-        DOMINANT = $DOMINANT$
-        STANDARD = $STANDARD$
-        RECESSIVE = $RECESSIVE$
+    set_local_variable = { name = omegaverse_not_tooltip value = yes }
+    if = {
+        limit = { has_local_variable = omegaverse_not_tooltip }
+        remove_local_variable = omegaverse_not_tooltip
+        omegaverse_sub_weights_effect = {
+            PREF = $PREF$
+            DOMINANT = $DOMINANT$
+            STANDARD = $STANDARD$
+            RECESSIVE = $RECESSIVE$
+        }
+        set_variable = { name = omegaverse_debug_sub_$KEY$_dominant value = local_var:omegaverse_w_1 }
+        set_variable = { name = omegaverse_debug_sub_$KEY$_standard value = local_var:omegaverse_w_2 }
+        set_variable = { name = omegaverse_debug_sub_$KEY$_recessive value = local_var:omegaverse_w_3 }
     }
-    set_variable = { name = omegaverse_debug_sub_$KEY$_dominant value = local_var:omegaverse_w_1 }
-    set_variable = { name = omegaverse_debug_sub_$KEY$_standard value = local_var:omegaverse_w_2 }
-    set_variable = { name = omegaverse_debug_sub_$KEY$_recessive value = local_var:omegaverse_w_3 }
 }
 
 omegaverse_debug_sub_preview_all_effect = {
     set_variable = { name = omegaverse_debug_sub_pref_dominant value = omegaverse_sub_pref_dominant }
     set_variable = { name = omegaverse_debug_sub_pref_standard value = omegaverse_sub_pref_standard }
     set_variable = { name = omegaverse_debug_sub_pref_recessive value = omegaverse_sub_pref_recessive }
-    set_variable = { name = omegaverse_debug_floor value = omegaverse_diversity_floor }
     omegaverse_debug_sub_preview_effect = { KEY = dd PREF = yes DOMINANT = omegaverse_chance_dd_dominant STANDARD = omegaverse_chance_dd_standard RECESSIVE = omegaverse_chance_dd_recessive }
     omegaverse_debug_sub_preview_effect = { KEY = dr PREF = yes DOMINANT = omegaverse_chance_dr_dominant STANDARD = omegaverse_chance_dr_standard RECESSIVE = omegaverse_chance_dr_recessive }
     omegaverse_debug_sub_preview_effect = { KEY = rr PREF = yes DOMINANT = omegaverse_chance_rr_dominant STANDARD = omegaverse_chance_rr_standard RECESSIVE = omegaverse_chance_rr_recessive }
@@ -124,7 +137,6 @@ omegaverse_debug_set_sub_preset_effect = {
 }
 
 # SUB = dominant/standard/recessive, ADD = step
-# switches to granular, not set = 3, kept 0 - 5
 omegaverse_debug_change_sub_pref_effect = {
     set_global_variable = { name = omegaverse_setting_sub_preset value = 3 }
     if = {
@@ -191,8 +203,8 @@ omegaverse_debug_reset_bonds_effect = {
 # hidden sire secrets n claim mate schemes
 # dead chars cant be touched (traits stay)
 # opinions stay (would be every char x every char)
-# save right after: auto init + yearly fallbacks
-# bring omegaverse back if the mod stays on
+# save right after: auto init brings omegaverse
+# back if the mod stays on
 # ==========================================
 omegaverse_debug_clean_save_effect = {
     every_living_character = {
@@ -203,6 +215,7 @@ omegaverse_debug_clean_save_effect = {
     remove_global_variable = omegaverse_auto_init_lock
     remove_global_variable = omegaverse_cycles_pending
     remove_global_variable = omegaverse_lobby_init
+    remove_global_variable = omegaverse_setting_cycle_events
     remove_global_variable = omegaverse_setting_preset
     remove_global_variable = omegaverse_setting_pref_alpha
     remove_global_variable = omegaverse_setting_pref_beta
@@ -250,6 +263,7 @@ omegaverse_debug_clean_character_effect = {
     clear_variable_list = omegaverse_children
     clear_variable_list = omegaverse_grandparents
     clear_variable_list = omegaverse_siblings
+    clear_variable_list = omegaverse_matrilineal_husbands
 
     # vars
     remove_variable = omegaverse_bearer
@@ -288,4 +302,321 @@ omegaverse_debug_clean_character_effect = {
     remove_character_flag = omegaverse_unborn_female
     remove_character_flag = omegaverse_unborn_male
     remove_character_flag = omegaverse_bastard_known
+    remove_character_flag = omegaverse_conceived_as_concubine
+    remove_character_flag = omegaverse_conceived_by_concubine
+    remove_character_flag = omegaverse_conceived_in_marriage
+    remove_character_flag = omegaverse_conceived_matrilineal
+    remove_variable = omegaverse_family_partner
+}
+
+# ==========================================
+# REROLL EVERYONE
+#
+# debug only, new secondary gender for every
+# living char (players too)
+# basic roll with the current presets, no parents
+# (even preset = plain random)
+# kids only get a new destiny
+#
+# whats already there has to stay possible:
+# pregnant -> no alpha, male bearers stay omega
+# sire of a vanilla pregnancy and presumed parent
+# of a secret bastard -> can still sire, else 
+# pregnancy ends / the yearly check exposes them
+#
+# mates + fated only stay if its still alpha w omega
+#
+# EXTREME = yes: nobody is protected, so a custom
+# 0/0/5 gives omegas only
+# pregnancies that arent possible anymore end
+# ==========================================
+omegaverse_debug_reroll_everyone_effect = {
+    # who has to stay a sire!!!!
+    if = {
+        limit = { NOT = { always = $EXTREME$ } }
+        every_living_character = {
+            limit = { is_pregnant = yes }
+            pregnancy_real_father ?= {
+                omegaverse_debug_reroll_keep_sire_effect = yes
+            }
+        }
+        every_living_character = {
+            limit = { NOT = { has_character_flag = omegaverse_heritage_revealed } }
+            if = {
+                limit = {
+                    has_character_flag = omegaverse_secret_bastard
+                    exists = var:omegaverse_presumed_parent
+                }
+                var:omegaverse_presumed_parent = {
+                    omegaverse_debug_reroll_keep_sire_effect = yes
+                }
+            }
+            # vanilla adultery kid, not tagged yet
+            else_if = {
+                limit = {
+                    exists = father
+                    exists = real_father
+                    NOT = { real_father = father }
+                }
+                father = {
+                    omegaverse_debug_reroll_keep_sire_effect = yes
+                }
+            }
+        }
+    }
+
+    # reroll
+    set_global_variable = {
+        name = omegaverse_lobby_init
+        value = yes
+    }
+    every_living_character = {
+        omegaverse_debug_reroll_character_effect = { EXTREME = $EXTREME$ }
+    }
+    remove_global_variable = omegaverse_lobby_init
+
+    if = {
+        limit = { always = $EXTREME$ }
+        every_living_character = {
+            omegaverse_debug_reroll_pregnancy_effect = yes
+        }
+    }
+
+    # bonds
+    every_living_character = {
+        limit = {
+            OR = {
+                omegaverse_has_mate_trigger = yes
+                omegaverse_has_fated_mate_trigger = yes
+            }
+        }
+        omegaverse_debug_reroll_bonds_effect = yes
+    }
+}
+
+# scope: char
+omegaverse_debug_reroll_keep_sire_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            omegaverse_could_be_sire_trigger = yes
+        }
+        add_character_flag = omegaverse_reroll_keep_sire
+    }
+}
+
+omegaverse_debug_reroll_character_effect = {
+    omegaverse_clear_destiny = yes
+
+    if = {
+        limit = { always = $EXTREME$ }
+        omegaverse_basic_abo_roll = yes
+    }
+    # pregnant - no alpha, men only as omega
+    else_if = {
+        limit = {
+            OR = {
+                is_pregnant = yes
+                has_trait = omegaverse_carrying_child
+                has_character_flag = omegaverse_pregnancy_pending
+            }
+        }
+        if = {
+            limit = { is_male = yes }
+            omegaverse_roll_abo_effect = {
+                PREF = yes
+                ALPHA = 0
+                BETA = 0
+                OMEGA = omegaverse_chance_base_omega
+            }
+        }
+        else = {
+            omegaverse_roll_abo_effect = {
+                PREF = yes
+                ALPHA = 0
+                BETA = omegaverse_chance_base_beta
+                OMEGA = omegaverse_chance_base_omega
+            }
+        }
+    }
+    # has to stay a sire - no omega, women only as alpha
+    else_if = {
+        limit = { has_character_flag = omegaverse_reroll_keep_sire }
+        if = {
+            limit = { is_male = yes }
+            omegaverse_roll_abo_effect = {
+                PREF = yes
+                ALPHA = omegaverse_chance_base_alpha
+                BETA = omegaverse_chance_base_beta
+                OMEGA = 0
+            }
+        }
+        else = {
+            omegaverse_roll_abo_effect = {
+                PREF = yes
+                ALPHA = omegaverse_chance_base_alpha
+                BETA = 0
+                OMEGA = 0
+            }
+        }
+    }
+    # everyone else - any
+    else = {
+        omegaverse_basic_abo_roll = yes
+    }
+    remove_character_flag = omegaverse_reroll_keep_sire
+
+    omegaverse_basic_sub_roll = yes
+
+    remove_trait = omegaverse_dominant_alpha
+    remove_trait = omegaverse_standard_alpha
+    remove_trait = omegaverse_recessive_alpha
+    remove_trait = omegaverse_standard_beta
+    remove_trait = omegaverse_unstable_beta
+    remove_trait = omegaverse_dominant_omega
+    remove_trait = omegaverse_standard_omega
+    remove_trait = omegaverse_recessive_omega
+
+    # not manifested yet -> destiny only, manifests as usual
+    if = {
+        limit = {
+            OR = {
+                age < 16
+                has_trait = omegaverse_unrevealed_secondary_gender
+            }
+        }
+        if = {
+            limit = { NOT = { has_trait = omegaverse_unrevealed_secondary_gender } }
+            add_trait = omegaverse_unrevealed_secondary_gender
+        }
+        add_character_flag = omegaverse_secondary_gender_hidden
+    }
+    # adults right away
+    else = {
+        omegaverse_reset_cycle = yes
+        omegaverse_reveal_secondary_gender = yes
+    }
+}
+
+# bearer cant carry or sire cant sire w the new gender -> pregnancy ends
+omegaverse_debug_reroll_pregnancy_effect = {
+    # vanilla
+    if = {
+        limit = { is_pregnant = yes }
+        omegaverse_update_pregnancy_suppression = yes
+    }
+
+    # ours
+    if = {
+        limit = {
+            OR = {
+                has_trait = omegaverse_carrying_child
+                has_character_flag = omegaverse_pregnancy_pending
+            }
+            OR = {
+                omegaverse_could_bear_trigger = no
+                var:omegaverse_sire ?= { omegaverse_could_be_sire_trigger = no }
+            }
+        }
+        omegaverse_clear_pregnancy = yes
+        remove_character_flag = omegaverse_bearer_will_die
+        remove_character_flag = omegaverse_debug_force_twins
+    }
+}
+
+# bonds that arent alpha w omega anymore end
+# lost fated -> both get their chance back
+omegaverse_debug_reroll_bonds_effect = {
+    save_temporary_scope_as = omegaverse_reroll_char
+
+    every_relation = {
+        type = omegaverse_mate
+        limit = {
+            is_alive = yes
+            save_temporary_scope_as = omegaverse_reroll_other
+            NOT = {
+                omegaverse_is_mate_pair_trigger = {
+                    ACTOR = scope:omegaverse_reroll_char
+                    RECIPIENT = scope:omegaverse_reroll_other
+                }
+            }
+        }
+        remove_relation_omegaverse_mate = scope:omegaverse_reroll_char
+    }
+    
+    every_relation = {
+        type = omegaverse_fated_mate
+        limit = {
+            is_alive = yes
+            save_temporary_scope_as = omegaverse_reroll_other
+            NOT = {
+                omegaverse_is_mate_pair_trigger = {
+                    ACTOR = scope:omegaverse_reroll_char
+                    RECIPIENT = scope:omegaverse_reroll_other
+                }
+            }
+        }
+        remove_character_flag = omegaverse_fated_bond_used
+        scope:omegaverse_reroll_char = { remove_character_flag = omegaverse_fated_bond_used }
+        remove_relation_omegaverse_fated_mate = scope:omegaverse_reroll_char
+    }
+}
+
+# ==========================================
+# MAKE A MARRIAGE OF TWO MEN MATRILINEAL
+#
+# console: effect omegaverse_debug_matrilineal_husbands_effect = yes
+# scope: either husband, uses the primary spouse
+# their legit kids move to the bearers house + slot,
+# culture n faith only while they are underage
+# ==========================================
+omegaverse_debug_matrilineal_husbands_effect = {
+    if = {
+        limit = {
+            is_male = yes
+            primary_spouse ?= { is_male = yes }
+        }
+        save_temporary_scope_as = omegaverse_debug_husband_1
+        primary_spouse = { save_temporary_scope_as = omegaverse_debug_husband_2 }
+        omegaverse_set_husbands_matrilineal_effect = { CHARACTER = scope:omegaverse_debug_husband_2 }
+
+        every_in_list = {
+            variable = omegaverse_children
+            limit = {
+                is_alive = yes
+                exists = var:omegaverse_bearer
+                exists = var:omegaverse_sire
+                OR = {
+                    AND = {
+                        var:omegaverse_bearer = scope:omegaverse_debug_husband_1
+                        var:omegaverse_sire = scope:omegaverse_debug_husband_2
+                    }
+                    AND = {
+                        var:omegaverse_bearer = scope:omegaverse_debug_husband_2
+                        var:omegaverse_sire = scope:omegaverse_debug_husband_1
+                    }
+                }
+                NOT = { has_character_flag = omegaverse_secret_bastard }
+                NOR = {
+                    has_trait = bastard
+                    has_trait = wild_oat
+                    has_trait = legitimized_bastard
+                }
+            }
+            if = {
+                limit = { exists = var:omegaverse_bearer.house }
+                set_house = var:omegaverse_bearer.house
+            }
+            set_father = var:omegaverse_bearer
+            set_variable = { name = omegaverse_slot_parent value = var:omegaverse_bearer }
+            omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_sire }
+
+            if = {
+                limit = { is_adult = no }
+                set_culture = var:omegaverse_bearer.culture
+                set_character_faith = var:omegaverse_bearer.faith
+                set_character_rite = var:omegaverse_bearer.rite
+            }
+        }
+    }
 }

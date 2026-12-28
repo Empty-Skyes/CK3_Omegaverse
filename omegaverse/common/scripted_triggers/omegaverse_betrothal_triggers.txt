@@ -1,0 +1,43 @@
+﻿# ==========================================
+# CHILDLESS BETROTHAL
+#
+# scope: char, $PARTNER$ = their betrothed
+# both genders are known n their bodies dont fit
+# not if a hook forced it, vanilla never breaks those
+# ==========================================
+omegaverse_is_childless_betrothal_trigger = {
+    NOT = { omegaverse_pair_gender_hidden_trigger = { CHARACTER = $PARTNER$ } }
+    NOT = { omegaverse_could_have_children_with_trigger = { CHARACTER = $PARTNER$ } }
+    NOT = { has_variable = hook_used_for_betrothal }
+    $PARTNER$ = { NOT = { has_variable = hook_used_for_betrothal } }
+}
+
+# ==========================================
+# WEDDING ON HOLD
+#
+# var omegaverse_betrothal_hold on one of them = the other one
+# set while the popup is open
+# (the game keeps running, they could marry meanwhile)
+# in both marriage interactions
+# ==========================================
+omegaverse_betrothal_not_on_hold_trigger = {
+    custom_tooltip = {
+        text = omegaverse_betrothal_on_hold_tt
+        NOR = {
+            scope:secondary_actor.var:omegaverse_betrothal_hold ?= scope:secondary_recipient
+            scope:secondary_recipient.var:omegaverse_betrothal_hold ?= scope:secondary_actor
+        }
+    }
+}
+
+# ==========================================
+# CHILDLESS BREAK
+#
+# only inside vanillas break_betrothal_interaction
+# n our popup, both save these scopes
+# ==========================================
+omegaverse_is_childless_break_trigger = {
+    scope:rejecting_betrothed = {
+        omegaverse_is_childless_betrothal_trigger = { PARTNER = scope:rejected_betrothed }
+    }
+}

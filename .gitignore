@@ -9,3 +9,7 @@
 # Allow Omegaverse mod files
 !/omegaverse.mod
 !/omegaverse/
+
+# Allow Omegaverse x Princes of Darkness patch
+#!/omegaverse_pod.mod
+#!/omegaverse_pod/

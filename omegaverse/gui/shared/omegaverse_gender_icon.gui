@@ -1,0 +1,51 @@
+﻿######### Omegaverse
+# ==========================================
+# SECONDARY GENDER ICON
+#
+# character rows in the finder, marriage + concubine
+# windows. needs a Character datacontext
+# ==========================================
+types OmegaverseGenderIcon
+{
+	type omegaverse_gender_trait_icon = icon {
+		datacontext = "[Character.GetFaith]"
+		datacontext = "[Character.GetRite]"
+		visible = "[Character.HasTrait( Trait.Self )]"
+		size = { 25 25 }
+		texture = "[Trait.GetIcon( Character.Self )]"
+		tooltipwidget = {
+			using = character_trait_tooltip
+		}
+		using = tooltip_se
+	}
+
+	type omegaverse_gender_icon = hbox {
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_dominant_alpha' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_standard_alpha' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_recessive_alpha' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_standard_beta' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_unstable_beta' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_dominant_omega' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_standard_omega' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_recessive_omega' )]"
+		}
+		omegaverse_gender_trait_icon = {
+			datacontext = "[GetTrait( 'omegaverse_unrevealed_secondary_gender' )]"
+		}
+	}
+}

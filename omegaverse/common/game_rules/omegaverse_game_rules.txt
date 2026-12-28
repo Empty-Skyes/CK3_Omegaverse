@@ -1,0 +1,91 @@
+﻿# ==========================================
+# WORLD TYPE
+#
+# equal (full equality) = everyone bi, relations n marriage ok for every
+# faith, equal rights (titles too). wins over the vanilla rules
+# (omegaverse_recommended_rules_trigger)
+# the four below have that too:
+# new = everyone new or generated, history stays
+# the other two = everyone, history too (omegaverse_history_swap_effect)
+# ==========================================
+omegaverse_new_characters = {
+
+	categories = {
+		game_modes
+	}
+
+	default = omegaverse_new_characters_both
+
+	omegaverse_new_characters_both = {
+
+	}
+
+	omegaverse_new_characters_equal = {
+
+	}
+
+	omegaverse_new_characters_new_males = {
+
+	}
+
+	omegaverse_new_characters_males = {
+
+	}
+
+	omegaverse_new_characters_new_females = {
+
+	}
+
+	omegaverse_new_characters_females = {
+
+	}
+}
+
+# ==========================================
+# GENDER + SUBTYPE PRESETS
+#
+# same presets as the settings menu (no custom)
+# omegaverse_apply_preset_rules_effect copies them
+# into the settings before the start roll
+# ==========================================
+omegaverse_gender_preset = {
+
+	categories = {
+		game_modes
+	}
+
+	default = omegaverse_gender_preset_recommended
+
+	omegaverse_gender_preset_recommended = {
+
+	}
+
+	omegaverse_gender_preset_alpha_omega = {
+
+	}
+
+	omegaverse_gender_preset_even = {
+
+	}
+}
+
+omegaverse_subtype_preset = {
+
+	categories = {
+		game_modes
+	}
+
+	default = omegaverse_subtype_preset_recommended
+
+	omegaverse_subtype_preset_recommended = {
+
+	}
+
+	omegaverse_subtype_preset_dominant_recessive = {
+
+	}
+
+	omegaverse_subtype_preset_even = {
+
+	}
+}

@@ -6,7 +6,16 @@
 # fated = destined, mate = claimed
 # a fated only counts once claimed as mate
 omegaverse_has_mate_trigger = {
-    any_relation = { type = omegaverse_mate }
+    any_relation = { type = omegaverse_mate is_alive = yes }
+}
+
+# scope: char, still bonded to a dead mate
+omegaverse_has_dead_mate_trigger = {
+    any_relation = {
+        type = omegaverse_mate
+        even_if_dead = yes
+        is_alive = no
+    }
 }
 
 # scope: char, alpha or omega
@@ -62,6 +71,14 @@ omegaverse_can_claim_mate_trigger = {
         ACTOR = $OWNER$
         RECIPIENT = $TARGET$
     }
+    # close family only if the faiths allow it, fated or not
+    $TARGET$ = {
+        custom_description = {
+            text = omegaverse_claim_mate_recipient_family
+            subject = $TARGET$
+            NOT = { omegaverse_is_mate_blocked_family_trigger = { CHARACTER = $OWNER$ } }
+        }
+    }
     trigger_if = {
         limit = { $OWNER$ = { has_relation_omegaverse_fated_mate = $TARGET$ } }
         always = yes
@@ -79,7 +96,6 @@ omegaverse_can_claim_mate_trigger = {
                 subject = $TARGET$
                 NOT = { omegaverse_has_mate_trigger = yes }
             }
-            NOT = { is_close_family_of = $OWNER$ }
         }
     }
 }

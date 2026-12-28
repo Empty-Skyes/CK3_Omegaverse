@@ -1,0 +1,157 @@
+﻿# ==========================================
+# OUR VERSIONS OF VANILLA RULES - GAME START
+#
+# new games only, runs the vanilla rule effects
+# same sex marriage: allowed_to_marry_same_sex_trigger
+# sexuality odds: zz_omegaverse_vanilla_values.txt
+# ==========================================
+omegaverse_vanilla_rules_game_start_effect = {
+    if = {
+        limit = {
+            omegaverse_recommended_rules_trigger = yes
+            NOT = { has_game_rule = accepted_same_sex_relations }
+        }
+        game_rule_accepted_same_sex_relations_effect = yes
+    }
+
+    # any other vanilla sexuality rule rolls by itself, w our odds
+    if = {
+        limit = {
+            omegaverse_recommended_rules_trigger = yes
+            has_game_rule = sexuality_distribution_default
+        }
+        game_rule_sexuality_distribution_effect = yes
+    }
+    # vanilla skips barons n their families
+    if = {
+        limit = { omegaverse_recommended_rules_trigger = yes }
+        every_living_character = {
+            limit = { NOT = { has_sexuality = bisexual } }
+            game_rule_sexuality_distribution_reroll_effect = yes
+        }
+    }
+
+    # vanillas equal does realms, faiths n martial customs
+    # but not the titles w their own law (france...)
+    if = {
+        limit = { omegaverse_recommended_rules_trigger = yes }
+        if = {
+            limit = { NOT = { has_game_rule = full_gender_equality } }
+            game_rule_full_gender_equality_effect = yes
+        }
+        every_ruler = {
+            every_held_title = {
+                limit = { can_title_have_law_general_trigger = yes }
+                omegaverse_equal_title_law_effect = yes
+            }
+        }
+        # e_hre has no holder in 867, the yearly laws get it later
+    }
+}
+
+# scope: title
+omegaverse_equal_title_law_effect = {
+    if = {
+        limit = {
+            OR = {
+                has_title_law = male_only_law
+                has_title_law = male_preference_law
+                has_title_law = female_preference_law
+                has_title_law = female_only_law
+            }
+        }
+        # same law group, replaces the old one
+        add_title_law = equal_law
+    }
+}
+
+# ==========================================
+# STAYS EQUAL - ONCE A YEAR
+#
+# new faiths, rites n cultures or changed doctrines n laws
+# go back to equal, only touches what differs
+# faiths first, the laws ask their doctrines
+# ==========================================
+omegaverse_yearly_equal_faiths_effect = {
+    every_religion_global = {
+        every_faith = {
+            every_faith_rite = { omegaverse_equal_rite_effect = yes }
+        }
+    }
+    every_culture_global = {
+        limit = {
+            OR = {
+                has_cultural_pillar = martial_custom_male_only
+                has_cultural_pillar = martial_custom_female_only
+            }
+        }
+        set_culture_pillar = martial_custom_equal
+    }
+}
+
+# scope: rite
+omegaverse_equal_rite_effect = {
+    if = {
+        limit = { NOT = { rite_has_doctrine = doctrine_gender_equal } }
+        change_rite_doctrine = doctrine_gender_equal
+    }
+    if = {
+        limit = { NOT = { rite_has_doctrine = doctrine_clerical_gender_either } }
+        change_rite_doctrine = doctrine_clerical_gender_either
+    }
+    if = {
+        limit = { NOT = { rite_has_doctrine = doctrine_homosexuality_accepted } }
+        change_rite_doctrine = doctrine_homosexuality_accepted
+    }
+    # the milder one counts for both, like vanilla
+    if = {
+        limit = {
+            rite_has_doctrine = doctrine_adultery_men_accepted
+            NOT = { rite_has_doctrine = doctrine_adultery_women_accepted }
+        }
+        change_rite_doctrine = doctrine_adultery_women_accepted
+    }
+    else_if = {
+        limit = {
+            rite_has_doctrine = doctrine_adultery_women_accepted
+            NOT = { rite_has_doctrine = doctrine_adultery_men_accepted }
+        }
+        change_rite_doctrine = doctrine_adultery_men_accepted
+    }
+    else_if = {
+        limit = {
+            rite_has_doctrine = doctrine_adultery_men_shunned
+            rite_has_doctrine = doctrine_adultery_women_crime
+        }
+        change_rite_doctrine = doctrine_adultery_women_shunned
+    }
+    else_if = {
+        limit = {
+            rite_has_doctrine = doctrine_adultery_women_shunned
+            rite_has_doctrine = doctrine_adultery_men_crime
+        }
+        change_rite_doctrine = doctrine_adultery_men_shunned
+    }
+}
+
+omegaverse_yearly_equal_laws_effect = {
+    every_ruler = {
+        if = {
+            limit = {
+                OR = {
+                    has_realm_law = male_only_law
+                    has_realm_law = male_preference_law
+                    has_realm_law = female_preference_law
+                    has_realm_law = female_only_law
+                }
+            }
+            add_realm_law_skip_effects = equal_law
+        }
+        every_held_title = {
+            limit = {
+                can_title_have_law_general_trigger = yes
+            }
+            omegaverse_equal_title_law_effect = yes
+        }
+    }
+}

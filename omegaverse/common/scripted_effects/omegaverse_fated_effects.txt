@@ -93,7 +93,10 @@ omegaverse_claim_fated_bond_effect = {
     # prev = the char claiming
     every_relation = {
         type = omegaverse_mate
-        limit = { NOT = { this = $FATED$ } }
+        limit = {
+            is_alive = yes
+            NOT = { this = $FATED$ }
+        }
         save_scope_as = omegaverse_cast_mate
         prev = {
             omegaverse_cast_aside_mate_effect = {
@@ -133,6 +136,23 @@ omegaverse_cast_aside_consequences_effect = {
     add_character_modifier = {
         modifier = omegaverse_severed_bond_modifier
         years = 5
+    }
+}
+
+# ==========================================
+# MATES - DEATH ENDS THE BOND
+#
+# scope: the survivor
+# vanilla can keep a relation to a dead char
+# only the mate bond goes, fated stays (once per life)
+# ==========================================
+omegaverse_remove_dead_mates_effect = {
+    every_relation = {
+        type = omegaverse_mate
+        even_if_dead = yes
+        limit = { is_alive = no }
+        save_temporary_scope_as = omegaverse_dead_mate
+        prev = { remove_relation_omegaverse_mate = scope:omegaverse_dead_mate }
     }
 }
 
@@ -186,9 +206,9 @@ omegaverse_fated_both_accepted_effect = {
     save_temporary_scope_as = omegaverse_fated_accepter
     if = {
         limit = {
-            NOT = { any_relation = { type = omegaverse_mate NOT = { this = $OTHER$ } } }
+            NOT = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = $OTHER$ } } }
             $OTHER$ = {
-                NOT = { any_relation = { type = omegaverse_mate NOT = { this = scope:omegaverse_fated_accepter } } }
+                NOT = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = scope:omegaverse_fated_accepter } } }
             }
         }
         # already mates, relation cant be set twice
@@ -201,12 +221,12 @@ omegaverse_fated_both_accepted_effect = {
         custom_tooltip = omegaverse_fated.0002.a.old_mate.tt
         hidden_effect = {
             if = {
-                limit = { any_relation = { type = omegaverse_mate NOT = { this = $OTHER$ } } }
+                limit = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = $OTHER$ } } }
                 trigger_event = { id = omegaverse_fated.0004 days = 1 }
             }
             $OTHER$ = {
                 if = {
-                    limit = { any_relation = { type = omegaverse_mate NOT = { this = scope:omegaverse_fated_accepter } } }
+                    limit = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = scope:omegaverse_fated_accepter } } }
                     trigger_event = { id = omegaverse_fated.0004 days = 1 }
                 }
             }
@@ -227,8 +247,8 @@ omegaverse_claim_mate_cast_aside_preview_effect = {
         limit = {
             $ACTOR$ = { has_relation_omegaverse_fated_mate = $RECIPIENT$ }
             OR = {
-                $ACTOR$ = { any_relation = { type = omegaverse_mate NOT = { this = $RECIPIENT$ } } }
-                $RECIPIENT$ = { any_relation = { type = omegaverse_mate NOT = { this = $ACTOR$ } } }
+                $ACTOR$ = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = $RECIPIENT$ } } }
+                $RECIPIENT$ = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = $ACTOR$ } } }
             }
         }
         custom_tooltip = omegaverse_claim_mate_cast_aside_header
@@ -236,7 +256,10 @@ omegaverse_claim_mate_cast_aside_preview_effect = {
             $ACTOR$ = {
                 every_relation = {
                     type = omegaverse_mate
-                    limit = { NOT = { this = $RECIPIENT$ } }
+                    limit = {
+                        is_alive = yes
+                        NOT = { this = $RECIPIENT$ }
+                    }
                     remove_relation_omegaverse_mate = prev
                     add_opinion = {
                         target = prev
@@ -252,7 +275,10 @@ omegaverse_claim_mate_cast_aside_preview_effect = {
             $RECIPIENT$ = {
                 every_relation = {
                     type = omegaverse_mate
-                    limit = { NOT = { this = $ACTOR$ } }
+                    limit = {
+                        is_alive = yes
+                        NOT = { this = $ACTOR$ }
+                    }
                     remove_relation_omegaverse_mate = prev
                     add_opinion = {
                         target = prev

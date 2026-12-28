@@ -1,0 +1,243 @@
+﻿# ==========================================
+# SWAP THE SEX OF A GENERATED CHAR
+#
+# scope: char, check omegaverse_generated_nobody_trigger first
+# script cant change the sex, so a new char takes their place
+# same age, culture n faith, same council seat / physician job
+# (n the education for it)
+# spouse: saved on the new one, wedding is after the
+# setup roll (omegaverse_start_weddings_effect)
+# ==========================================
+omegaverse_swap_sex_effect = {
+    hidden_effect = {
+        save_temporary_scope_as = omegaverse_old
+        if = {
+            limit = { is_female = yes }
+            omegaverse_create_swapped_effect = { SEX = male }
+        }
+        else = {
+            omegaverse_create_swapped_effect = { SEX = female }
+        }
+        if = {
+            limit = {
+                OR = {
+                    is_councillor = yes
+                    has_any_court_position = yes
+                    # captains
+                    employer ?= { government_has_flag = government_is_mercenary }
+                }
+            }
+            omegaverse_copy_education_effect = yes
+        }
+        if = {
+            limit = { is_councillor = yes }
+            omegaverse_swap_council_seat_effect = { POSITION = councillor_chancellor }
+            omegaverse_swap_council_seat_effect = { POSITION = councillor_steward }
+            omegaverse_swap_council_seat_effect = { POSITION = councillor_marshal }
+            omegaverse_swap_council_seat_effect = { POSITION = councillor_spymaster }
+            omegaverse_swap_chaplain_effect = yes
+        }
+        if = {
+            limit = { has_court_position = court_physician_court_position }
+            employer = {
+                replace_court_position = {
+                    recipient = scope:omegaverse_new
+                    holder = scope:omegaverse_old
+                    court_position = court_physician_court_position
+                }
+            }
+        }
+        if = {
+            limit = { exists = primary_spouse }
+            primary_spouse = { save_temporary_scope_as = omegaverse_old_spouse }
+            scope:omegaverse_new = {
+                set_variable = { name = omegaverse_start_spouse value = scope:omegaverse_old_spouse }
+            }
+            scope:omegaverse_old_spouse = { divorce = scope:omegaverse_old }
+        }
+        silent_disappearance_effect = yes
+    }
+}
+
+omegaverse_create_swapped_effect = {
+    if = {
+        limit = { exists = employer }
+        create_character = {
+            employer = scope:omegaverse_old.employer
+            gender = $SEX$
+            age = scope:omegaverse_old.age
+            culture = scope:omegaverse_old.culture
+            faith = scope:omegaverse_old.faith
+            rite = scope:omegaverse_old.rite
+            random_traits = yes
+            dynasty = none
+            save_temporary_scope_as = omegaverse_new
+        }
+    }
+    else = {
+        create_character = {
+            location = scope:omegaverse_old.location
+            gender = $SEX$
+            age = scope:omegaverse_old.age
+            culture = scope:omegaverse_old.culture
+            faith = scope:omegaverse_old.faith
+            rite = scope:omegaverse_old.rite
+            random_traits = yes
+            dynasty = none
+            save_temporary_scope_as = omegaverse_new
+        }
+    }
+}
+
+omegaverse_swap_council_seat_effect = {
+    if = {
+        limit = { has_council_position = $POSITION$ }
+        employer = {
+            assign_councillor_type = {
+                type = $POSITION$
+                target = scope:omegaverse_new
+                remove_existing_councillor = yes
+            }
+        }
+    }
+}
+
+# the flag (vanilla) keeps the game from picking someone else
+omegaverse_swap_chaplain_effect = {
+    if = {
+        limit = { has_council_position = councillor_court_chaplain }
+        employer = {
+            add_character_flag = { flag = pam_church_replacing_realm_priest days = 1 }
+            assign_councillor_type = {
+                type = councillor_court_chaplain
+                target = scope:omegaverse_new
+                remove_existing_councillor = yes
+            }
+            remove_character_flag = pam_church_replacing_realm_priest
+        }
+    }
+}
+
+omegaverse_copy_education_effect = {
+    scope:omegaverse_new = {
+        omegaverse_copy_trait_effect = { TRAIT = education_learning_1 }
+        omegaverse_copy_trait_effect = { TRAIT = education_learning_2 }
+        omegaverse_copy_trait_effect = { TRAIT = education_learning_3 }
+        omegaverse_copy_trait_effect = { TRAIT = education_learning_4 }
+        omegaverse_copy_trait_effect = { TRAIT = education_learning_5 }
+        omegaverse_copy_trait_effect = { TRAIT = education_diplomacy_1 }
+        omegaverse_copy_trait_effect = { TRAIT = education_diplomacy_2 }
+        omegaverse_copy_trait_effect = { TRAIT = education_diplomacy_3 }
+        omegaverse_copy_trait_effect = { TRAIT = education_diplomacy_4 }
+        omegaverse_copy_trait_effect = { TRAIT = education_diplomacy_5 }
+        omegaverse_copy_trait_effect = { TRAIT = education_stewardship_1 }
+        omegaverse_copy_trait_effect = { TRAIT = education_stewardship_2 }
+        omegaverse_copy_trait_effect = { TRAIT = education_stewardship_3 }
+        omegaverse_copy_trait_effect = { TRAIT = education_stewardship_4 }
+        omegaverse_copy_trait_effect = { TRAIT = education_stewardship_5 }
+        omegaverse_copy_trait_effect = { TRAIT = education_martial_1 }
+        omegaverse_copy_trait_effect = { TRAIT = education_martial_2 }
+        omegaverse_copy_trait_effect = { TRAIT = education_martial_3 }
+        omegaverse_copy_trait_effect = { TRAIT = education_martial_4 }
+        omegaverse_copy_trait_effect = { TRAIT = education_martial_5 }
+        omegaverse_copy_trait_effect = { TRAIT = education_intrigue_1 }
+        omegaverse_copy_trait_effect = { TRAIT = education_intrigue_2 }
+        omegaverse_copy_trait_effect = { TRAIT = education_intrigue_3 }
+        omegaverse_copy_trait_effect = { TRAIT = education_intrigue_4 }
+        omegaverse_copy_trait_effect = { TRAIT = education_intrigue_5 }
+        omegaverse_copy_trait_effect = { TRAIT = lifestyle_physician }
+    }
+}
+
+# scope:omegaverse_old -> scope
+omegaverse_copy_trait_effect = {
+    if = {
+        limit = {
+            has_trait = $TRAIT$
+            scope:omegaverse_old = { NOT = { has_trait = $TRAIT$ } }
+        }
+        remove_trait = $TRAIT$
+    }
+    else_if = {
+        limit = {
+            NOT = { has_trait = $TRAIT$ }
+            scope:omegaverse_old = { has_trait = $TRAIT$ }
+        }
+        add_trait = $TRAIT$
+    }
+}
+
+# ==========================================
+# ONE SEX - GAME START
+#
+# before the setup roll, so the new ones get rolled too
+# ==========================================
+omegaverse_start_sex_effect = {
+    omegaverse_mark_history_characters_effect = yes
+    every_living_character = {
+        limit = { omegaverse_swappable_start_character_trigger = yes }
+        add_to_temporary_list = omegaverse_start_swaps
+    }
+    every_in_list = {
+        list = omegaverse_start_swaps
+        omegaverse_swap_sex_effect = yes
+    }
+    every_living_character = {
+        limit = { has_character_flag = omegaverse_history_character }
+        remove_character_flag = omegaverse_history_character
+    }
+}
+
+# after the setup roll
+omegaverse_start_weddings_effect = {
+    every_living_character = {
+        limit = { has_variable = omegaverse_start_spouse }
+        save_temporary_scope_as = omegaverse_new
+        if = {
+            limit = {
+                var:omegaverse_start_spouse ?= {
+                    is_alive = yes
+                    is_married = no
+                }
+            }
+            var:omegaverse_start_spouse = {
+                marry = scope:omegaverse_new
+            }
+        }
+        remove_variable = omegaverse_start_spouse
+    }
+
+    # same sex couples: the generated one w/o kids fits the other
+    # (the ruler often has kids from before)
+    every_living_character = {
+        limit = {
+            is_lowborn = yes
+            is_ruler = no
+            is_ai = yes
+            is_adult = yes
+            omegaverse_wrong_sex_trigger = no
+            NOT = { any_child = { always = yes } }
+            primary_spouse ?= {
+                sex_same_as = prev
+                has_trait_with_flag = omegaverse_secondary_gender
+            }
+        }
+        save_temporary_scope_as = omegaverse_new
+        primary_spouse = { save_temporary_scope_as = omegaverse_old_spouse }
+        if = {
+            limit = {
+                NOT = { omegaverse_could_have_children_with_trigger = { CHARACTER = scope:omegaverse_old_spouse } }
+            }
+            if = {
+                limit = { scope:omegaverse_old_spouse = { omegaverse_could_be_sire_trigger = yes } }
+                omegaverse_settings_set_gender_effect = { GENDER = omega SUB = standard }
+            }
+            else = {
+                omegaverse_settings_set_gender_effect = { GENDER = alpha SUB = standard }
+            }
+        }
+        scope:omegaverse_old_spouse = {
+            omegaverse_keep_own_house_effect = { SPOUSE = scope:omegaverse_new }
+        }
+    }
+}

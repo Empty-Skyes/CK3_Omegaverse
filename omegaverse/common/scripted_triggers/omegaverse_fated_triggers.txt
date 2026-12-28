@@ -18,7 +18,7 @@ omegaverse_can_find_fated_mate_trigger = {
 omegaverse_is_fated_candidate_trigger = {
     NOT = { this = scope:omegaverse_fated_seeker }
     omegaverse_can_find_fated_mate_trigger = yes
-    NOT = { is_close_or_extended_family_of = scope:omegaverse_fated_seeker }
+    NOT = { omegaverse_is_fated_blocked_family_trigger = { CHARACTER = scope:omegaverse_fated_seeker } }
     OR = {
         AND = {
             has_trait_with_flag = omegaverse_alpha_gender

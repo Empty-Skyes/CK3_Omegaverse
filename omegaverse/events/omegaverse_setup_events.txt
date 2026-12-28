@@ -2,7 +2,6 @@
 
 # ==========================================
 # EXISTING SAVE INITIALIZATION
-# was 0000, ids cant be 0 (error.log)
 # ==========================================
 omegaverse_setup.0002 = {
     type = character_event
@@ -34,6 +33,19 @@ omegaverse_setup.0001 = {
         desc = omegaverse_setup.0001.d
         desc = omegaverse_setup.0001.d2
         desc = omegaverse_setup.0001.d3
+    }
+
+    # info pages, back comes here again
+    option = {
+        name = omegaverse_settings.6001.t
+        custom_tooltip = omegaverse_settings.0001.guide_tt
+        hidden_effect = {
+            save_scope_value_as = {
+                name = omegaverse_guide_from_setup
+                value = yes
+            }
+            trigger_event = { id = omegaverse_settings.6001 }
+        }
     }
 
     option = {

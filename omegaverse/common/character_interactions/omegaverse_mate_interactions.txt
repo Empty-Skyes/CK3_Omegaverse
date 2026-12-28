@@ -94,10 +94,3 @@ omegaverse_claim_mate_interaction = {
         }
     }
 }
-
-# ==========================================
-# MATES - BREAK
-#
-# removed: bonds only end by death or fate
-# old code in mod/_to_delete
-# ==========================================

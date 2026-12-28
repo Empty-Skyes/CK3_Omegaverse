@@ -3,9 +3,9 @@
  # PREGNANCY
  # ==========================================
  trait_omegaverse_carrying_child:0 "Pregnant"
- trait_omegaverse_carrying_child_desc:0 "This character is carrying a child and will give birth."
- trait_omegaverse_carrying_child_character_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] is carrying a child."
-
+ trait_omegaverse_carrying_child_desc:0 "This character is carrying a child."
+ trait_omegaverse_carrying_child_character_desc:0 "[ROOT.Char.GetFirstNameNoTooltip] has been carrying a child for [SCOPE.ScriptValue('omegaverse_pregnancy_month')] months."
+ 
  # ==========================================
  # ALPHAS
  # ==========================================

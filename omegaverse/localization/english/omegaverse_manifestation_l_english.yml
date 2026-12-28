@@ -40,6 +40,21 @@
  
  omegaverse_parent_manifestation_desc_fallback:0 "At last, the uncertainty surrounding [ROOT.Char.GetFirstName]'s secondary gender comes to an end. \nThe questions surrounding [ROOT.Char.GetHerHis]'s nature finally have an answer."
  # ==========================================
+ # CHILDLESS BETROTHAL
+ # ==========================================
+ omegaverse_name_you:0 "you"
+ omegaverse_name_first:0 "[ROOT.Char.GetFirstName]"
+ omegaverse_manifestation.0004.t:0 "A Childless Match"
+ omegaverse_manifestation.0004.d:0 "[omegaverse_betrothal_ours.Custom('OmegaverseFirstNameOrYou')|U] and [omegaverse_betrothal_theirs.Custom('OmegaverseFirstNameOrYou')] are promised to each other. Now that both have shown their secondary gender it's clear: they cannot have children together.\n\nShould the betrothal stand?"
+ omegaverse_manifestation.0004.d_self:0 "You and [omegaverse_betrothal_theirs.Custom('OmegaverseFirstNameOrYou')] are promised to each other. Now that you both have shown your secondary gender it's clear: the two of you cannot have children together.\n\nShould the betrothal stand?"
+ omegaverse_manifestation.0004.a:0 "Keep the Betrothal"
+ omegaverse_manifestation.0004.b:0 "Break the Betrothal"
+ omegaverse_manifestation.0005.d_end:0 "\n\nNow that both have shown their secondary gender it's clear that the match would stay without children. I hope you understand that this is no slight against your family."
+ omegaverse_manifestation.0005.a:0 "A shame, but understandable."
+ omegaverse_childless_betrothal_opinion:0 "Broke a Childless Betrothal"
+ omegaverse_betrothal_on_hold_tt:0 "It is still being decided if this [betrothal|E] stands"
+
+ # ==========================================
  # HINTS
  # ==========================================
  omegaverse_manifestation.4010.t:0 "Something Unusual"

@@ -1,0 +1,194 @@
+﻿# ==========================================
+# SWAPPED HISTORY FAMILIES
+#
+# scope: parent, adult w/o a secondary gender
+# ==========================================
+omegaverse_start_swapped_unrolled_trigger = {
+    is_alive = yes
+    age >= 16
+    NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+    NOT = { has_trait = omegaverse_unrevealed_secondary_gender }
+}
+
+# ==========================================
+# SWAP PREMADE CHARACTERS
+#
+# who gets a copy (omegaverse_history_swap_effect)
+# ==========================================
+omegaverse_history_swap_rule_trigger = {
+    OR = {
+        has_game_rule = omegaverse_new_characters_males
+        has_game_rule = omegaverse_new_characters_females
+    }
+}
+
+# left out:
+# - rulers at war, script cant hand over a war
+# - clergy, if their faith doesnt allow the new sex
+# - holy orders (male / female order laws)
+# - pregnant, imprisoned, travelling, in an army
+omegaverse_history_swap_trigger = {
+    is_alive = yes
+    omegaverse_wrong_sex_trigger = yes
+    NOR = {
+        is_pregnant = yes
+        is_imprisoned = yes
+        is_travelling = yes
+        is_in_army = yes
+        is_at_war = yes
+        government_has_flag = government_is_holy_order
+    }
+    trigger_if = {
+        limit = {
+            OR = {
+                government_has_flag = government_is_theocracy
+                government_has_flag = government_is_ecclesiastical
+                has_council_position = councillor_court_chaplain
+            }
+        }
+        rite = { omegaverse_new_sex_can_be_clergy_trigger = yes }
+    }
+}
+
+# scope: kid, both parents have the same sex now
+omegaverse_hs_bearer_gets_slot_trigger = {
+    trigger_if = {
+        limit = {
+            omegaverse_hs_was_ruler_trigger = { CHARACTER = scope:omegaverse_hs_bearer }
+            NOT = { omegaverse_hs_was_ruler_trigger = { CHARACTER = scope:omegaverse_hs_sire } }
+        }
+        always = yes
+    }
+    trigger_else_if = {
+        limit = {
+            omegaverse_hs_was_ruler_trigger = { CHARACTER = scope:omegaverse_hs_sire }
+            NOT = { omegaverse_hs_was_ruler_trigger = { CHARACTER = scope:omegaverse_hs_bearer } }
+        }
+        always = no
+    }
+    # both rule -> nobody loses their only heirs
+    # (daurama has one son, bayajidda two others)
+    trigger_else_if = {
+        limit = {
+            has_character_flag = omegaverse_hs_bearers_heir
+            omegaverse_hs_was_ruler_trigger = { CHARACTER = scope:omegaverse_hs_bearer }
+        }
+        always = yes
+    }
+    trigger_else = {
+        exists = house
+        scope:omegaverse_hs_bearer.house ?= house
+        NOT = { scope:omegaverse_hs_sire.house ?= house }
+    }
+}
+
+# copies get their titles later, so ask the old one
+omegaverse_hs_was_ruler_trigger = {
+    $CHARACTER$ = {
+        is_alive = yes
+        trigger_if = {
+            limit = { exists = var:omegaverse_hs_old }
+            var:omegaverse_hs_old = { is_ruler = yes }
+        }
+        trigger_else = {
+            is_ruler = yes
+        }
+    }
+}
+
+# scope: kid before the swap
+# their father has kids w others, their mother doesnt
+omegaverse_hs_mothers_only_heir_trigger = {
+    is_alive = yes
+    exists = father
+    exists = mother
+    save_temporary_scope_as = omegaverse_hs_heir_check
+    father = {
+        any_child = {
+            NOT = { is_child_of = scope:omegaverse_hs_heir_check.mother }
+        }
+    }
+    mother = {
+        NOT = {
+            any_child = {
+                NOT = { is_child_of = scope:omegaverse_hs_heir_check.father }
+            }
+        }
+    }
+}
+
+# scope: councillor, scope:omegaverse_hs_council = whose council
+# $VALID$ = vanillas can_be_..._trigger, merchants have no seats
+omegaverse_hs_seat_trigger = {
+    is_alive = yes
+    NOT = { this = scope:omegaverse_hs_council }
+    OR = {
+        employer ?= scope:omegaverse_hs_council
+        liege ?= scope:omegaverse_hs_council
+    }
+    scope:omegaverse_hs_council = {
+        NOT = { government_has_flag = government_is_merchant }
+    }
+    $VALID$ = { COURT_OWNER = scope:omegaverse_hs_council }
+}
+
+# scope: kid, var is also used by pregnancies so it only
+# counts w the parents list. dead ones hold no vars
+omegaverse_hs_known_parent_trigger = {
+    is_alive = yes
+    exists = var:$VAR$
+    is_target_in_variable_list = { name = omegaverse_parents target = var:$VAR$ }
+}
+
+# ==========================================
+# SWEEP
+#
+# omegaverse_sweep_effects.txt
+# ==========================================
+omegaverse_hs_late_trigger = {
+    has_global_variable = omegaverse_sweep_running
+}
+
+omegaverse_sweep_rule_trigger = {
+    omegaverse_one_sex_trigger = yes
+    # new characters: the ones who stay need their flag first
+    OR = {
+        omegaverse_history_swap_rule_trigger = yes
+        has_global_variable = omegaverse_sweep_ready
+    }
+}
+
+# not now -> next sweep
+omegaverse_sweep_trigger = {
+    omegaverse_history_swap_trigger = yes
+    is_ai = yes
+    is_hostage = no
+    NOR = {
+        has_character_flag = omegaverse_history_stays
+        has_character_flag = omegaverse_hs_war_claimant
+        exists = involved_activity
+        # the players schemes would just end
+        any_targeting_scheme = {
+            scheme_owner = { is_ai = no }
+        }
+        # a pregnancy would lose its other parent
+        any_spouse = { is_pregnant = yes }
+        any_concubine = { is_pregnant = yes }
+        concubinist ?= { is_pregnant = yes }
+        any_relation = {
+            type = lover
+            is_pregnant = yes
+        }
+    }
+}
+
+# scope: old one, before the swap
+omegaverse_hs_late_has_family_trigger = {
+    OR = {
+        any_child = { even_if_dead = yes }
+        has_variable_list = omegaverse_children
+        any_spouse = { sex_opposite_of = scope:omegaverse_hs_old }
+        any_concubine = { sex_opposite_of = scope:omegaverse_hs_old }
+        concubinist ?= { sex_opposite_of = scope:omegaverse_hs_old }
+    }
+}

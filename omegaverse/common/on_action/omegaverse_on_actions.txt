@@ -1,6 +1,14 @@
 ﻿on_game_start_after_lobby = {
     on_actions = {
+		omegaverse_vanilla_rules_game_start
+		omegaverse_start_sex
+		omegaverse_history_swap
 		omegaverse_initialization
+		omegaverse_start_weddings
+		omegaverse_history_swap_weddings
+		omegaverse_sweep_prepare
+		delay = { days = 10 }
+		omegaverse_sweep
 	} 
 }
 
@@ -24,6 +32,104 @@ omegaverse_initialization = {
         # rest of logic moved to initialize save FROM initial_setup!
         remove_global_variable = omegaverse_lobby_init
     }
+}
+
+# only males / only females, the swap is before the setup
+# roll n the weddings after it (needs the genders)
+omegaverse_start_sex = {
+    trigger = { omegaverse_one_sex_trigger = yes }
+    effect = { omegaverse_start_sex_effect = yes }
+}
+
+omegaverse_start_weddings = {
+    trigger = { omegaverse_one_sex_trigger = yes }
+    effect = {
+        # no cycle events from here either (LOBBY INIT)
+        set_global_variable = {
+            name = omegaverse_lobby_init
+            value = yes
+        }
+        omegaverse_start_weddings_effect = yes
+        remove_global_variable = omegaverse_lobby_init
+    }
+}
+
+# ==========================================
+# SWAP PREMADE CHARACTERS
+#
+# before the setup, the copies n their families get
+# rolled there. presets first bc parents are rolled here,
+# lobby init is removed again by omegaverse_initialization
+# ==========================================
+omegaverse_history_swap = {
+    trigger = { omegaverse_history_swap_rule_trigger = yes }
+    effect = {
+        set_global_variable = {
+            name = omegaverse_lobby_init
+            value = yes
+        }
+        omegaverse_apply_preset_rules_effect = yes
+        omegaverse_history_swap_effect = yes
+    }
+}
+
+omegaverse_history_swap_weddings = {
+    trigger = { omegaverse_history_swap_rule_trigger = yes }
+    effect = {
+        set_global_variable = {
+            name = omegaverse_lobby_init
+            value = yes
+        }
+        omegaverse_history_swap_weddings_effect = yes
+        remove_global_variable = omegaverse_lobby_init
+    }
+}
+
+omegaverse_vanilla_rules_game_start = {
+    effect = {
+        omegaverse_vanilla_rules_game_start_effect = yes
+    }
+}
+
+# full equality: keeps it equal
+# not on january 1st, everything else runs there already
+yearly_global_pulse = {
+    on_actions = {
+        delay = { days = 45 }
+        omegaverse_yearly_equal_faiths
+        delay = { days = 55 }
+        omegaverse_yearly_equal_laws
+        delay = { days = 20 }
+        omegaverse_sweep
+        delay = { days = 110 }
+        omegaverse_sweep
+        delay = { days = 200 }
+        omegaverse_sweep
+        delay = { days = 290 }
+        omegaverse_sweep
+    }
+}
+
+# only males / only females: swaps whoever is left
+# omegaverse_sweep_effects.txt
+omegaverse_sweep_prepare = {
+    trigger = { omegaverse_one_sex_trigger = yes }
+    effect = { omegaverse_sweep_prepare_effect = yes }
+}
+
+omegaverse_sweep = {
+    trigger = { omegaverse_sweep_rule_trigger = yes }
+    effect = { omegaverse_sweep_effect = yes }
+}
+
+omegaverse_yearly_equal_faiths = {
+    trigger = { omegaverse_recommended_rules_trigger = yes }
+    effect = { omegaverse_yearly_equal_faiths_effect = yes }
+}
+
+omegaverse_yearly_equal_laws = {
+    trigger = { omegaverse_recommended_rules_trigger = yes }
+    effect = { omegaverse_yearly_equal_laws_effect = yes }
 }
 
 # ==========================================
@@ -89,6 +195,9 @@ on_birth_child = {
 } 
 
 omegaverse_vanilla_genetics = {
+    trigger = {
+        omegaverse_setup_done_trigger = yes
+    }
     effect = {
         omegaverse_assign_vanilla_child_abo = yes
     }
@@ -132,13 +241,13 @@ omegaverse_legitimized_claims = {
         NOT = { has_trait = bastard }
     }
     effect = {
-        if = {
-            limit = { exists = var:omegaverse_bearer }
-            omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_bearer }
-        }
-        if = {
-            limit = { omegaverse_has_valid_birth_sire_trigger = yes }
-            omegaverse_give_sire_claims_effect = { SIRE = var:omegaverse_sire }
+        save_temporary_scope_as = omegaverse_lc_child
+        every_in_list = {
+            variable = omegaverse_parents
+            save_temporary_scope_as = omegaverse_lc_parent
+            scope:omegaverse_lc_child = {
+                omegaverse_give_sire_claims_effect = { SIRE = scope:omegaverse_lc_parent }
+            }
         }
     }
 }
@@ -174,6 +283,8 @@ omegaverse_heritage_exposed_check = {
 
 on_16th_birthday = { 
 	on_actions = {
+        omegaverse_betrothed_manifestation_action
+
         delay = {
             months = 1
         }
@@ -181,6 +292,17 @@ on_16th_birthday = {
 		omegaverse_manifestation_action 
 	} 
 } 
+
+# betrothed ones manifest on the birthday itself (ai n player)
+# else they can marry before we know
+omegaverse_betrothed_manifestation_action = {
+    trigger = {
+        is_betrothed = yes
+    }
+    events = {
+        omegaverse_manifestation.0001
+    }
+}
 
 omegaverse_manifestation_action = {
     events = {
@@ -220,13 +342,89 @@ on_guest_arrived_from_pool = {
 on_character_created = {
 	on_actions = {
         omegaverse_ensure_abo_action
+        omegaverse_new_court_sex
     }
 }
 
 omegaverse_ensure_abo_action = {
+    trigger = {
+        omegaverse_setup_done_trigger = yes
+    }
     effect = {
         omegaverse_ensure_abo = yes
     }
+}
+
+# ==========================================
+# SEX OF NEW COURTS
+#
+# the game fills the court of a new ruler, mercenary bands
+# n the pool itself, half n half
+# only males / only females: swap the wrong ones a day later
+# (their employer is set by then)
+# omegaverse_swap_sex_effect
+# ==========================================
+omegaverse_new_court_sex = {
+    trigger = {
+        omegaverse_one_sex_trigger = yes
+        omegaverse_wrong_sex_trigger = yes
+        is_adult = yes
+        is_lowborn = yes
+    }
+    effect = {
+        if = {
+            limit = {
+                OR = {
+                    scope:creation_reason ?= flag:pool
+                    scope:creation_reason ?= flag:guests
+                }
+            }
+            trigger_event = {
+                on_action = omegaverse_new_wanderer_sex_swap
+                days = 1
+            }
+        }
+        else = {
+            trigger_event = {
+                on_action = omegaverse_new_court_sex_swap
+                days = 1
+            }
+        }
+    }
+}
+
+omegaverse_new_wanderer_sex_swap = {
+    trigger = {
+        omegaverse_swappable_new_wanderer_trigger = yes
+    }
+    effect = {
+        omegaverse_swap_sex_effect = yes
+    }
+}
+
+omegaverse_new_court_sex_swap = {
+    trigger = {
+        omegaverse_swappable_new_courtier_trigger = yes
+    }
+    effect = {
+        omegaverse_swap_sex_effect = yes
+    }
+}
+
+# ai rulers look for spouses of their own sex
+# omegaverse_same_sex_match_effects.txt
+random_yearly_playable_pulse = {
+    on_actions = { omegaverse_same_sex_matches }
+}
+
+omegaverse_same_sex_matches = {
+    trigger = {
+        is_ai = yes
+        omegaverse_setup_done_trigger = yes
+        omegaverse_one_sex_trigger = yes
+        allowed_to_marry_same_sex_trigger = yes
+    }
+    effect = { omegaverse_same_sex_matches_effect = yes }
 }
 
 # conception pulse
@@ -238,6 +436,8 @@ quarterly_playable_pulse = {
         omegaverse_pregnancy_cleanup_pulse
         omegaverse_conception_pulse
         omegaverse_court_conception_pulse
+        omegaverse_monthly_conception_pulse
+        omegaverse_outside_court_conception_pulse
 
         delay = {
             months = 1
@@ -246,6 +446,8 @@ quarterly_playable_pulse = {
         omegaverse_pregnancy_cleanup_pulse
         omegaverse_conception_pulse
         omegaverse_court_conception_pulse
+        omegaverse_monthly_conception_pulse
+        omegaverse_outside_court_conception_pulse
 
         delay = {
             months = 2
@@ -254,6 +456,8 @@ quarterly_playable_pulse = {
         omegaverse_pregnancy_cleanup_pulse
         omegaverse_conception_pulse
         omegaverse_court_conception_pulse
+        omegaverse_monthly_conception_pulse
+        omegaverse_outside_court_conception_pulse
     }
 }
 
@@ -281,16 +485,51 @@ omegaverse_pregnancy_cleanup_pulse = {
 omegaverse_court_conception_pulse = {
     effect = {
         every_courtier = {
-            limit = {
-                is_adult = yes
-                NOT = { has_trait = omegaverse_carrying_child }
-                NOT = { has_character_flag = omegaverse_pregnancy_pending }
-                any_memory = {
-                    has_memory_type = had_sex
-                    NOT = { has_variable = omegaverse_conception_checked }
-                }
-            }
+            limit = { omegaverse_has_unchecked_sex_memory_trigger = yes }
             trigger_event = omegaverse_pregnancy.0010
+        }
+    }
+}
+
+# ruler + court, no sex needed
+omegaverse_monthly_conception_pulse = {
+    effect = {
+        if = {
+            limit = { omegaverse_can_roll_monthly_conception_trigger = yes }
+            omegaverse_monthly_conception_effect = yes
+        }
+        every_courtier = {
+            limit = { omegaverse_can_roll_monthly_conception_trigger = yes }
+            omegaverse_monthly_conception_effect = yes
+        }
+    }
+}
+
+# who the ruler + court pulses miss
+omegaverse_outside_court_conception_pulse = {
+    effect = {
+        # consort in no court, eg lost their land n wanders around
+        every_consort = {
+            limit = {
+                is_ruler = no
+                is_courtier = no
+            }
+            omegaverse_check_conception_effect = yes
+        }
+        # barons arent playable -> no pulse of their own
+        every_vassal = {
+            limit = { highest_held_title_tier = tier_barony }
+            omegaverse_check_conception_effect = yes
+            every_consort = {
+                limit = {
+                    is_ruler = no
+                    OR = {
+                        is_courtier = no
+                        is_courtier_of = prev
+                    }
+                }
+                omegaverse_check_conception_effect = yes
+            }
         }
     }
 }
@@ -337,12 +576,19 @@ random_yearly_everyone_pulse = {
 
         delay = { months = 1 }
         omegaverse_fated_yearly_pulse
+
+        delay = { months = 1 }
+        omegaverse_dead_mate_cleanup
+
+        delay = { months = 1 }
+        omegaverse_slotless_claims_yearly
     }
 }
 
 # abo, scent or pregnancy suppression missing
 omegaverse_abo_fallback_pulse = {
     trigger = {
+        omegaverse_setup_done_trigger = yes
         is_alive = yes
         OR = {
             NOT = { has_trait_with_flag = omegaverse_secondary_gender }
@@ -372,6 +618,7 @@ omegaverse_manifestation_fallback_pulse = {
 
     effect = {
         omegaverse_reveal_secondary_gender = yes
+        omegaverse_check_childless_betrothal_effect = yes
     }
 }
 
@@ -407,6 +654,7 @@ omegaverse_cycle_fallback_pulse = {
 # family lists missing
 omegaverse_family_fallback_pulse = {
     trigger = {
+        omegaverse_setup_done_trigger = yes
         is_alive = yes
         NOT = { has_character_flag = omegaverse_family_lists_initialized }
     }
@@ -419,6 +667,7 @@ omegaverse_family_fallback_pulse = {
 # old omegaverse kid w/o sire in vanilla slot
 omegaverse_parentage_fallback_pulse = {
     trigger = {
+        omegaverse_setup_done_trigger = yes
         is_alive = yes
         OR = {
             AND = {
@@ -520,7 +769,6 @@ on_death_relation_omegaverse_fated_mate = {
 # MATES
 # ==========================================
 
-# death, root dies, scope:target is the mate
 # milder than fated, stress + toast
 on_death_relation_omegaverse_mate = {
     effect = {
@@ -538,7 +786,26 @@ on_death_relation_omegaverse_mate = {
                     add_stress = medium_stress_gain
                 }
             }
+            # a day later, the fated grief still checks the bond
+            if = {
+                limit = { is_alive = yes }
+                trigger_event = {
+                    on_action = omegaverse_dead_mate_cleanup
+                    days = 1
+                }
+            }
         }
+    }
+}
+
+# also yearly for survivors in older saves
+omegaverse_dead_mate_cleanup = {
+    trigger = {
+        is_alive = yes
+        omegaverse_has_dead_mate_trigger = yes
+    }
+    effect = {
+        omegaverse_remove_dead_mates_effect = yes
     }
 }
 
@@ -553,11 +820,33 @@ on_death_relation_omegaverse_mate = {
 on_pregnancy_mother = {
     on_actions = {
         omegaverse_vanilla_pregnancy_guard
+        omegaverse_vanilla_pregnancy_sex
     }
 }
 
-# no more fertility -10 (engine hid them from marriage lists)
-# so vanilla conceives normally n we end the wrong ones here:
+# only males / only females, ours is rolled at conception
+omegaverse_vanilla_pregnancy_sex = {
+    trigger = {
+        is_pregnant = yes
+        omegaverse_one_sex_trigger = yes
+    }
+    effect = {
+        # the guard above can end it after our trigger was checked
+        if = {
+            limit = {
+                is_pregnant = yes
+                omegaverse_only_males_trigger = yes
+            }
+            set_pregnancy_gender = male
+        }
+        else_if = {
+            limit = { is_pregnant = yes }
+            set_pregnancy_gender = female
+        }
+    }
+}
+
+# vanilla conceives normally, we end the wrong ones here:
 # mother cant carry (fem alpha) or real father cant sire (male omega)
 omegaverse_vanilla_pregnancy_guard = {
     trigger = {
@@ -599,6 +888,7 @@ omegaverse_remove_stuck_pregnant_trait = {
 on_death = {
     on_actions = {
         omegaverse_family_death_mirror
+        omegaverse_slotless_claims_death
     }
 }
 
@@ -623,5 +913,191 @@ omegaverse_claim_mate_ongoing = {
         100 = omegaverse_mate.1001 # scent
         100 = omegaverse_mate.1002 # gift
         100 = omegaverse_mate.1003 # time together
+    }
+}
+
+# ==========================================
+# SLOTLESS PARENT CLAIMS
+#
+# kid w/o vanilla slot for a parent gets claims
+# on all their titles, like vanilla implicit claims
+# gain -> new claims, lost -> claim goes (day later,
+# so the title has its new holder), death -> stay
+# yearly: only kids w our claims, catches law n bastard changes
+# ==========================================
+on_title_gain = {
+    on_actions = {
+        omegaverse_slotless_claims_gain
+    }
+}
+
+on_title_lost = {
+    on_actions = {
+        delay = { days = 1 }
+        omegaverse_slotless_claims_lost
+    }
+}
+
+omegaverse_slotless_claims_gain = {
+    trigger = {
+        omegaverse_setup_done_trigger = yes
+        OR = {
+            has_variable_list = omegaverse_children
+            has_variable_list = omegaverse_slotless_claims
+        }
+    }
+    effect = {
+        save_temporary_scope_as = omegaverse_sc_parent
+        every_in_list = {
+            variable = omegaverse_children
+            limit = { is_alive = yes }
+            omegaverse_sync_slotless_claims_effect = { PARENT = scope:omegaverse_sc_parent }
+        }
+        # got a title we had a claim on
+        omegaverse_clean_slotless_claims_effect = yes
+    }
+}
+
+omegaverse_slotless_claims_lost = {
+    trigger = {
+        omegaverse_setup_done_trigger = yes
+        has_variable_list = omegaverse_children
+    }
+    effect = {
+        every_in_list = {
+            variable = omegaverse_children
+            limit = {
+                is_alive = yes
+                has_variable_list = omegaverse_slotless_claims
+            }
+            omegaverse_clean_slotless_claims_effect = yes
+        }
+    }
+}
+
+omegaverse_slotless_claims_death = {
+    trigger = {
+        has_variable_list = omegaverse_children
+    }
+    effect = {
+        save_temporary_scope_as = omegaverse_sc_parent
+        every_in_list = {
+            variable = omegaverse_children
+            limit = {
+                is_alive = yes
+                has_variable_list = omegaverse_slotless_claims
+            }
+            omegaverse_keep_slotless_claims_effect = { PARENT = scope:omegaverse_sc_parent }
+        }
+    }
+}
+
+# omegaverse kids only (also gives old saves full claims)
+omegaverse_slotless_claims_yearly = {
+    trigger = {
+        omegaverse_setup_done_trigger = yes
+        is_alive = yes
+        OR = {
+            has_character_flag = omegaverse_child
+            has_variable_list = omegaverse_slotless_claims
+        }
+    }
+    effect = {
+        save_temporary_scope_as = omegaverse_sc_child
+        every_in_list = {
+            variable = omegaverse_parents
+            save_temporary_scope_as = omegaverse_sc_parent
+            scope:omegaverse_sc_child = {
+                omegaverse_add_slotless_claims_effect = { PARENT = scope:omegaverse_sc_parent }
+            }
+        }
+        omegaverse_clean_slotless_claims_effect = yes
+    }
+}
+
+# ==========================================
+# CHILDRENS HOUSE PICK AT THE WEDDING
+# root = major partner, scope:spouse = minor
+# pick from the popup wins over the betrothal
+# ==========================================
+on_marriage = {
+    on_actions = {
+        omegaverse_house_pick_wedding
+        omegaverse_ai_two_women_house
+        omegaverse_ai_same_sex_house
+    }
+}
+
+# two ai women: the game always saves bearers house,
+# default is the sires like other couples
+# (omegaverse_ai_same_sex_house can still change it after)
+omegaverse_ai_two_women_house = {
+    trigger = {
+        omegaverse_setup_done_trigger = yes
+        is_ai = yes
+        is_female = yes
+        scope:spouse = {
+            is_ai = yes
+            is_female = yes
+        }
+        omegaverse_could_have_children_with_trigger = { CHARACTER = scope:spouse }
+        NOR = {
+            omegaverse_picked_bearers_house_trigger = { TARGET = scope:spouse }
+            omegaverse_picked_sires_house_trigger = { TARGET = scope:spouse }
+            is_target_in_variable_list = { name = omegaverse_lineality_swapped target = scope:spouse }
+        }
+    }
+    effect = {
+        # saves from older versions can fire this w no spouse
+        if = {
+            limit = { exists = scope:spouse }
+            omegaverse_pick_house_effect = { TARGET = scope:spouse BEARER = no }
+        }
+    }
+}
+
+# only males / only females: two men always get the sires
+# house n two women the bearers, so an ai ruler could lose theirs
+omegaverse_ai_same_sex_house = {
+    trigger = {
+        omegaverse_one_sex_trigger = yes
+        is_ai = yes
+        scope:spouse = { is_ai = yes }
+        sex_same_as = scope:spouse
+        omegaverse_could_have_children_with_trigger = { CHARACTER = scope:spouse }
+        NOR = {
+            omegaverse_picked_bearers_house_trigger = { TARGET = scope:spouse }
+            omegaverse_picked_sires_house_trigger = { TARGET = scope:spouse }
+        }
+    }
+    effect = {
+        if = {
+            limit = { omegaverse_keeps_house_with_trigger = { SPOUSE = scope:spouse } }
+            omegaverse_keep_own_house_effect = { SPOUSE = scope:spouse }
+        }
+        else_if = {
+            limit = {
+                scope:spouse = { omegaverse_keeps_house_with_trigger = { SPOUSE = root } }
+            }
+            scope:spouse = { omegaverse_keep_own_house_effect = { SPOUSE = root } }
+        }
+    }
+}
+
+omegaverse_house_pick_wedding = {
+    trigger = {
+        OR = {
+            omegaverse_picked_bearers_house_trigger = { TARGET = scope:spouse }
+            omegaverse_picked_sires_house_trigger = { TARGET = scope:spouse }
+        }
+    }
+    effect = {
+        if = {
+            limit = { omegaverse_picked_bearers_house_trigger = { TARGET = scope:spouse } }
+            omegaverse_pick_house_effect = { TARGET = scope:spouse BEARER = yes }
+        }
+        else = {
+            omegaverse_pick_house_effect = { TARGET = scope:spouse BEARER = no }
+        }
     }
 }

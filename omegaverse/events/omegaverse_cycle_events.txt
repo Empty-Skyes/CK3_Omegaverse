@@ -97,9 +97,7 @@ omegaverse_cycle.0010 = {
                 }
             }
             else = {
-                trigger_event = {
-                    id = omegaverse_cycle.1012
-                }
+                omegaverse_recurring_cycle_notice_effect = { EVENT = 1012 }
             }
 
             trigger_event = {
@@ -160,9 +158,7 @@ omegaverse_cycle.0010 = {
                     }
                 }
                 else = {
-                    trigger_event = {
-                        id = omegaverse_cycle.1013
-                    }
+                    omegaverse_recurring_cycle_notice_effect = { EVENT = 1013 }
                 }
 
                 trigger_event = {

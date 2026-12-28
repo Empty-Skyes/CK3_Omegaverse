@@ -1,0 +1,210 @@
+﻿# ==========================================
+# CHILDLESS BETROTHAL CHECK
+#
+# runs once when a gender is revealed at 16
+# ai side -> one roll to break it
+# player side -> popup, keep or break
+# breaking = the vanilla interaction, but w mild
+# costs (omegaverse_childless_break_costs_effect)
+# ==========================================
+
+# scope: char who just got revealed
+omegaverse_check_childless_betrothal_effect = {
+    if = {
+        limit = { is_betrothed = yes }
+        save_temporary_scope_as = omegaverse_betrothal_a
+        betrothed = { save_temporary_scope_as = omegaverse_betrothal_b }
+
+        if = {
+            limit = {
+                omegaverse_is_childless_betrothal_trigger = { PARTNER = scope:omegaverse_betrothal_b }
+            }
+            omegaverse_find_betrothal_decider_effect = { SIDE = a }
+            omegaverse_find_betrothal_decider_effect = { SIDE = b }
+
+            # ai first, if it breaks it the player gets a letter
+            # n no popup. ai keeps promised grand weddings
+            if = {
+                limit = {
+                    scope:omegaverse_betrothal_a = { has_been_promised_grand_wedding = no }
+                    scope:omegaverse_betrothal_b = { has_been_promised_grand_wedding = no }
+                }
+                omegaverse_ai_betrothal_roll_effect = { SIDE = a PARTNER = b }
+                omegaverse_ai_betrothal_roll_effect = { SIDE = b PARTNER = a }
+            }
+            omegaverse_player_betrothal_popup_effect = { SIDE = a PARTNER = b }
+            omegaverse_player_betrothal_popup_effect = { SIDE = b PARTNER = a }
+        }
+    }
+}
+
+# who decides for $SIDE$ (a/b), same rules as vanilla
+# (break_betrothal_valid_target_trigger)
+omegaverse_find_betrothal_decider_effect = {
+    scope:omegaverse_betrothal_$SIDE$ = {
+        # player
+        if = {
+            limit = { is_ai = no }
+            save_temporary_scope_as = omegaverse_betrothal_decider_$SIDE$
+        }
+        # courtier -> liege
+        else_if = {
+            limit = {
+                is_playable_character = no
+                exists = liege
+            }
+            liege = { save_temporary_scope_as = omegaverse_betrothal_decider_$SIDE$ }
+        }
+        # landed kid -> parent liege who arranged it
+        else_if = {
+            limit = {
+                is_playable_character = yes
+                matchmaker ?= {
+                    is_alive = yes
+                    is_parent_of = scope:omegaverse_betrothal_$SIDE$
+                    scope:omegaverse_betrothal_$SIDE$ = { target_is_liege_or_above = prev }
+                }
+            }
+            matchmaker = { save_temporary_scope_as = omegaverse_betrothal_decider_$SIDE$ }
+        }
+        # themselves
+        else_if = {
+            limit = { is_playable_character = yes }
+            save_temporary_scope_as = omegaverse_betrothal_decider_$SIDE$
+        }
+    }
+}
+
+omegaverse_ai_betrothal_roll_effect = {
+    if = {
+        limit = {
+            scope:omegaverse_betrothal_a = { betrothed ?= scope:omegaverse_betrothal_b }
+            exists = scope:omegaverse_betrothal_decider_$SIDE$
+            scope:omegaverse_betrothal_decider_$SIDE$ = {
+                is_ai = yes
+                this != scope:omegaverse_betrothal_$PARTNER$
+            }
+            # player arranged it -> hands off
+            scope:omegaverse_betrothal_$SIDE$ = {
+                NOT = { matchmaker ?= { is_ai = no } }
+            }
+            # vanilla blocks it too
+            scope:omegaverse_betrothal_$PARTNER$ = {
+                NOT = { has_strong_hook = scope:omegaverse_betrothal_decider_$SIDE$ }
+            }
+        }
+        # for the chance
+        scope:omegaverse_betrothal_$SIDE$ = { save_temporary_scope_as = omegaverse_betrothal_side }
+        scope:omegaverse_betrothal_decider_$SIDE$ = { save_temporary_scope_as = omegaverse_betrothal_decider }
+        random = {
+            chance = omegaverse_ai_break_betrothal_chance
+            run_interaction = {
+                interaction = break_betrothal_interaction
+                actor = scope:omegaverse_betrothal_decider_$SIDE$
+                recipient = scope:omegaverse_betrothal_$PARTNER$
+                secondary_actor = scope:omegaverse_betrothal_$SIDE$
+                execute_threshold = accept
+            }
+        }
+    }
+}
+
+# one popup per player, also if both sides are theirs
+omegaverse_player_betrothal_popup_effect = {
+    if = {
+        limit = {
+            scope:omegaverse_betrothal_a = { betrothed ?= scope:omegaverse_betrothal_b }
+            exists = scope:omegaverse_betrothal_decider_$SIDE$
+            scope:omegaverse_betrothal_decider_$SIDE$ = {
+                is_ai = no
+                this != scope:omegaverse_betrothal_$PARTNER$
+            }
+            NOT = { local_var:omegaverse_betrothal_asked ?= scope:omegaverse_betrothal_decider_$SIDE$ }
+        }
+        set_local_variable = {
+            name = omegaverse_betrothal_asked
+            value = scope:omegaverse_betrothal_decider_$SIDE$
+        }
+        scope:omegaverse_betrothal_$SIDE$ = {
+            save_scope_as = omegaverse_betrothal_ours
+            set_variable = {
+                name = omegaverse_betrothal_hold
+                value = scope:omegaverse_betrothal_$PARTNER$
+                days = 365
+            }
+        }
+        scope:omegaverse_betrothal_$PARTNER$ = { save_scope_as = omegaverse_betrothal_theirs }
+        scope:omegaverse_betrothal_decider_$SIDE$ = {
+            trigger_event = { id = omegaverse_manifestation.0004 days = 1 }
+        }
+    }
+}
+
+# scope: char, wedding can happen again
+omegaverse_release_betrothal_hold_effect = {
+    if = {
+        limit = { has_variable = omegaverse_betrothal_hold }
+        remove_variable = omegaverse_betrothal_hold
+    }
+}
+
+# ==========================================
+# WHAT BREAKING COSTS
+#
+# needs vanillas scopes from break_betrothal_interaction
+# vanilla: 35 to 1500 prestige by rank, -30 opinion from
+# them, their matchmaker n both families, major unity loss
+# ours: 35 prestige, -10 from the first two, minor unity loss
+# ==========================================
+omegaverse_childless_break_costs_effect = {
+    if = {
+        limit = { cost_prestige_for_break_betrothal_trigger = yes }
+        scope:puppet_or_actor = { add_prestige = miniscule_prestige_loss }
+    }
+    scope:rejected_betrothed = {
+        add_opinion = {
+            target = scope:puppet_or_actor
+            modifier = omegaverse_childless_betrothal_opinion
+        }
+    }
+    if = {
+        limit = {
+            scope:rejected_betrothal_owner != scope:rejected_betrothed
+            scope:rejected_betrothal_owner != scope:puppet_or_actor
+        }
+        scope:rejected_betrothal_owner = {
+            add_opinion = {
+                target = scope:puppet_or_actor
+                modifier = omegaverse_childless_betrothal_opinion
+            }
+        }
+    }
+    add_house_unity_interaction_effect = {
+        CHARACTER = scope:puppet_or_actor
+        TARGET = scope:recipient
+        VALUE = minor_unity_loss
+        DESC = clan_unity_betrothal_breakage.desc
+        REVERSE_NON_HOUSE_TARGET = no
+    }
+}
+
+# scope: player, same scopes for the popup option
+omegaverse_break_betrothal_scopes_effect = {
+    save_scope_as = actor
+    save_scope_as = puppet_or_actor
+    scope:omegaverse_betrothal_ours = { save_scope_as = rejecting_betrothed }
+    scope:omegaverse_betrothal_theirs = {
+        save_scope_as = recipient
+        save_scope_as = rejected_betrothed
+        if = {
+            limit = {
+                matchmaker ?= {
+                    this != scope:rejected_betrothed
+                    is_close_or_extended_family_of = scope:rejected_betrothed
+                }
+            }
+            matchmaker = { save_scope_as = rejected_betrothal_owner }
+        }
+        else = { save_scope_as = rejected_betrothal_owner }
+    }
+}

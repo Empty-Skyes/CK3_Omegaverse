@@ -111,6 +111,13 @@ omegaverse_requires_migration_trigger = {
     }
 }
 
+# setup ran on this save (gone after a clean save)
+# fallbacks n births wait for it, else they roll
+# w/o checking kids/pregnancy n setup skips those chars
+omegaverse_setup_done_trigger = {
+    has_global_variable = omegaverse_save_version
+}
+
 # ======================================
 # PREGNANCY SUPPRESSION
 # ======================================
@@ -167,6 +174,49 @@ omegaverse_can_roll_next_sex_memory_trigger = {
         has_memory_type = had_sex
         NOT = { has_variable = omegaverse_conception_checked }
         any_memory_participant = { this != root }
+    }
+}
+
+# ======================================
+# UNCHECKED SEX MEMORY
+# ======================================
+# scope: char, worth sending omegaverse_pregnancy.0010
+omegaverse_has_unchecked_sex_memory_trigger = {
+    is_adult = yes
+    NOT = { has_trait = omegaverse_carrying_child }
+    NOT = { has_character_flag = omegaverse_pregnancy_pending }
+    any_memory = {
+        has_memory_type = had_sex
+        NOT = { has_variable = omegaverse_conception_checked }
+    }
+}
+
+# ======================================
+# MONTHLY CONCEPTION
+# ======================================
+# scope: char, can carry n has a consort
+# consorts are checked one by one in the effect
+omegaverse_can_roll_monthly_conception_trigger = {
+    any_consort = { is_adult = yes }
+    omegaverse_can_bear_trigger = yes
+    NOT = { has_character_flag = omegaverse_pregnancy_pending }
+    NOT = { has_character_flag = omegaverse_recent_birth }
+    effective_age < define:NChildbirth|MAX_FEMALE_REPRODUCTION_AGE
+    fertility > 0
+}
+
+# scope: bearer, needs scope:omegaverse_conception_sire
+# one of them or their parents holds $TIER$ or higher
+omegaverse_couple_has_tier_trigger = {
+    OR = {
+        highest_held_title_tier >= $TIER$
+        any_parent = { highest_held_title_tier >= $TIER$ }
+        scope:omegaverse_conception_sire = {
+            OR = {
+                highest_held_title_tier >= $TIER$
+                any_parent = { highest_held_title_tier >= $TIER$ }
+            }
+        }
     }
 }
 
@@ -228,13 +278,130 @@ omegaverse_could_have_children_with_trigger = {
 }
 
 # ======================================
+# SECONDARY GENDER STILL HIDDEN
+# ======================================
+# scope: char, $CHARACTER$ = other one
+# one of them has no revealed gender yet
+omegaverse_pair_gender_hidden_trigger = {
+    OR = {
+        NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+        $CHARACTER$ = {
+            NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+        }
+    }
+}
+
+# ======================================
+# MIGHT SIRE A KID WITH
+# ======================================
+# scope: char = sire, $CHARACTER$ = bearer
+# body only, unrevealed could still be anything
+omegaverse_might_sire_with_trigger = {
+    OR = {
+        omegaverse_could_be_sire_trigger = yes
+        NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+    }
+    $CHARACTER$ = {
+        OR = {
+            omegaverse_could_bear_trigger = yes
+            NOT = { has_trait_with_flag = omegaverse_secondary_gender }
+        }
+    }
+}
+
+# ======================================
 # MATRILINEAL MARRIAGE
 # ======================================
-# scope: char
+# scope: char, $SPOUSE$ = the spouse
 # only a real matrilineal marriage, not one the
 # engine just guesses bc theres no man (two women)
 omegaverse_is_matrilineal_marriage_trigger = {
     is_married = yes
-    matrilinear_marriage = yes
-    patrilinear_marriage = no
+    trigger_if = {
+        limit = {
+            is_male = yes
+            $SPOUSE$ = { is_male = yes }
+        }
+        omegaverse_husbands_matrilineal_trigger = { CHARACTER = $SPOUSE$ }
+    }
+    # swapped in settings -> the other one
+    trigger_else_if = {
+        limit = { is_target_in_variable_list = { name = omegaverse_lineality_swapped target = $SPOUSE$ } }
+        NAND = {
+            matrilinear_marriage = yes
+            patrilinear_marriage = no
+        }
+    }
+    trigger_else = {
+        matrilinear_marriage = yes
+        patrilinear_marriage = no
+    }
+}
+
+# scope: char, $CHARACTER$ = other man
+# engine never saves matrilineal for two men, so the
+# marriage window remembers it in a list on both
+omegaverse_husbands_matrilineal_trigger = {
+    is_target_in_variable_list = { name = omegaverse_matrilineal_husbands target = $CHARACTER$ }
+}
+
+# ======================================
+# INCORRECT LINEALITY
+# ======================================
+# scope: char, $CHARACTER$ = the one to marry
+# n scope:matrilineal from the marriage offer
+# kids would not get the house of scope char
+# same sex left out like vanilla, they cant pick it
+omegaverse_incorrect_lineality_trigger = {
+    sex_opposite_of = $CHARACTER$
+    OR = {
+        AND = {
+            omegaverse_could_bear_trigger = yes
+            NOT = { always = scope:matrilineal }
+        }
+        AND = {
+            omegaverse_could_bear_trigger = no
+            always = scope:matrilineal
+        }
+    }
+}
+
+# ==========================================
+# PORTRAIT: PREGNANT POSE
+#
+# vanilla pregnancy or a man w the bump
+# ==========================================
+omegaverse_portrait_pregnant_trigger = {
+    OR = {
+        has_trait = pregnant
+        AND = {
+            is_male = yes
+            has_trait = omegaverse_carrying_child
+        }
+    }
+}
+
+# ======================================
+# CHILDRENS HOUSE: DEFAULT + PICK
+# ======================================
+# scope: our side, $TARGET$ = the one to marry
+# marriage window: bearers house ticked if our
+# side carries, sires house if it sires
+# unrevealed = vanilla sex
+omegaverse_bearers_house_default_trigger = {
+    omegaverse_could_bear_trigger = yes
+    # nobody picked yet (window opened on us) -> own side only
+    trigger_if = {
+        limit = { exists = $TARGET$ }
+        $TARGET$ = { omegaverse_could_be_sire_trigger = yes }
+    }
+}
+
+# scope: char, $TARGET$ = betrothed/spouse
+# picked in the popup before the wedding
+omegaverse_picked_bearers_house_trigger = {
+    is_target_in_variable_list = { name = omegaverse_house_pick_bearer target = $TARGET$ }
+}
+omegaverse_picked_sires_house_trigger = {
+    is_target_in_variable_list = { name = omegaverse_house_pick_sire target = $TARGET$ }
 }

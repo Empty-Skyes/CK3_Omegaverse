@@ -30,3 +30,13 @@ omegaverse_backed_out_of_claim_opinion = {
     years = 3
     decaying = yes
 }
+
+# ==========================================
+# CHILDLESS BETROTHAL
+# ==========================================
+# vanilla broke_betrothal_opinion is -30 for 10 years
+omegaverse_childless_betrothal_opinion = {
+    opinion = -10
+    years = 5
+    decaying = yes
+}

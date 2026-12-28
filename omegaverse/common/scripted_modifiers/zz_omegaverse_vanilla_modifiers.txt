@@ -1,9 +1,5 @@
 ﻿# ==========================================
 # VANILLA OVERRIDES
-#
-# same name as vanilla, zz file loads last
-# so these win over the vanilla ones
-# after a game patch: diff vs vanilla
 # ==========================================
 
 # ==========================================
@@ -13,6 +9,7 @@
 # copy of vanilla, only changes:
 #   no fertility debuff -> can_have_children_with
 #     (omegaverse body check) instead of same sex
+#   + the same debuff for an ai ruler who proposes
 #   "old women" / fertile woman checks -> carrier
 #     by body (male omega yes, female alpha no)
 # ==========================================
@@ -44,6 +41,34 @@ marriage_ai_accept_fertility_modifier = {
 			}
 		}
 	}
+	######### Omegaverse
+	# same debuff for the other side, ai ruler / heir proposing
+	# (vanilla only checks the one who gets the proposal)
+	modifier = {
+		add = -200
+		desc = SAME_SEX_MARRIAGE_FERTILITY_REASON
+
+		scope:actor ?= { is_ai = yes }
+		scope:secondary_actor = {
+			NOT = { can_have_children_with = { CHARACTER = scope:secondary_recipient } }
+			trigger_if = {
+				limit = { sex_same_as = scope:secondary_recipient }
+				allowed_to_marry_same_sex_trigger = yes
+			}
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:actor.primary_heir
+					scope:actor.primary_heir = { this = scope:secondary_actor }
+				}
+			}
+			NOT = {
+				any_child = {
+					count >= 2
+				}
+			}
+		}
+	}
 	###############
 	# PROCREATION #
 	###############
@@ -52,7 +77,7 @@ marriage_ai_accept_fertility_modifier = {
 			scope:secondary_actor = {
 				effective_age > 29
 				######### Omegaverse
-				omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+				omegaverse_could_bear_trigger = yes
 			}
 			scope:secondary_recipient = {
 				is_adult = yes
@@ -85,7 +110,7 @@ marriage_ai_accept_fertility_modifier = {
 			scope:secondary_actor = {
 				effective_age > 20
 				######### Omegaverse
-				omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+				omegaverse_could_bear_trigger = yes
 			}
 			scope:secondary_recipient = {
 				is_adult = no
@@ -118,7 +143,7 @@ marriage_ai_accept_fertility_modifier = {
 				fertility < 0.1
 				AND = {
 					######### Omegaverse
-					omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+					omegaverse_could_bear_trigger = yes
 					effective_age >= marriage_female_fertility_cutoff_age_value
 				}
 			}
@@ -144,7 +169,7 @@ marriage_ai_accept_fertility_modifier = {
 			}
 			OR = {
 				######### Omegaverse
-				omegaverse_could_bear_trigger = no # was is_female = no
+				omegaverse_could_bear_trigger = no
 				effective_age < 45
 			}
 		}
@@ -160,7 +185,7 @@ marriage_ai_accept_fertility_modifier = {
 		marriage_fertile_age_reverse_value >= 43
 		scope:secondary_recipient = {
 			######### Omegaverse
-			omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			omegaverse_could_bear_trigger = yes
 			is_adult = yes
 			effective_age < 45
 			OR = {
@@ -187,7 +212,7 @@ marriage_ai_accept_fertility_modifier = {
 
 		scope:secondary_actor = {
 			######### Omegaverse
-			omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			omegaverse_could_bear_trigger = yes
 			is_adult = yes
 		}
 		marriage_fertile_age_value >= 43
@@ -219,5 +244,183 @@ marriage_ai_accept_fertility_modifier = {
 			is_incapable = yes
 		}
 		desc = MARRY_INCAPABLE_REASON
+	}
+}
+
+# ==========================================
+# MARRIAGE SUCCESSION (ai accept)
+#
+# vanilla: 00_marriage_scripted_modifiers.txt
+# copy of vanilla, only change: the penalty for
+# incorrect lineality goes by sire/bearer
+# ==========================================
+marriage_ai_accept_succession_modifier = {
+	##########################
+	# WHO IS GETTING MARRIED #
+	##########################
+	modifier = {
+		add = -15 # Less likely if it's the recipient him/herself
+		scope:recipient = scope:secondary_recipient
+		desc = MY_OWN_MARRIAGE_REASON
+	}
+	modifier = {
+		add = {
+			value = 10
+			if = { #Twice as much for the player heir themselves
+				limit = {
+					scope:puppet_or_actor = {
+						player_heir_position = {
+							value = 0 #player heir
+							target = scope:secondary_actor
+						}
+					}
+				}
+				add = 10
+			}
+		}
+		scope:puppet_or_actor = {
+			tier_difference = { #Cheapest check, gating the heir list lookups below
+				target = scope:recipient
+				value > 0
+			}
+			player_heir_position = {
+				value >= 0 # player_heir_position is -1 for anyone not in the list
+				target = scope:secondary_actor
+			}
+			player_heir_position = {
+				value <= 4 # 0, 1, 2, 3, 4
+				target = scope:secondary_actor
+			}
+		}
+		desc = MARRYING_HEIR_REASON
+	}
+	#####################################
+	# PENALTIES FOR INCORRECT LINEALITY # (matrilineal for men, patrilineal for women. Ignored entirely for same-sex marriage)
+	#####################################
+	modifier = {
+		scope:secondary_recipient = {
+			exists = dynasty
+			exists = scope:recipient.dynasty
+			dynasty = scope:recipient.dynasty
+			NAND = {
+				dynasty = scope:puppet_or_actor.dynasty
+				dynasty = scope:secondary_actor.dynasty
+				scope:secondary_actor = { NOT = { has_trait = bastard } }
+			}
+
+			scope:recipient = { is_ruler = yes }
+			######### Omegaverse
+			omegaverse_incorrect_lineality_trigger = { CHARACTER = scope:secondary_actor } # was by sex
+		}
+		#Only cares about the ruler, first 3 heirs, and the dominant gender dynasty members
+		scope:recipient = {
+			OR = {
+				this = scope:secondary_recipient
+				has_realm_law = equal_law
+				AND = {
+					scope:secondary_recipient = { is_female = yes }
+					OR = {
+						has_realm_law = female_only_law
+						has_realm_law = female_preference_law
+					}
+				}
+				AND = {
+					scope:secondary_recipient = { is_male = yes }
+					OR = {
+						has_realm_law = male_only_law
+						has_realm_law = male_preference_law
+					}
+				}
+				AND = {
+					exists = player_heir
+					player_heir_position = {
+						value <= 2
+						target = scope:secondary_recipient
+					}
+				}
+			}
+		}
+
+		add = {
+			#For the ruler themselves and their first player heir
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							this = scope:secondary_recipient
+							AND = {
+								exists = player_heir
+								player_heir_position = {
+									value = 0 #First player heir
+									target = scope:secondary_recipient
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								scope:recipient.rite = {
+									rite_has_doctrine = doctrine_gender_male_dominated
+								}
+								scope:secondary_recipient = {
+									is_male = yes
+								}
+							}
+							AND = {
+								scope:recipient.rite = {
+									rite_has_doctrine = doctrine_gender_female_dominated
+								}
+								scope:secondary_recipient = {
+									is_female = yes
+								}
+							}
+						}
+					}
+					subtract = 1000
+				}
+				else = {
+					subtract = 100
+				}
+			}
+			#For the second heir
+			else_if = {
+				limit = {
+					scope:recipient = {
+						exists = player_heir
+						player_heir_position = {
+							value = 1 #Second player heir
+							target = scope:secondary_recipient
+						}
+					}
+				}
+				subtract = 60 #A bit more than a strong hook
+			}
+			#For the third heir
+			else_if = {
+				limit = {
+					scope:recipient = {
+						exists = player_heir
+						player_heir_position = {
+							value = 2 #Third player heir
+							target = scope:secondary_recipient
+						}
+					}
+				}
+				subtract = 30 #A bit more than a weak hook
+			}
+			else_if = {
+				limit = {
+					scope:recipient = { has_realm_law = equal_law }
+				}
+				subtract = 10 #If The realm law is equal, and the secondary_recipient is NOT ruler or their 1st/2nd/3rd heir, slash the penalty in half
+			}
+			else = {
+				subtract = 20 #Base penalty for dynasty members who are NOT ruler or their 1st/2nd/3rd heir
+			}
+		}
+		desc = OMEGAVERSE_MATRILINEAL_PATRILINEAL_REASON
 	}
 }

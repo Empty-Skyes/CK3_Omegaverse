@@ -1,0 +1,69 @@
+﻿l_english:
+ # ==========================================
+ # BEARER'S HOUSE / SIRE'S HOUSE
+ #
+ # vanilla keys, renamed so everyone sees whose
+ # house the kids join (matrilineal = bearer,
+ # patrilineal = sire)
+ # ==========================================
+
+ # ==========================================
+ # CONCEPTS
+ #
+ # every matrilineal/patrilineal link in the game
+ # shows these names
+ # ==========================================
+ game_concept_matrilineal:0 "Bearer's House"
+ game_concept_matrilineally:0 "under the Bearer's House"
+ game_concept_matrilineal_desc:0 "In a $game_concept_matrilineal$ [marriage|E], children will be born into the [house|E] of the bearer, the parent who carries them, instead of the sire's."
+ game_concept_patrilineal:0 "Sire's House"
+ game_concept_patrilineal_desc:0 "In a $game_concept_patrilineal$ [marriage|E], children will be born into the [house|E] of the sire instead of the bearer's."
+
+ # ==========================================
+ # MARRIAGE WINDOW
+ # ==========================================
+ MATRILINEAL_TOOLTIP:0 "Should the children join the [house|E] of the bearer instead of the sire?"
+ MARRIAGE_MATRILINEAL_TOGGLE:0 "Bearer's House"
+ MARRIAGE_MATRILINEAL_TOGGLE_TOOLTIP:0 "#T Toggle Bearer's House#!\nShow candidates who would accept a [matrilineal|E] Marriage, where the children join the [house|E] of the bearer"
+ MATRILINEAL_REASON:0 "Bearer's House Marriage: $VALUE|=+0$"
+ PATRILINEAL_REASON:0 "Sire's House Marriage: $VALUE|=+0$"
+ IncorrectLineality_Matrilineal:0 "Bearer's House"
+ IncorrectLineality_Patrilineal:0 "Sire's House"
+
+ # ==========================================
+ # PROPOSAL LETTERS
+ # ==========================================
+ MARRIAGE_NOTIFICATION_MATRI:0 "I propose a marriage between my [puppet_or_actor.Custom2('RelationToMe', SCOPE.sC('secondary_actor'))] [secondary_actor.GetShortUIName] and your [recipient.Custom2('RelationToMe', SCOPE.sC('secondary_recipient'))], [secondary_recipient.GetShortUIName], with the children joining the bearer's house."
+ MARRIAGE_NOTIFICATION_ACTOR_PERSONAL_MATRI:0 "With your permission, I would like to marry your [recipient.Custom2('RelationToMe', SCOPE.sC('secondary_recipient'))], the [secondary_recipient.Custom('ComplimentAdjective')] [secondary_recipient.GetShortUIName], with the children joining the bearer's house."
+ MARRIAGE_NOTIFICATION_RECIPIENT_PERSONAL_MATRI:0 "I would like to offer you my [puppet_or_actor.Custom2('RelationToMe', SCOPE.sC('secondary_actor'))], the [secondary_actor.Custom('ComplimentAdjective')] [secondary_actor.GetShortUIName]'s hand in marriage, with the children joining the bearer's house."
+ MARRIAGE_NOTIFICATION_BOTH_PERSONAL_MATRI:0 "For the benefit of both our realms, I propose a marriage between us, with the children joining the bearer's house. Would you be my [recipient.Custom('WifeHusband')]?"
+ BETROTHAL_NOTIFICATION_MATRI:0 "I propose a betrothal between my [puppet_or_actor.Custom2('RelationToMe', SCOPE.sC('secondary_actor'))] [secondary_actor.GetShortUIName] and your [recipient.Custom2('RelationToMe', SCOPE.sC('secondary_recipient'))], [secondary_recipient.GetShortUIName], with the children joining the bearer's house."
+ BETROTHAL_NOTIFICATION_ACTOR_PERSONAL_MATRI:0 "With your permission, I would like to betroth your [recipient.Custom2('RelationToMe', SCOPE.sC('secondary_recipient'))], the [secondary_recipient.Custom('ComplimentAdjective')] [secondary_recipient.GetShortUIName], with the children joining the bearer's house."
+ BETROTHAL_NOTIFICATION_RECIPIENT_PERSONAL_MATRI:0 "I would like to offer you my [puppet_or_actor.Custom2('RelationToMe', SCOPE.sC('secondary_actor'))], the [secondary_actor.Custom('ComplimentAdjective')] [secondary_actor.GetShortUIName]'s hand in betrothal, with the children joining the bearer's house."
+ BETROTHAL_NOTIFICATION_BOTH_PERSONAL_MATRI:0 "For the benefit of both our realms, I propose a betrothal between us, with the children joining the bearer's house. Would you be my future [recipient.Custom('WifeHusband')]?"
+
+ # ==========================================
+ # EFFECT TEXTS
+ #
+ # only the ones where the new name reads wrong
+ # ==========================================
+ THEY_GET_BETROTHED_MATRILINEAL_EFFECT:0 "[CHARACTER.GetShortUIName|U] becomes [betrothed|E] to [TARGET_CHARACTER.GetShortUIName] [matrilineally|E]"
+ CREATED_BETROTHAL_MATRILINEAL_EFFECT:0 "Became [betrothed|E] to [TARGET_CHARACTER.GetShortUIName] [matrilineally|E]"
+ THEY_GOT_BETROTHED_MATRILINEAL_EFFECT:0 "[CHARACTER.GetShortUIName|U] became [betrothed|E] to [TARGET_CHARACTER.GetShortUIName] [matrilineally|E]"
+ I_GET_BETROTHED_MATRILINEAL_EFFECT:0 "You become [betrothed|E] to [TARGET_CHARACTER.GetShortUIName] [matrilineally|E]"
+ I_GOT_BETROTHED_MATRILINEAL_EFFECT:0 "You became [betrothed|E] to [TARGET_CHARACTER.GetShortUIName] [matrilineally|E]"
+
+ # ==========================================
+ # GAME RULE
+ # ==========================================
+ rule_matrilineal_marriages:0 "Bearer's House Marriages"
+ setting_default_matrilineal_marriages_desc:0 "AI characters will arrange [matrilineal|E] marriages if they belong to the player's close family, or a [dynasty_prestige_level_4|L] [dynasty|E], or an [GetLaw('equal_law').GetName] realm, or are strong [rulers|E]. [GetDoctrineType('doctrine_gender_female_dominated').GetBaseName] realms default to Bearer's House."
+ setting_matrilineal_marriages_no_player_exception_desc:0 "AI characters will arrange [matrilineal|E] marriages if they belong to a [dynasty_prestige_level_4|L] [dynasty|E], or an [GetLaw('equal_law').GetName] realm, or are strong [rulers|E]. [GetDoctrineType('doctrine_gender_female_dominated').GetBaseName] realms default to Bearer's House."
+ setting_matrilineal_marriages_always_desc:0 "AI characters will want to arrange [matrilineal|E] marriages for all bearers in their [dynasty|E]. Like with #high $setting_default_matrilineal_marriages$#! rules, [patrilineal|E] marriages still happen if deemed favorable enough."
+
+ # ==========================================
+ # TUTORIAL + BOOKMARK
+ # ==========================================
+ lesson_basics_say_yes_desc:0 "When you have selected two Characters for your [marriage|E], you are presented with the details of the union, along with additional options such as making it a [matrilineal|E] marriage.\n\n#TUT If you are happy with the marriage, go ahead and send an offer. This action usually takes a few days, but we'll make it instant for the tutorial.#!"
+ lesson_basics_already_married_desc:0 "Whenever you are setting up a [marriage|E] between [characters|E], the final step before sending a proposal presents you with the details of the union, along with additional options such as making it a [matrilineal|E] marriage.\n\n#TUT Your Character is already married — good job!#!"
+ bookmark.1066.c_flavor:0 "By pulling some strings I can make ours a [matrilineal|E] marriage, ensuring that our children will be of my [house|E] and [dynasty|E]."

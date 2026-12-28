@@ -1,0 +1,189 @@
+﻿# ==========================================
+# VANILLA OVERRIDES
+#
+# vanilla: 00_pool_repopulation_character_templates.txt
+# copies, only gender_female_chance is new
+# the other pool templates use the values from
+# zz_omegaverse_vanilla_values.txt already
+# ==========================================
+
+pool_repopulate_intrigue = {
+	age = { 25 40 }
+	random_traits = yes
+	######### Omegaverse
+	gender_female_chance = omegaverse_even_female_chance #No gender blocks for spymaster
+	culture = root.culture
+	faith = root.faith
+	rite = root.rite
+	intrigue = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_intrigue_1 = { weight = { base = 35 } }
+		education_intrigue_2 = { weight = { base = 35 } }
+		education_intrigue_3 = { weight = { base = 20 } }
+		education_intrigue_4 = { weight = { base = 10 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		schemer = {}
+		seducer = {}
+		torturer = {}
+		deceitful = {}
+		lustful = {}
+		calm = {}
+		arbitrary = {}
+		paranoid = {}
+		callous = {}
+		sadistic = {}
+		vengeful = {}
+		craven = {}
+	}
+	dynasty = none
+	after_creation = {
+		random_list = {
+			200 = {
+				# Character is of average weight, nothing happens	
+			}
+			25 = {
+				change_current_weight = -25
+			}
+			25 = {
+				change_current_weight = -75
+			}
+			25 = {
+				change_current_weight = 25
+			}
+			25 = {
+				change_current_weight = 75
+			}
+			5 = {
+				change_current_weight = 100
+			}
+			5 = {
+				change_current_weight = 200
+			}
+		}
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+	}
+}
+
+pool_repopulate_learning = {
+	age = { 25 60 }
+	######### Omegaverse
+	gender_female_chance = omegaverse_even_female_chance #No gender blocks for physicians
+	random_traits = yes
+	culture = root.culture
+	faith = root.faith
+	rite = root.rite
+	learning = {
+		min_guest_template_skill max_guest_template_skill
+	}
+	random_traits_list = {
+		education_learning_1 = { weight = { base = 35 } }
+		education_learning_2 = { weight = { base = 35 } }
+		education_learning_3 = { weight = { base = 20 } }
+		education_learning_4 = { weight = { base = 10 } }
+	}
+	random_traits_list = {
+		count = { 0 1 }
+		erudite = {}
+		theologian = {}
+		whole_of_body = {}
+		lifestyle_physician = {}
+		lifestyle_mystic = {}
+		lifestyle_herbalist = {}
+		chaste = {}
+		diligent = {}
+		patient = {}
+		humble = {}
+		shy = {}
+		content = {}
+		cynical = {}
+		lazy = {}
+	}
+	dynasty = none
+	after_creation = {
+		random_list = {
+			200 = {
+				# Character is of average weight, nothing happens	
+			}
+			25 = {
+				change_current_weight = -25
+			}
+			25 = {
+				change_current_weight = -75
+			}
+			25 = {
+				change_current_weight = 25
+			}
+			25 = {
+				change_current_weight = 75
+			}
+			5 = {
+				change_current_weight = 100
+			}
+			5 = {
+				change_current_weight = 200
+			}
+		}
+		if = {
+			limit = {
+				faith = {
+					faith_has_monasticism_trigger = yes
+				}
+			}
+			random_list = {
+				75 = {}
+				25 = {
+					add_trait = devoted
+				}
+			}
+		}
+		random = {
+			chance = 1
+			
+			add_trait = lifestyle_poet
+			
+			modifier = {
+				add = 10
+				culture = { has_cultural_parameter = poet_trait_more_common }
+			}
+			modifier = {
+				add = 5
+				OR = {
+					culture = { has_cultural_pillar = heritage_north_germanic }
+					religion = religion:germanic_religion
+				}
+			}
+		}
+		set_interesting_traits_and_modifiers_effect = yes
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_physician
+			LEVEL_1 = yes
+			LEVEL_3 = yes
+		}
+		add_random_tiered_trait_xp_effect = {
+			TRAIT = lifestyle_mystic
+			LEVEL_1 = yes
+			LEVEL_3 = no
+		}
+	}
+}

@@ -116,6 +116,20 @@ window = {
 			{
 				visible = no
 			}
+
+			######### Omegaverse
+			omegaverse_mate_icon_picked = {
+				datacontext = "[CharacterInteractionConfirmationWindow.GetPuppetOrActor]"
+				parentanchor = bottom|left
+				position = { 12 -10 }
+			}
+
+			######### Omegaverse
+			omegaverse_mate_icon_picked = {
+				datacontext = "[MatchmakerInteractionWindow.GetRecipientToMatch]"
+				parentanchor = bottom|right
+				position = { -12 -10 }
+			}
 		}
 
 		vbox = {
@@ -205,6 +219,10 @@ window = {
 						item = {
 							widget_character_list_item = {
 								size = { 640 110 }
+								######### Omegaverse
+								blockoverride "character_relation" {
+									omegaverse_character_relation = {}
+								}
 							}
 						}
 					}
@@ -218,6 +236,10 @@ window = {
 
 						widget_character_list_item = {
 							layoutpolicy_horizontal = expanding
+							######### Omegaverse
+							blockoverride "character_relation" {
+								omegaverse_character_relation = {}
+							}
 						}
 					}
 				}
@@ -316,8 +338,7 @@ types ConcubineInteraction {
 		text_multi = {
 			name = "children_house_info"
 			######### Omegaverse
-			# vanilla line only when the secondary gender agrees w the sex
-			visible = "[Not( Or( GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) )]"
+			visible = "[Not( Or( GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), Or( GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ), GetScriptedGui( 'omegaverse_match_abo_unknown' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) ) ) )]"
 			layoutpolicy_horizontal = expanding
 			max_width = 510
 			autoresize = yes
@@ -326,7 +347,6 @@ types ConcubineInteraction {
 		}
 
 		######### Omegaverse
-		# same sex sire + bearer -> vanilla style chance, abo reason in tooltip
 		text_multi = {
 			name = "omegaverse_children_chance_can"
 			visible = "[GetScriptedGui( 'omegaverse_match_abo_can_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
@@ -338,7 +358,6 @@ types ConcubineInteraction {
 		}
 
 		######### Omegaverse
-		# opposite sex but no sire + bearer -> vanilla style none, abo reason in tooltip
 		text_multi = {
 			name = "omegaverse_children_chance_cannot"
 			visible = "[GetScriptedGui( 'omegaverse_match_abo_cannot_have_children' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
@@ -349,9 +368,21 @@ types ConcubineInteraction {
 			tooltip = "omegaverse_match_cannot_have_children"
 		}
 
+		######### Omegaverse
+		text_multi = {
+			name = "omegaverse_children_chance_unknown"
+			visible = "[GetScriptedGui( 'omegaverse_match_abo_unknown' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End )]"
+			layoutpolicy_horizontal = expanding
+			max_width = 510
+			autoresize = yes
+			text = "omegaverse_match_chance_unknown"
+			tooltip = "omegaverse_match_unknown"
+		}
+
 		text_multi = {
 			name = "children_chance_info"
-			visible = "[Not( MatchOffer.IsSameSex )]"
+			######### Omegaverse
+			visible = "[Or( Not( MatchOffer.IsSameSex ), GetScriptedGui( 'omegaverse_match_house' ).IsShown( GuiScope.SetRoot( MatchOffer.GetSecondaryActor.MakeScope ).AddScope( 'target', MatchOffer.GetSecondaryRecipient.MakeScope ).End ) )]"
 			layoutpolicy_horizontal = expanding
 			max_width = 510
 			autoresize = yes

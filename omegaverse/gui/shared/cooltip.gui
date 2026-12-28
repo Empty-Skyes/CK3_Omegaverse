@@ -1204,7 +1204,7 @@ types GameTooltipTypes
 					}
 
 					######### Omegaverse
-					# Code added by 'Omegaverse' mod - own line only if vanilla has none, else added to the vanilla line
+					# own line only if vanilla has none, else added to the vanilla line
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						visible = "[And(StringIsEmpty(Character.GetRelationToString( GetPlayer )), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelParent', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelChild', GetPlayer)))), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelSibling', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandparent', GetPlayer)))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandchild', GetPlayer))))))]"
@@ -1227,7 +1227,7 @@ types GameTooltipTypes
 					hbox = {
 						layoutpolicy_horizontal = expanding
 						######### Omegaverse
-						# omegaverse: hidden only when vanilla is empty n our own line shows
+						# hidden only when vanilla is empty n our own line shows
 						visible = "[Not(And(StringIsEmpty(Character.GetRelationToString( GetPlayer )), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelParent', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelChild', GetPlayer)))), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelSibling', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandparent', GetPlayer)))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandchild', GetPlayer)))))))]"
 
 						text_multi = {
@@ -1699,7 +1699,6 @@ types GameTooltipTypes
 				}
 
 				######### Omegaverse
-				# Code added by 'Omegaverse' mod - own line only if vanilla has none, else added to the vanilla line
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					visible = "[And(StringIsEmpty(Character.GetRelationToString( GetPlayer )), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelParent', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelChild', GetPlayer)))), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelSibling', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandparent', GetPlayer)))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandchild', GetPlayer))))))]"
@@ -1720,7 +1719,6 @@ types GameTooltipTypes
 				hbox = {
 					layoutpolicy_horizontal = expanding
 					######### Omegaverse
-					# omegaverse: hidden only when vanilla is empty n our own line shows
 					visible = "[Not(And(StringIsEmpty(Character.GetRelationToString( GetPlayer )), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelParent', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelChild', GetPlayer)))), Or(Or(Not(StringIsEmpty(Character.Custom2('OmegaverseRelSibling', GetPlayer))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandparent', GetPlayer)))), Not(StringIsEmpty(Character.Custom2('OmegaverseRelGrandchild', GetPlayer)))))))]"
 
 					#### RELATION ####

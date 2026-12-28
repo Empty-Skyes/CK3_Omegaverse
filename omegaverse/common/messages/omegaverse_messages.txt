@@ -1,0 +1,13 @@
+﻿# ==========================================
+# RECURRING HEAT / RUT
+#
+# shown in the message feed, follows the
+# vanilla health filter in message settings
+# ==========================================
+msg_omegaverse_cycle = {
+    icon = "health_mixed"
+    title = event_message_title
+    desc = event_message_text
+    style = neutral
+    message_filter_type = character_health
+}

@@ -1,4 +1,4 @@
-version="2.1.2"
+version="3.0.0"
 name="Omegaverse"
 tags={
 	"Fantasy"
@@ -7,5 +7,5 @@ tags={
 }
 picture="thumbnail.png"
 supported_version="1.21.*"
-path="mod/omegaverse"
+path="/home/kite/.local/share/Paradox Interactive/Crusader Kings III/mod/omegaverse"
 remote_file_id="3826478379"

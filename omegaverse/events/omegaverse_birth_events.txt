@@ -89,7 +89,6 @@ omegaverse_birth.1000 = {
                 location = root.location
 
                 save_scope_as = child
-                # no generated dynasty, house is set after
                 dynasty = none
             }
         }
@@ -179,7 +178,11 @@ omegaverse_birth.1000 = {
             }
         }
 
-        omegaverse_clear_pregnancy = yes
+        # ai bearer can be dead already (3011 runs right away)
+        if = {
+            limit = { is_alive = yes }
+            omegaverse_clear_pregnancy = yes
+        }
     }
 }
 
@@ -187,7 +190,6 @@ omegaverse_birth.1000 = {
 # SIRE BIRTH NOTIF
 #
 # like vanilla birth.1003 but for sires
-# old v1.1.2 had none, sires got nothing
 # ==========================================
 omegaverse_birth.1003 = {
     type = character_event
@@ -318,7 +320,6 @@ omegaverse_birth.1001 = {
                 }
             }
         }
-        # twin gets its own name field, like vanilla birth.1001
         widget = {
             is_shown = {
                 exists = scope:omegaverse_twin_2

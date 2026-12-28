@@ -70,7 +70,7 @@ omegaverse_standard_alpha = {
     ai_boldness = low_positive_ai_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_recessive_alpha
         omegaverse_standard_beta
@@ -98,7 +98,6 @@ omegaverse_standard_alpha = {
     flag = omegaverse_cannot_bear
 
     icon = omegaverse_standard_alpha.dds
-    # no char (encyclopedia, lists) -> generic, scent line needs a char
     desc = {
         first_valid = {
             triggered_desc = {
@@ -123,7 +122,7 @@ omegaverse_recessive_alpha = {
     ai_boldness = low_positive_ai_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_standard_alpha
         omegaverse_standard_beta
@@ -151,7 +150,6 @@ omegaverse_recessive_alpha = {
     flag = omegaverse_cannot_bear
 
     icon = omegaverse_recessive_alpha.dds
-    # no char (encyclopedia, lists) -> generic, scent line needs a char
     desc = {
         first_valid = {
             triggered_desc = {
@@ -175,7 +173,7 @@ omegaverse_standard_beta = {
     ai_rationality = medium_positive_ai_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_standard_alpha
         omegaverse_recessive_alpha
@@ -216,7 +214,7 @@ omegaverse_unstable_beta = {
     ai_boldness = medium_positive_ai_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_standard_alpha
         omegaverse_recessive_alpha
@@ -264,7 +262,7 @@ omegaverse_recessive_omega = {
     ai_compassion = medium_positive_ai_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_standard_alpha
         omegaverse_recessive_alpha
@@ -292,7 +290,6 @@ omegaverse_recessive_omega = {
     flag = omegaverse_cannot_sire
 
     icon = omegaverse_recessive_omega.dds
-    # no char (encyclopedia, lists) -> generic, scent line needs a char
     desc = {
         first_valid = {
             triggered_desc = {
@@ -320,7 +317,7 @@ omegaverse_standard_omega = {
     seduce_scheme_phase_duration_add = minor_scheme_phase_duration_bonus_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_standard_alpha
         omegaverse_recessive_alpha
@@ -348,7 +345,6 @@ omegaverse_standard_omega = {
     flag = omegaverse_cannot_sire
 
     icon = omegaverse_standard_omega.dds
-    # no char (encyclopedia, lists) -> generic, scent line needs a char
     desc = {
         first_valid = {
             triggered_desc = {
@@ -376,7 +372,7 @@ omegaverse_dominant_omega = {
     ai_compassion = low_positive_ai_value
 
     opposites = {
-        omegaverse_unrevealed_secondary_gender # both ways, else a gender can sit next to it
+        omegaverse_unrevealed_secondary_gender
         omegaverse_dominant_alpha
         omegaverse_standard_alpha
         omegaverse_recessive_alpha
@@ -404,7 +400,6 @@ omegaverse_dominant_omega = {
     flag = omegaverse_cannot_sire
 
     icon = omegaverse_dominant_omega.dds
-    # no char (encyclopedia, lists) -> generic, scent line needs a char
     desc = {
         first_valid = {
             triggered_desc = {

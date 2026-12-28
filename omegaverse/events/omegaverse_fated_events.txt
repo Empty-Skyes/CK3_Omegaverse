@@ -183,6 +183,7 @@ omegaverse_fated.0004 = {
         omegaverse_has_fated_mate_trigger = yes
         any_relation = {
             type = omegaverse_mate
+            is_alive = yes
             NOT = { has_relation_omegaverse_fated_mate = root }
         }
     }
@@ -190,7 +191,10 @@ omegaverse_fated.0004 = {
     immediate = {
         random_relation = {
             type = omegaverse_mate
-            limit = { NOT = { has_relation_omegaverse_fated_mate = root } }
+            limit = {
+                is_alive = yes
+                NOT = { has_relation_omegaverse_fated_mate = root }
+            }
             save_scope_as = omegaverse_old_mate
         }
         random_relation = {
@@ -212,7 +216,7 @@ omegaverse_fated.0004 = {
             limit = {
                 NOT = { has_relation_omegaverse_mate = scope:omegaverse_fated_partner }
                 scope:omegaverse_fated_partner = {
-                    NOT = { any_relation = { type = omegaverse_mate NOT = { this = root } } }
+                    NOT = { any_relation = { type = omegaverse_mate is_alive = yes NOT = { this = root } } }
                 }
             }
             set_relation_omegaverse_mate = scope:omegaverse_fated_partner
@@ -261,6 +265,11 @@ omegaverse_fated.0005 = {
     }
 
     immediate = {
+        # mates ignore the cheating check, like vanilla seduce
+        save_scope_value_as = {
+            name = ignore_cheating_error_check
+            value = yes
+        }
         had_sex_with_effect = {
             CHARACTER = scope:omegaverse_mate_partner
             PREGNANCY_CHANCE = pregnancy_chance

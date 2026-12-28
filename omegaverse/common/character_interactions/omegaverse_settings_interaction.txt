@@ -1,10 +1,8 @@
 ﻿# ==========================================
 # OMEGAVERSE SETTINGS
 #
-# for everyone, not debug only
 # gender of the target, chance presets
-# advanced settings (full debug) for everyone
-# replaces the old debug interaction
+# advanced settings (full debug menu)
 # ==========================================
 omegaverse_settings_interaction = {
     category = interaction_category_friendly # next to the mate interactions

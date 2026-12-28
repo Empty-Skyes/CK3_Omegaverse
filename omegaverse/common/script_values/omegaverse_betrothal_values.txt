@@ -1,0 +1,41 @@
+﻿# ==========================================
+# AI BREAKS A CHILDLESS BETROTHAL
+#
+# scope:omegaverse_betrothal_side = the betrothed
+# scope:omegaverse_betrothal_decider = who decides for them
+# rulers + heirs need kids the most
+# ==========================================
+omegaverse_ai_break_betrothal_chance = {
+    value = 30
+
+    if = {
+        limit = {
+            scope:omegaverse_betrothal_side = {
+                OR = {
+                    is_ruler = yes
+                    scope:omegaverse_betrothal_decider.primary_heir ?= this
+                }
+            }
+        }
+        add = 40
+    }
+
+    # enough kids already (same count as vanilla marriage ai)
+    if = {
+        limit = {
+            scope:omegaverse_betrothal_side = {
+                any_child = { count >= 2 }
+            }
+        }
+        subtract = 30
+    }
+
+    # honorable ones keep their word
+    add = {
+        value = scope:omegaverse_betrothal_decider.ai_honor
+        multiply = -0.25
+    }
+
+    min = 5
+    max = 90
+}

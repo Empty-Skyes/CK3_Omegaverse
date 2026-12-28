@@ -753,3 +753,107 @@ OmegaverseChanceOfChildren = {
         localization_key = omegaverse_match_chance_4
     }
 }
+
+# ==========================================
+# MARRIAGE HOUSE OF THE CHILDREN
+#
+# same rules as omegaverse_set_newborn_house_effect
+# no house -> the other parents house
+# ==========================================
+OmegaverseMatchHousePatri = {
+    type = character
+
+    text = {
+        trigger = {
+            NOT = { exists = house }
+            NOT = { exists = scope:second.house }
+        }
+        localization_key = CHILDREN_NO_HOUSE
+    }
+    # someone is still unrevealed
+    text = {
+        trigger = { omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:second } }
+        localization_key = omegaverse_match_house_unknown
+    }
+    text = {
+        trigger = {
+            exists = house
+            OR = {
+                NOT = { exists = scope:second.house }
+                omegaverse_might_sire_with_trigger = { CHARACTER = scope:second }
+            }
+        }
+        localization_key = omegaverse_match_house_first
+    }
+    text = {
+        localization_key = omegaverse_match_house_second
+        fallback = yes
+    }
+}
+
+OmegaverseMatchHouseMatri = {
+    type = character
+
+    text = {
+        trigger = {
+            NOT = { exists = house }
+            NOT = { exists = scope:second.house }
+        }
+        localization_key = CHILDREN_NO_HOUSE
+    }
+    text = {
+        trigger = { omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:second } }
+        localization_key = omegaverse_match_house_unknown
+    }
+    text = {
+        trigger = {
+            exists = house
+            OR = {
+                NOT = { exists = scope:second.house }
+                scope:second = { omegaverse_might_sire_with_trigger = { CHARACTER = root } }
+            }
+        }
+        localization_key = omegaverse_match_house_first
+    }
+    text = {
+        localization_key = omegaverse_match_house_second
+        fallback = yes
+    }
+}
+
+# ==========================================
+# INCORRECT LINEALITY (ai accept reason)
+#
+# vanilla IncorrectLineality by sire/bearer
+# ==========================================
+OmegaverseIncorrectLineality = {
+    type = character
+
+    text = {
+        trigger = { omegaverse_could_bear_trigger = yes }
+        localization_key = IncorrectLineality_Patrilineal
+    }
+    text = {
+        localization_key = IncorrectLineality_Matrilineal
+        fallback = yes
+    }
+}
+
+# ==========================================
+# FIRST NAME OR YOU
+#
+# for event texts, GetShortUIName adds the title
+# in another color (looks like two names)
+# ==========================================
+OmegaverseFirstNameOrYou = {
+    type = character
+
+    text = {
+        trigger = { is_local_player = yes }
+        localization_key = omegaverse_name_you
+    }
+    text = {
+        localization_key = omegaverse_name_first
+        fallback = yes
+    }
+}

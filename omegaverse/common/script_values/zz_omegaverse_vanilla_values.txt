@@ -1,0 +1,750 @@
+﻿# ==========================================
+# VANILLA OVERRIDES
+#
+# same name as vanilla, zz file loads last
+# so these win over the vanilla ones
+# after a game patch: diff vs vanilla
+# ==========================================
+
+# ==========================================
+# FEMALE CHANCE
+#
+# vanilla: 01_dynamic_values.txt, 00_mongol_values.txt
+# chance that a generated char is female
+# copies, only the 2 lines at the end are new:
+# both sexes -> x1 +0 = vanilla
+# only males -> 0, only females -> 100
+# ==========================================
+
+root_attraction_based_female_chance = {
+	if = {
+		limit = {
+			root = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = no
+			}
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			root = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = yes
+			}
+		}
+		add = 50
+	}
+	else = {
+		add = 0
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+scope_attraction_based_female_chance = {
+	if = {
+		limit = {
+			scope:attraction_check = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = no
+			}
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			scope:attraction_check = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = yes
+			}
+		}
+		add = 50
+	}
+	else = {
+		add = 0
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_faith_clergy_gender_female_chance = {
+	if = {
+		limit = {
+			root.rite = { rite_has_parameter = clergy_must_be_male }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			root.rite = { rite_has_parameter = clergy_must_be_female }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+scope_actor_faith_clergy_gender_female_chance = {
+	if = {
+		limit = {
+			scope:actor.rite = { rite_has_parameter = clergy_must_be_male }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			scope:actor.rite = { rite_has_parameter = clergy_must_be_female }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+scope_monk_employer_faith_clergy_gender_female_chance = {
+	if = {
+		limit = {
+			scope:monk_employer.rite = { rite_has_parameter = clergy_must_be_male }
+		}
+		add = 0
+	}
+	else_if = {
+		limit = {
+			scope:monk_employer.rite = { rite_has_parameter = clergy_must_be_female }
+		}
+		add = 100
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+scope_value_target_soldier_female_chance = {
+	if = {
+		limit = {
+			NOT = {
+				dummy_female = {
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:value_target }
+				}
+			}
+			dummy_male = {
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:value_target }
+			}
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			dummy_female = {
+				can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:value_target }
+			}
+			NOT = {
+				dummy_male = {
+					can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:value_target }
+				}
+			}
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_soldier_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } } }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_non_combatant_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } }
+		}
+		add =  100
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = root } } }
+		}
+		add =  0
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+host_soldier_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } } }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+host_non_combatant_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } }
+		}
+		add =  100
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:host } } }
+		}
+		add =  0
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+actor_soldier_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:actor } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:actor } }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:actor } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:actor } } }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+recipient_soldier_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient } }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:recipient } } }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_faith_dominant_gender_female_chance = {
+	if = {
+		limit = { root.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+		add = 0
+	}
+	else_if = {
+		limit = { root.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+		add = 100
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+activity_location_faith_dominant_gender_female_chance = {
+	if = {
+		limit = { scope:activity.activity_location.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+		add = 0
+	}
+	else_if = {
+		limit = { scope:activity.activity_location.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+		add = 100
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+scope_faith_dominant_gender_female_chance = {
+	if = {
+		limit = { this.faith = { has_doctrine = doctrine_gender_male_dominated } }
+		add = 0
+	}
+	else_if = {
+		limit = { this.faith = { has_doctrine = doctrine_gender_female_dominated } }
+		add = 100
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+location_faith_dominant_gender_female_chance = {
+	if = {
+		limit = { location.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+		add = 0
+	}
+	else_if = {
+		limit = { location.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+		add = 100
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+title_faith_dominant_gender_female_chance = {
+	if = {
+		limit = { rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+		add = 0
+	}
+	else_if = {
+		limit = { rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+		add = 100
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_faith_dominant_gender_female_reversed_chance = {
+	if = {
+		limit = { root.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+		add = 100
+	}
+	else_if = {
+		limit = { root.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+		add = 0
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_faith_dominant_gender_adjusted_female_chance = {
+	if = {
+		limit = { root.rite = { rite_has_doctrine = doctrine_gender_male_dominated } }
+		add = 20
+	}
+	else_if = {
+		limit = { root.rite = { rite_has_doctrine = doctrine_gender_female_dominated } }
+		add = 80
+	}
+	else = {
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_self_based_female_chance = {
+	if = {
+		limit = {
+			root = {
+				is_female = yes
+			}
+		}
+		add = 100
+	}
+	else = {
+		add = 0
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_self_based_reverse_female_chance = {
+	if = {
+		limit = {
+			root = {
+				is_male = yes
+			}
+		}
+		add = 100
+	}
+	else = {
+		add = 0
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+marriage_gender_adjusted_female_chance = {
+	if = {
+		limit = {
+			allowed_to_marry_same_sex_trigger = yes
+			is_female = yes
+			is_attracted_to_women = yes
+			is_attracted_to_men = no
+			OR = { #Already have an heir of their dynasty or don't care
+				AND = {
+					exists = primary_heir
+					dynasty ?= primary_heir.dynasty
+				}
+				is_lowborn = yes
+			}
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			allowed_to_marry_same_sex_trigger = yes
+			is_female = yes
+			is_attracted_to_women = yes
+			is_attracted_to_men = yes
+			OR = { #Already have an heir of their dynasty or don't care
+				AND = {
+					exists = primary_heir
+					dynasty ?= primary_heir.dynasty
+				}
+				is_lowborn = yes
+			}
+		}
+		add = 50
+	}
+	else_if = {
+		limit = {
+			is_female = yes
+		}
+		add = 0
+	}
+	else_if = {
+		limit = {
+			allowed_to_marry_same_sex_trigger = yes
+			is_male = yes
+			is_attracted_to_men = yes
+			is_attracted_to_women = no
+			OR = { #Already have an heir of their dynasty or don't care
+				AND = {
+					exists = primary_heir
+					dynasty ?= primary_heir.dynasty
+				}
+				is_lowborn = yes
+			}
+		}
+		add = 0
+	}
+	else_if = {
+		limit = {
+			allowed_to_marry_same_sex_trigger = yes
+			is_male = yes
+			is_attracted_to_men = yes
+			is_attracted_to_women = yes
+			OR = { #Already have an heir of their dynasty or don't care
+				AND = {
+					exists = primary_heir
+					dynasty ?= primary_heir.dynasty
+				}
+				is_lowborn = yes
+			}
+		}
+		add = 50
+	}
+	else = {
+		add = 100
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+root_sexuality_female_chance = {
+	if = {
+		limit = {
+			root = {
+				is_attracted_to_women = yes
+				is_attracted_to_men = no
+			}
+		}
+		add = 100
+	}
+	else_if = {
+		limit = {
+			root = {
+				is_attracted_to_women = no
+				is_attracted_to_men = yes
+			}
+		}
+		add = 0
+	}
+	else = { # Asexual/bi
+		add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+activity_host_faith_dominant_gender_adjusted_female_chance = {
+	if = {
+		limit = {
+			scope:activity.activity_host.rite = { rite_has_doctrine = doctrine_gender_male_dominated }
+		}
+		add = 20
+	}
+	else_if = {
+		limit = {
+			scope:activity.activity_host.rite = { rite_has_doctrine = doctrine_gender_female_dominated }
+		}
+		add = 80
+	}
+	else = { add = 50 }
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+activity_host_clergy_gender_female_chance = {
+	if = {
+		limit = {
+			scope:activity.activity_host.rite = { rite_has_parameter = clergy_must_be_male }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			scope:activity.activity_host.rite = { rite_has_parameter = clergy_must_be_female }
+		}
+		add =  100
+	}
+	else = { add = 50 }
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+temujin_soldier_female_chance = {
+	if = {
+		limit = {
+			NOT = { dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:temujin } } }
+			dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:temujin } }
+		}
+		add =  0
+	}
+	else_if = {
+		limit = {
+			dummy_female = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:temujin } }
+			NOT = { dummy_male = { can_be_combatant_based_on_gender_trigger = { ARMY_OWNER = scope:temujin } } }
+		}
+		add =  100
+	}
+	else = {
+	 	add = 50
+	}
+	######### Omegaverse
+	multiply = omegaverse_new_sex_multiply
+	add = omegaverse_new_sex_add
+}
+
+# ==========================================
+# SEXUALITY ODDS
+#
+# vanilla: 00_basic_values.txt
+# copies, our game rule comes first (everyone bi)
+# used at game start n when kids find out
+# ==========================================
+heterosexuality_chance = {
+	######### Omegaverse
+	if = {
+		limit = { omegaverse_recommended_rules_trigger = yes }
+		value = 0
+	}
+	######### vanilla
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_default }
+		value = default_heterosexuality_chance
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_equal }
+		value = 25
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_homosexuality }
+		value = define:NCharacter|PERCENTAGE_HOMOSEXUAL #Swapping with homosexual
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_bisexuality }
+		value = define:NCharacter|PERCENTAGE_BISEXUAL #Swapping with bisexual
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_asexuality }
+		value = define:NCharacter|PERCENTAGE_ASEXUAL #Swapping with asexuality
+	}
+}
+
+homosexuality_chance = {
+	######### Omegaverse
+	if = {
+		limit = { omegaverse_recommended_rules_trigger = yes }
+		value = 0
+	}
+	######### vanilla
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_default }
+		value = define:NCharacter|PERCENTAGE_HOMOSEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_equal }
+		value = 25
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_homosexuality }
+		value = default_heterosexuality_chance #Swapped with heterosexuality
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_bisexuality }
+		value = define:NCharacter|PERCENTAGE_HOMOSEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_asexuality }
+		value = define:NCharacter|PERCENTAGE_HOMOSEXUAL
+	}
+}
+
+bisexuality_chance = {
+	######### Omegaverse
+	if = {
+		limit = { omegaverse_recommended_rules_trigger = yes }
+		value = 100
+	}
+	######### vanilla
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_default }
+		value = define:NCharacter|PERCENTAGE_BISEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_equal }
+		value = 25
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_homosexuality }
+		value = define:NCharacter|PERCENTAGE_BISEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_bisexuality }
+		value = default_heterosexuality_chance #Swapped with heterosexuality
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_asexuality }
+		value = define:NCharacter|PERCENTAGE_BISEXUAL
+	}
+}
+
+asexuality_chance = {
+	######### Omegaverse
+	if = {
+		limit = { omegaverse_recommended_rules_trigger = yes }
+		value = 0
+	}
+	######### vanilla
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_default }
+		value = define:NCharacter|PERCENTAGE_ASEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_equal }
+		value = 25
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_homosexuality }
+		value = define:NCharacter|PERCENTAGE_ASEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_bisexuality }
+		value = define:NCharacter|PERCENTAGE_ASEXUAL
+	}
+	else_if = {
+		limit = { has_game_rule = sexuality_distribution_most_common_asexuality }
+		value = default_heterosexuality_chance #Swapped with heterosexuality
+	}
+}

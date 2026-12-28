@@ -19,9 +19,9 @@ The mod is designed to integrate with CK3's existing mechanics while keeping cha
 - [Load Order](#load-order)
 - [Saves](#saves)
 - [Compatibility](#compatibility)
+- [Game Rules](#game-rules)
 - [Omegaverse Settings](#omegaverse-settings)
 - [Genetics and Inheritance](#genetics-and-inheritance)
-- [Roadmap](#roadmap)
 - [Feedback and Contributions](#feedback-and-contributions)
 - [Credits](#credits)
 - [Changelog](#changelog)
@@ -40,7 +40,15 @@ Secondary genders influence reproductive capabilities, fertility, inheritance an
 
 Existing characters receive their secondary genders during initialization, while children born throughout the campaign inherit their genetics from their biological parents.
 
-Female Alphas and male Omegas follow Omegaverse biology. Male Omegas are clean shaven.
+Every child needs someone who sires and someone who bears:
+
+- **Alphas** sire, no matter if they are a man or a woman
+- **Omegas** bear, no matter if they are a man or a woman
+- **Betas** work like in vanilla: men sire, women bear
+
+Alphas are better fighters, Omegas are weaker in a fight but better diplomats. The subtype decides how strong this is.
+
+Male Omegas are clean shaven.
 
 ### Hidden Genetics and Manifestation
 
@@ -62,32 +70,44 @@ The custom pregnancy system extends CK3's reproductive mechanics beyond the limi
 Depending on their secondary gender, eligible characters may carry or sire children independently of their primary gender.
 
 - Male pregnancy and female sires
-- Every encounter gets its own conception roll, oldest first, until one leads to a pregnancy
-- Courtiers can get pregnant too, not only rulers
+- Spouses and concubines can conceive every month, with the same rules as vanilla couples. This covers rulers, barons, courtiers plus spouses who live in no court
+- Sex gives an extra chance, also without marriage. Every encounter gets its own conception roll, oldest first, until one leads to a pregnancy
 - Pregnancy news depends on who the sire is (spouse, mate, fated, lover, family or stranger)
 - Pregnancy loss and complications
 - Twins with vanilla chances, both can be named at birth
+- Pregnant men show a baby bump and hold their belly
 - Congenital traits are inherited with vanilla chances (all genetic traits, recessive ones included)
 
 Pregnancies involving a female bearer and a male sire continue to be handled through CK3's vanilla pregnancy system. If the secondary genders do not allow the pregnancy (for example a female Alpha) it ends right away.
 
 ### Marriage
 
-- Male Omegas and female Alphas show up in the marriage and concubine lists
-- The marriage and concubine windows show the chance of children by secondary gender. Same sex Alpha and Omega couples get a real chance, couples whose secondary genders allow no children show None. The tooltip explains why
-- The AI judges fertility by secondary gender when it accepts or refuses a marriage
+- The character finder, the marriage window and the concubine window show the secondary gender icon in every row. A heart marks characters who have a living mate in the marriage and concubine windows
+- Both windows show the chance of children by secondary gender. Couples whose secondary genders allow no children show None, Unknown means one of them is not revealed yet
+- The AI judges fertility by secondary gender when it proposes, accepts or refuses
+- The AI may break off a betrothal once both secondary genders are known and the couple cannot have children. For your own betrothals and the ones of your court you get a popup and decide yourself. Breaking such a betrothal has only small penalties
+
+### Bearer's House and Sire's House
+
+The children of a married couple join the house of the parent who carries them (**Bearer's House**, matrilineal in vanilla) or the house of the other parent (**Sire's House**, patrilineal in vanilla).
+
+- You pick it in the marriage window, two men and two women can choose too. The window already ticks the one that keeps the children in your house
+- If you married or got betrothed before both secondary genders were known, a popup lets you pick once they are
+- You can switch it later in the [Omegaverse Settings](#omegaverse-settings)
+- The icon next to the spouse in the character window shows which one a marriage has
+- The AI picks by secondary gender, so rulers keep their own house
 
 ### Parentage
 
 The mod keeps its own family lists (parents, children, grandparents, siblings). They are the main source for who belongs to whom. The vanilla mother and father slots are used as well so heirs plus vanilla events keep working.
 
 - Parents of different sex both get a vanilla parent slot, like vanilla
-- Same sex parents: vanilla only has one slot per sex. It goes to the parent whose house the child joins (the sire in a patrilineal marriage, the bearer in a matrilineal one). The other parent passes on claims to their titles instead
+- With two men or two women vanilla only has room for one of them. It is the parent whose house the child joins. The other parent passes on claims to their counties and higher titles instead: a new title adds a claim, a lost one removes it. Children shut out by the gender law get none
+- Culture and faith come from the parent whose house the child joins
+- Children of concubines are not bastards. They join the house of whoever holds the concubine
 - Bastards get no claims from their sire, legitimized children do
 - Sires get a birth event and can name the child
 - Newborns join the court of the bearer if they rule, else the sire's court, else the court their parents live in
-- Houses follow vanilla: patrilineal marriages follow the sire, matrilineal ones the bearer
-- Culture and faith come from the parent whose house the child joins
 
 ### Secrets and Bastards
 
@@ -105,6 +125,10 @@ Adult Alphas experience ruts, while adult Omegas experience heats.
 
 Each cycle progresses through several stages: Start, Peak, Ebb and End/Recovery.
 
+The first one starts 6 to 18 months after the secondary gender is revealed. A heat or rut lasts about a year and a half, the next one follows 3 to 5 years later. Pregnant Omegas get theirs later.
+
+The first heat or rut is a full event. Later ones show as a small popup in the corner, the Omegaverse Settings can switch them back to full events.
+
 The current cycle stage is reflected in the character's trait description. Cycles also influence fertility and the chances of conception.
 
 ### Mates
@@ -113,6 +137,7 @@ Alphas and Omegas can bond as mates. A mate bond gives a strong opinion bonus pl
 
 - One mate for life: once bonded you cannot claim another
 - Only death or fate ends a mate bond, it cannot be broken
+- Close family (parents, grandparents, children, grandchildren, siblings) can only become mates if both faiths and the faiths of their lieges allow it. For fated mates this counts for more distant family too.
 - **Claim as Mate** is a personal scheme: spouses, lovers, friends and fated partners agree fast, strangers take time
 - Events along the way can improve your odds
 - At the end the claimer can seal the bond or back out
@@ -141,7 +166,7 @@ Following successful induction, the player may invite the target to spend the ni
 The character window supports custom biological parentage.
 
 - **Parents, Grandparents, Children and Siblings** show the Omegaverse family, even for the dead, with vanilla as fallback
-- A **Mate** row sits next to Friends, a **Fated Mate** row shows while the fated bond is unclaimed
+- A **Mate** row sits next to Friends, a **Fated Mate** row shows while the fated bond is unclaimed. The mate's portrait has a heart
 - Character tooltips add Omegaverse relations to the vanilla relation line (for example "Your Courtier, Son")
 
 This allows children with same-sex biological parents to display their parentage directly in the character window.
@@ -176,9 +201,21 @@ Ensure that the mod descriptor points to the correct installation directory, the
 
 Place Omegaverse below most other mods in your playset.
 
-Omegaverse replaces `gui/window_character.gui`, `gui/shared/cooltip.gui`, `gui/interaction_templates.gui` plus `gui/interaction_concubine.gui`. If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows, the relation tooltips plus the marriage and concubine window chances.
+Omegaverse replaces these vanilla files:
 
-It also overrides the vanilla scripted trigger `can_have_children_with` plus the scripted modifier `marriage_ai_accept_fertility_modifier` (files starting with `zz_`) so marriages read secondary genders.
+- `gui/window_character.gui`
+- `gui/window_character_finder.gui`
+- `gui/shared/cooltip.gui`
+- `gui/interaction_templates.gui`
+- `gui/interaction_marriage.gui`
+- `gui/interaction_concubine.gui`
+- `common/character_interactions/00_marriage_interactions.txt`
+- `gfx/portraits/portrait_animations/animations.txt`
+- the male body and male clothing `.asset` files in `gfx/models/portraits`
+
+If another mod replaces the same files, whichever loads last wins. Load Omegaverse after it to keep the family lists, the Mate rows, the relation tooltips, the marriage and concubine changes plus the baby bump and pregnant pose.
+
+It also overrides some vanilla scripts for marriage, fertility, sexuality and the sex of new characters, in files starting with `zz_`. The [dev notes](DEV_NOTES.md) list all of them.
 
 ---
 
@@ -202,6 +239,10 @@ If you do not want to wait:
 
 Existing characters without secondary genders will receive their genetics, allowing the Omegaverse mechanics to function without starting a new campaign.
 
+### Upgrading from 2.1.1 or 2.1.2
+
+Nothing to do, the changes apply while you play. The game rules only work in a new campaign. In a running one you can still change the presets in the Omegaverse Settings.
+
 ### Upgrading from 2.1.0
 
 Saves from 2.1.0 update by themselves. Running heat and rut timers restart once, which shrinks the save file a lot. Old fertility penalties on male Omegas and female Alphas are removed.
@@ -216,7 +257,7 @@ Older saves update the same way, by themselves within a month or right away thro
 
 Omegaverse aims to remain compatible with other mods by implementing its own mechanics rather than replacing vanilla systems wherever possible.
 
-Mods that replace `gui/window_character.gui`, `gui/shared/cooltip.gui`, `gui/interaction_templates.gui` or `gui/interaction_concubine.gui` may require a compatibility patch (see [Load Order](#load-order)).
+Mods that replace the same files as Omegaverse may require a compatibility patch (see [Load Order](#load-order) for the list).
 
 Mods that significantly alter pregnancy, birth, genetics, family relationships or character creation may also require compatibility adjustments.
 
@@ -226,16 +267,63 @@ The dynasty tree is built by the game itself. It can only show parents who hold 
 
 ---
 
+## Game Rules
+
+Pick these before you start a new campaign. They cannot be changed in a running one.
+
+- **Omegaverse: World Type:** Default, Full Equality, New Characters Male, Everyone Male, New Characters Female or Everyone Female
+- **Omegaverse: Secondary Genders:** Default, Alpha & Omega or Even
+- **Omegaverse: Subtypes:** Default, Dominant & Recessive or Even
+
+The last two are [presets](#presets). They count for everyone at the start and for births afterwards, you can still change them later in the Omegaverse Settings.
+
+### World Type
+
+| Setting | Full Equality | Children and new characters | Characters from history |
+|---|---|---|---|
+| Default | no, the vanilla rules decide | like vanilla | stay |
+| Full Equality | yes | like vanilla | stay |
+| New Characters Male / New Characters Female | yes | only that sex | stay |
+| Everyone Male / Everyone Female | yes | only that sex | replaced by a copy of that sex |
+
+Two Betas of the same sex cannot have children, so the Alpha & Omega preset fits best for a world of only men or only women.
+
+### Full Equality
+
+- Everyone is bisexual. A few events can still give someone another sexuality
+- Every faith accepts same-sex relations and marriage
+- Men and women have the same rights in realm laws, faiths and martial customs. Titles with their own gender law like France are included
+- Once a year new or changed faiths, cultures and laws are set back to this, also a faith you create or reform yourself
+
+It wins over the vanilla rules for sexuality, same-sex relations, same-sex marriage and gender equality, so leave the vanilla Gender Equality on Default. Unlike some of the vanilla ones, the Omegaverse rules do not block achievements themselves.
+
+### Only Men or Only Women
+
+**New characters:** children, courtiers, councillors, chaplains, physicians, spouses, wanderers and the families the game creates for the start all have the sex you picked. Some events, titles and temples still bring in the other one.
+
+**Marriages of the AI:** it stops proposing to the other sex and picks partners of its own sex it is attracted to and can have children with. All the usual vanilla checks still count. Rulers from 35 on without children take a partner of either sex. Your own choices always stay free.
+
+**Characters from history** (only Everyone Male and Everyone Female):
+
+- They are replaced by a copy who keeps their name, looks, traits, titles, claims, relations and family. If you play one of them, you play the copy
+- Mothers and wives become Omegas, fathers and husbands become Alphas. The children of a marriage still follow the same house as before
+- Achievements, story events, nicknames and perks of the original are lost
+- The start of a new game takes longer, most of all with Everyone Female: far more characters from history are men, so there are more to replace
+
+**Four times a year** the game looks for characters who still have the other sex and replaces them too. Whoever is busy waits for a later time: rulers at war, everyone who is pregnant, imprisoned, travelling or in an army. These late copies also lose opinions, hooks and secrets. With New Characters Male or Female the characters from history stay. Holy orders are never replaced.
+
+---
+
 ## Omegaverse Settings
 
-Every player can open the **Omegaverse Settings** interaction on any character (in the Friendly interactions). No debug mode needed.
+Right click any character and pick **Omegaverse Settings** (in the Friendly interactions). No debug mode needed.
 
+- **How It Works:** short info pages about the mod, also in the welcome popup
 - **Secondary Gender:** change the secondary gender of the character. Children who have not manifested yet keep your pick as their destiny. Not possible during a pregnancy
-- **Gender Chances:** pick how often each secondary gender is born from now on: Recommended, Alpha & Omega, Even or Custom (0 to 5 per gender)
-- **Subtype Chances:** the same for subtypes: Recommended, Dominant & Recessive, Even or Custom
-- **Advanced Settings:** the full testing menu (see below)
-
-Parents still shape the odds of every birth. Every gender or subtype keeps at least 10% so none can die out in a line. Game start always uses the Recommended chances.
+- **Chances:** pick a [preset](#presets) or your own mix for how often each secondary gender and subtype is born from now on
+- **Repeat Heats & Ruts:** show them as a corner popup or as full events
+- **Children's House:** switch the marriage of the character between Bearer's House and Sire's House. Children they already have together move too. Only shown if they are married
+- **Advanced Settings:** the full testing menu
 
 ### Advanced Settings
 
@@ -246,7 +334,6 @@ Shows the character's genetics, cycle, pregnancy, family, mate bonds plus secret
 - Reset bonds, force a fated or mate bond, search for a fated mate or finish a Claim as Mate scheme
 - Restart the cycle, add a heat or rut, give a new scent
 - See the final chances of every parent pair
-- Cleaner options that remove everything Omegaverse
 - Rebuild the family lists of a character
 
 ---
@@ -268,7 +355,7 @@ When the mod is set up, characters aged 16 or older get their genetics based on 
 | Mother | None | Even | Even |
 | Childless | Low | Very High | Low |
 
-This keeps existing vanilla pregnancies and families consistent. Game start always uses these odds, settings only count for births afterwards.
+This keeps existing vanilla pregnancies and families consistent. These are the odds of the Default preset. Another preset picked as a game rule shifts them, but what is None here stays None.
 
 ### Secondary Gender Inheritance
 
@@ -295,32 +382,33 @@ Dominant and Recessive Betas manifest as Unstable Betas.
 
 ### Presets
 
-In **Omegaverse Settings** you choose how the world should look. Gender and subtype have their own preset.
+Presets decide how the world should look. Gender and subtype have their own one. Pick them as a [game rule](#game-rules) before the start or under **Chances** in the [Omegaverse Settings](#omegaverse-settings) at any time. Custom is only in the settings.
 
 | Preset | What it does |
 |---|---|
-| Recommended | The odds from the tables above. Mostly Betas (or Standards), the others are rarer |
-| Alpha & Omega (or Dominant & Recessive) | Alphas and Omegas instead of Betas. Betas only come from the 10% minimum |
+| Default | The odds from the tables above. Mostly Betas (or Standards), the others are rarer |
+| Alpha & Omega (or Dominant & Recessive) | Only Alphas and Omegas, no new Betas |
 | Even | Every gender is equally common |
-| Custom | Rate each gender from 0 to 5. They are weighed against each other, so 5 / 5 / 5 is the same as Even |
+| Custom | Rate each gender from 0 to 5. They are weighed against each other, so 5 / 5 / 5 is the same as Even. 0 means never, all at 0 counts as Even |
 
 How a preset works:
 
 - It sets the mix for characters without known parents, for example new courtiers
 - Births keep the parent odds from the tables, the preset only pulls them toward your choice. Alpha + Beta parents still rarely get an Omega, Beta + Omega parents rarely an Alpha
-- Every possible gender or subtype keeps at least 10% chance, so none can die out in a line
-- A new preset only affects births after you set it
+- There is no minimum chance. What you leave out or set to 0 is never rolled
+- Only Alphas or only Omegas means no births at all, someone has to sire and someone has to bear
+- A preset you change during the game only counts for births and new characters from then on
 
 Example: a child of two Betas is about
 
 | Preset | Alpha | Beta | Omega |
 |---|---:|---:|---:|
-| Recommended | 10% | 80% | 10% |
-| Alpha & Omega | 45% | 10% | 45% |
+| Default | 10% | 80% | 10% |
+| Alpha & Omega | 50% | 0% | 50% |
 | Even | 27% | 46% | 27% |
 | Custom (Alpha 5, Beta 1, Omega 1) | 65% | 22% | 13% |
 
-Under Alpha & Omega two Betas can still have a Beta child thanks to the 10% minimum. Under Even they still lean Beta, because the parents count too.
+Under Even two Betas still lean Beta, because the parents count too.
 
 The exact numbers for every parent pair are shown in **Advanced Settings > Chances**.
 
@@ -331,20 +419,6 @@ The custom birth system inherits congenital traits with the same chances as vani
 - Intellect, beauty and physique
 - Every other genetic trait, recessive ones included
 - Twins use the vanilla twin chances
-
----
-
-## Roadmap
-
-- [ ] Pregnancy belly support for custom pregnancies
-- [ ] Additional pregnancy and birth events
-- [ ] Additional heat and rut events
-- [ ] Expanded character interactions
-- [ ] More relationship and storytelling opportunities
-- [ ] Further balancing and compatibility improvements
-- [ ] Waaaaay too many other things...
-
-The roadmap is subject to change as development progresses.
 
 ---
 
@@ -374,6 +448,63 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 ---
 
 ## Changelog
+
+### Version 3.0.0
+
+**Portraits**
+- pregnant male omegas now show a baby bump!!!!! ;D
+- they also hold their belly like pregnant women do
+
+**World type**
+- new game rule Omegaverse: World Type, it can only be picked before a new campaign. On Default the vanilla rules decide
+- Full Equality makes everyone bisexual, lets every faith accept same-sex relations and marriage and gives men and women the same rights. Titles with their own gender law like France are included
+- new or changed faiths, cultures and laws are set back to equal once a year
+- New Characters Male and New Characters Female: children and most new characters are only that sex, the ones the game creates for the start too. The characters from history stay
+- Everyone Male and Everyone Female also replace the characters from history with a copy of that sex, who keeps the name, titles, claims and family. The start of a new game takes longer
+- whoever still has the other sex is replaced later, the game looks for them four times a year
+- all four have Full Equality on too
+- in these worlds the AI marries its own sex. Partners have to be attracted to each other and able to have children
+
+**Presets**
+- new game rules Omegaverse: Secondary Genders and Omegaverse: Subtypes. They count for everyone from day one and can still be changed later in the Omegaverse Settings
+- the presets count exactly now, the 10% minimum is gone. A gender or subtype at 0 never shows up, so you can play with only Alphas and Omegas
+- the preset Recommended is now called Default
+
+**Omegaverse Settings**
+- new How It Works pages that explain the mod, also in the welcome popup
+- gender and subtype chances are in one menu now
+- new option Children's House to switch a marriage between Bearer's House and Sire's House. Children they already have together move too
+- the options now have descriptions
+
+**Heat and rut**
+- repeat heats and ruts show as a small popup in the corner. You can switch back to the full events in the Omegaverse Settings
+
+**Pregnancies**
+- spouses and concubines with a male bearer or a female sire can now conceive every month, with the same rules as vanilla couples. Barons and spouses who live in no court are included. Sex still gives an extra chance
+- the first time a courtier has sex now counts for a pregnancy too
+
+**Marriage and children**
+- matrilineal is now called Bearer's House in the game, patrilineal Sire's House. The children of a marriage always join that house
+- two men and two women can pick the house too
+- when you marry, Bearer's House is ticked if your side will carry the children and Sire's House if it will sire them. You can still change it
+- a marriage or betrothal made before both secondary genders were known gets a popup once both are revealed, so you can pick the house
+- the marriage window and the icon in the character window show the right house
+- the AI picks the house by secondary gender, so rulers keep their own
+- AI rulers avoid proposing to partners they cannot have children with
+- the AI now takes same sex concubines it can have children with, if its faith or the game rules allow it
+- children of concubines are no longer bastards
+- the AI may break off a betrothal once both secondary genders are known and the couple cannot have children
+- for your own betrothals and the ones of your court you get a popup instead: keep the betrothal or break it. The wedding waits until you decide
+- breaking a betrothal of a couple that cannot have children has only small penalties
+- children of two men or two women get claims on all counties and higher titles of the parent without a vanilla slot, kept up to date when titles are gained or lost
+
+**Mates**
+- a dead mate no longer blocks a new one
+- close family can only become mates or fated mates if both faiths allow it. This now covers both parents of same sex couples too
+
+**Interface**
+- the character finder, the marriage window and the concubine window now show the secondary gender icon in every row
+- characters with a living mate now show a heart in the marriage window, the concubine window and on the mate's portrait in the character window
 
 ### Version 2.1.2
 
@@ -405,7 +536,7 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 **Settings**
 - Omegaverse Settings interaction for every player
 - change the secondary gender of any character, unmanifested children keep it as their destiny
-- gender and subtype chance presets: Recommended, Alpha & Omega / Dominant & Recessive, Even or Custom
+- gender and subtype chance presets: Default, Alpha & Omega / Dominant & Recessive, Even or Custom
 - parents still shape the odds, every gender or subtype keeps at least 10%
 - Advanced Settings: the debug menu for everyone, cleaned up with an info page, Clear All plus bond resets
 

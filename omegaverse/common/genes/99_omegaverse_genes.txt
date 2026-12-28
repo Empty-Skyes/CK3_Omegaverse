@@ -1,0 +1,16 @@
+﻿special_genes = {
+    morph_genes = {
+        omegaverse_gene_pregnancy = {
+            omegaverse_pregnant = {
+                index = 0
+
+                male = {
+                    setting = {
+                        attribute = "omegaverse_bs_body_pregnant"
+                        value = { min = 0.0 max = 1.5 }
+                    }
+                }
+            }
+        }
+    }
+}

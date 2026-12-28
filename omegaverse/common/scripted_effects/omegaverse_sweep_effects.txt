@@ -1,0 +1,565 @@
+﻿# ==========================================
+# ONE SEX - SWEEP
+#
+# whoever still has the wrong sex, no matter how they got
+# into the game: at war at the start, made by the game,
+# events... same copies as the history swap
+# (omegaverse_swapped_effects.txt), four times a year
+#
+# new characters male / female: the ones from the start stay
+# hooks, secrets, schemes n opinions are lost
+# scope:omegaverse_hs_old = old one, omegaverse_hs_new = copy
+# ==========================================
+omegaverse_sweep_effect = {
+    # a war ends w/o the one its fought for
+    every_ruler = {
+        limit = { is_at_war = yes }
+        every_character_war = {
+            limit = { exists = claimant }
+            claimant = {
+                add_character_flag = { flag = omegaverse_hs_war_claimant days = 1 }
+            }
+        }
+    }
+    every_living_character = {
+        limit = { omegaverse_sweep_trigger = yes }
+        add_to_temporary_list = omegaverse_hs_olds
+    }
+    if = {
+        limit = {
+            any_in_list = {
+                list = omegaverse_hs_olds
+                always = yes
+            }
+        }
+        set_global_variable = { name = omegaverse_sweep_running value = yes }
+        # no cycle events from here (LOBBY INIT)
+        set_global_variable = { name = omegaverse_lobby_init value = yes }
+        omegaverse_hs_swap_list_effect = yes
+        omegaverse_history_swap_weddings_effect = yes
+        remove_global_variable = omegaverse_lobby_init
+        remove_global_variable = omegaverse_sweep_running
+    }
+}
+
+# end of the game start
+omegaverse_sweep_prepare_effect = {
+    if = {
+        limit = { NOT = { omegaverse_history_swap_rule_trigger = yes } }
+        every_living_character = {
+            limit = { omegaverse_wrong_sex_trigger = yes }
+            add_character_flag = omegaverse_history_stays
+        }
+    }
+    set_global_variable = { name = omegaverse_sweep_ready value = yes }
+}
+
+# ==========================================
+# GENDER
+#
+# scope: copy
+# ==========================================
+omegaverse_hs_late_clear_gender_effect = {
+    omegaverse_reset_cycle = yes
+    remove_trait = omegaverse_unrevealed_secondary_gender
+    remove_trait = omegaverse_dominant_alpha
+    remove_trait = omegaverse_standard_alpha
+    remove_trait = omegaverse_recessive_alpha
+    remove_trait = omegaverse_standard_beta
+    remove_trait = omegaverse_unstable_beta
+    remove_trait = omegaverse_dominant_omega
+    remove_trait = omegaverse_standard_omega
+    remove_trait = omegaverse_recessive_omega
+}
+
+# same gender as before. betas change what they can do w
+# their sex, so fathers + husbands get alpha, mothers + wives omega
+omegaverse_hs_late_gender_effect = {
+    omegaverse_reset_cycle = yes
+    if = {
+        limit = { exists = scope:omegaverse_hs_old.var:omegaverse_scent }
+        set_variable = { name = omegaverse_scent value = scope:omegaverse_hs_old.var:omegaverse_scent }
+    }
+    if = {
+        limit = { age < 16 }
+        omegaverse_clear_destiny = yes
+        omegaverse_hs_late_destiny_effect = { FLAG = omegaverse_destined_alpha }
+        omegaverse_hs_late_destiny_effect = { FLAG = omegaverse_destined_beta }
+        omegaverse_hs_late_destiny_effect = { FLAG = omegaverse_destined_omega }
+        omegaverse_hs_late_destiny_effect = { FLAG = omegaverse_destined_dominant }
+        omegaverse_hs_late_destiny_effect = { FLAG = omegaverse_destined_standard }
+        omegaverse_hs_late_destiny_effect = { FLAG = omegaverse_destined_recessive }
+    }
+    else_if = {
+        limit = {
+            OR = {
+                has_trait = omegaverse_standard_beta
+                has_trait = omegaverse_unstable_beta
+            }
+            scope:omegaverse_hs_old = { omegaverse_hs_late_has_family_trigger = yes }
+        }
+        if = {
+            limit = { is_female = yes }
+            omegaverse_settings_set_gender_effect = { GENDER = alpha SUB = standard }
+        }
+        else = {
+            omegaverse_settings_set_gender_effect = { GENDER = omega SUB = standard }
+        }
+    }
+    else_if = {
+        limit = { has_trait_with_flag = omegaverse_secondary_gender }
+        add_character_flag = omegaverse_secondary_gender_revealed
+        omegaverse_update_pregnancy_suppression = yes
+        omegaverse_schedule_cycle = yes
+    }
+    else = {
+        omegaverse_ensure_abo = yes
+    }
+}
+
+omegaverse_hs_late_destiny_effect = {
+    if = {
+        limit = { scope:omegaverse_hs_old = { has_character_flag = $FLAG$ } }
+        add_character_flag = $FLAG$
+    }
+}
+
+# ==========================================
+# FAMILY LISTS
+#
+# scope: old one
+# everyone who knows them gets the copy instead
+# ==========================================
+omegaverse_hs_late_lists_effect = {
+    omegaverse_hs_scopes_effect = yes
+    if = {
+        limit = { has_variable_list = omegaverse_parents }
+        every_in_list = {
+            variable = omegaverse_parents
+            limit = { is_alive = yes }
+            omegaverse_hs_late_replace_effect = { LIST = omegaverse_children }
+        }
+    }
+    if = {
+        limit = { has_variable_list = omegaverse_siblings }
+        every_in_list = {
+            variable = omegaverse_siblings
+            limit = { is_alive = yes }
+            omegaverse_hs_late_replace_effect = { LIST = omegaverse_siblings }
+        }
+    }
+    if = {
+        limit = { has_variable_list = omegaverse_children }
+        every_in_list = {
+            variable = omegaverse_children
+            limit = { is_alive = yes }
+            omegaverse_hs_late_replace_effect = { LIST = omegaverse_parents }
+            omegaverse_hs_late_replace_var_effect = { VAR = omegaverse_sire }
+            omegaverse_hs_late_replace_var_effect = { VAR = omegaverse_bearer }
+            omegaverse_hs_late_replace_var_effect = { VAR = omegaverse_slot_parent }
+            omegaverse_hs_late_replace_var_effect = { VAR = omegaverse_hidden_sire }
+            omegaverse_hs_late_replace_var_effect = { VAR = omegaverse_presumed_parent }
+            if = {
+                limit = { has_variable_list = omegaverse_children }
+                every_in_list = {
+                    variable = omegaverse_children
+                    limit = { is_alive = yes }
+                    omegaverse_hs_late_replace_effect = { LIST = omegaverse_grandparents }
+                }
+            }
+        }
+    }
+
+    # their own ones
+    omegaverse_hs_late_copy_list_effect = { LIST = omegaverse_parents }
+    omegaverse_hs_late_copy_list_effect = { LIST = omegaverse_children }
+    omegaverse_hs_late_copy_list_effect = { LIST = omegaverse_grandparents }
+    omegaverse_hs_late_copy_list_effect = { LIST = omegaverse_siblings }
+    omegaverse_hs_late_copy_parent_effect = { VAR = omegaverse_sire }
+    omegaverse_hs_late_copy_parent_effect = { VAR = omegaverse_bearer }
+    if = {
+        limit = { has_character_flag = omegaverse_family_lists_initialized }
+        scope:omegaverse_hs_new = { add_character_flag = omegaverse_family_lists_initialized }
+    }
+    # they die later, dont mirror them to the kids
+    clear_variable_list = omegaverse_children
+}
+
+omegaverse_hs_late_replace_effect = {
+    if = {
+        limit = { is_target_in_variable_list = { name = $LIST$ target = scope:omegaverse_hs_old } }
+        remove_list_variable = { name = $LIST$ target = scope:omegaverse_hs_old }
+        if = {
+            limit = {
+                NOT = { is_target_in_variable_list = { name = $LIST$ target = scope:omegaverse_hs_new } }
+            }
+            add_to_variable_list = { name = $LIST$ target = scope:omegaverse_hs_new }
+        }
+    }
+}
+
+omegaverse_hs_late_replace_var_effect = {
+    if = {
+        limit = { var:$VAR$ ?= scope:omegaverse_hs_old }
+        set_variable = { name = $VAR$ value = scope:omegaverse_hs_new }
+    }
+}
+
+omegaverse_hs_late_copy_list_effect = {
+    if = {
+        limit = { has_variable_list = $LIST$ }
+        every_in_list = {
+            variable = $LIST$
+            save_temporary_scope_as = omegaverse_hs_member
+            if = {
+                limit = { is_alive = yes }
+                omegaverse_hs_save_parent_effect = { ROLE = member }
+            }
+            scope:omegaverse_hs_new = {
+                if = {
+                    limit = {
+                        NOT = { is_target_in_variable_list = { name = $LIST$ target = scope:omegaverse_hs_member } }
+                    }
+                    add_to_variable_list = { name = $LIST$ target = scope:omegaverse_hs_member }
+                }
+            }
+        }
+    }
+}
+
+omegaverse_hs_late_copy_parent_effect = {
+    if = {
+        limit = {
+            omegaverse_hs_known_parent_trigger = { VAR = $VAR$ }
+            NOT = { exists = scope:omegaverse_hs_new.var:$VAR$ }
+        }
+        var:$VAR$ = { omegaverse_hs_save_parent_effect = { ROLE = member } }
+        scope:omegaverse_hs_new = {
+            set_variable = { name = $VAR$ value = scope:omegaverse_hs_member }
+        }
+    }
+}
+
+# ==========================================
+# RELATIONS + TRUCES
+#
+# scope: old one. the others are in omegaverse_hs_relations_effect
+# script cant read how long a truce still is -> five years
+# ==========================================
+omegaverse_hs_late_relations_effect = {
+    omegaverse_hs_relation_effect = { RELATION = grudge }
+    omegaverse_hs_relation_effect = { RELATION = crush }
+    omegaverse_hs_relation_effect = { RELATION = bully }
+    omegaverse_hs_relation_effect = { RELATION = victim }
+    omegaverse_hs_relation_effect = { RELATION = blood_brother }
+    omegaverse_hs_relation_effect = { RELATION = soldier_friend }
+    omegaverse_hs_relation_effect = { RELATION = intrigue_mentor }
+    omegaverse_hs_relation_effect = { RELATION = intrigue_student }
+    omegaverse_hs_relation_effect = { RELATION = potential_friend }
+    omegaverse_hs_relation_effect = { RELATION = potential_rival }
+    omegaverse_hs_relation_effect = { RELATION = potential_lover }
+    omegaverse_hs_relation_effect = { RELATION = favorite_child }
+    omegaverse_hs_relation_effect = { RELATION = old_flame }
+    omegaverse_hs_relation_effect = { RELATION = omegaverse_fated_mate }
+    omegaverse_hs_relation_effect = { RELATION = omegaverse_mate }
+    every_truce_target = {
+        omegaverse_hs_save_parent_effect = { ROLE = other }
+        scope:omegaverse_hs_new = {
+            add_truce_one_way = { character = scope:omegaverse_hs_other years = 5 name = omegaverse_sweep_truce }
+        }
+    }
+    every_truce_holder = {
+        omegaverse_hs_save_parent_effect = { ROLE = other }
+        scope:omegaverse_hs_other = {
+            add_truce_one_way = { character = scope:omegaverse_hs_new years = 5 name = omegaverse_sweep_truce }
+        }
+    }
+}
+
+omegaverse_hs_late_end_relations_effect = {
+    omegaverse_hs_end_relation_effect = { RELATION = grudge }
+    omegaverse_hs_end_relation_effect = { RELATION = crush }
+    omegaverse_hs_end_relation_effect = { RELATION = bully }
+    omegaverse_hs_end_relation_effect = { RELATION = victim }
+    omegaverse_hs_end_relation_effect = { RELATION = blood_brother }
+    omegaverse_hs_end_relation_effect = { RELATION = soldier_friend }
+    omegaverse_hs_end_relation_effect = { RELATION = intrigue_mentor }
+    omegaverse_hs_end_relation_effect = { RELATION = intrigue_student }
+    omegaverse_hs_end_relation_effect = { RELATION = potential_friend }
+    omegaverse_hs_end_relation_effect = { RELATION = potential_rival }
+    omegaverse_hs_end_relation_effect = { RELATION = potential_lover }
+    omegaverse_hs_end_relation_effect = { RELATION = favorite_child }
+    omegaverse_hs_end_relation_effect = { RELATION = old_flame }
+    omegaverse_hs_end_relation_effect = { RELATION = omegaverse_fated_mate }
+    omegaverse_hs_end_relation_effect = { RELATION = omegaverse_mate }
+}
+
+# ==========================================
+# COURT POSITIONS
+#
+# their own n the ones at their court. saved before the titles
+# move, an old one w/o land has no court anymore
+# mods w new positions: add them to both lists
+# ==========================================
+# scope: old one
+omegaverse_hs_late_save_jobs_effect = {
+    omegaverse_hs_late_save_job_effect = { JOB = eparch_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = second_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = quartermaster_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = armorer_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = chief_forager_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = master_thief_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = head_porter_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = head_groom_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = huntperson_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = kennelperson_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = chief_engineer_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = witness_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = person_haggler_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = camp_cook_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = master_bard_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = stooge_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = master_of_arms_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = light_cavalry_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = camelry_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = elephantry_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = heavy_cavalry_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = horse_archer_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = archer_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = heavy_infantry_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = light_infantry_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = pike_captain_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = master_of_spoils_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = laureate_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = camp_priest_camp_officer }
+    omegaverse_hs_late_save_job_effect = { JOB = grand_preceptor_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = grand_mentor_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = grand_guardian_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = fire_dragon_engineer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = keeper_of_the_harem_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = favored_minister_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = minister_bureaucrat_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_physician_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = travel_leader_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = antiquarian_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = seneschal_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_tutor_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = wet_nurse_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = charioteer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = bookmaker_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = akolouthos_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = chief_eunuch_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = master_of_horse_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = master_of_hunt_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = master_assassin_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = cultural_emissary_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = cave_hermit_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = chief_qadi_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_gardener_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_scholar_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = chronicler_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = champion_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_brewmaster_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = lady_in_waiting_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = royal_architect_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = high_almoner_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_poet_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_musician_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = cupbearer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = food_taster_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = keeper_of_swans_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_jester_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = executioner_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = bodyguard_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_artificer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = garuda_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = partner_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = fixer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = translator_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = market_agent_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = bailiff_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_guru_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_brahmin_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = khlon_glan_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = court_astrologer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = boyan_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = siege_engineer_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = yurtchi_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = cherbi_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = yeke_jarquchi_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = foreign_emissary_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = keeper_of_the_horses_court_position }
+    omegaverse_hs_late_save_job_effect = { JOB = roman_censor_court_position }
+}
+
+omegaverse_hs_late_save_job_effect = {
+    if = {
+        limit = { has_court_position = $JOB$ }
+        every_court_position_employer = {
+            limit = {
+                any_court_position_holder = {
+                    type = $JOB$
+                    this = scope:omegaverse_hs_old
+                }
+            }
+            omegaverse_hs_save_parent_effect = { ROLE = employer }
+            scope:omegaverse_hs_employer = {
+                add_to_temporary_list = omegaverse_hs_employers
+                omegaverse_hs_late_add_job_effect = { JOB = $JOB$ HOLDER = scope:omegaverse_hs_new }
+            }
+        }
+    }
+    if = {
+        limit = { is_ruler = yes }
+        every_court_position_holder = {
+            type = $JOB$
+            omegaverse_hs_save_parent_effect = { ROLE = holder }
+            scope:omegaverse_hs_new = {
+                add_to_temporary_list = omegaverse_hs_employers
+                omegaverse_hs_late_add_job_effect = { JOB = $JOB$ HOLDER = scope:omegaverse_hs_holder }
+            }
+        }
+    }
+}
+
+omegaverse_hs_late_add_job_effect = {
+    if = {
+        limit = {
+            NOT = { is_target_in_variable_list = { name = omegaverse_hs_$JOB$ target = $HOLDER$ } }
+        }
+        add_to_variable_list = { name = omegaverse_hs_$JOB$ target = $HOLDER$ }
+    }
+}
+
+# scope: employer, copy or not
+omegaverse_hs_late_jobs_effect = {
+    save_temporary_scope_as = omegaverse_hs_employer
+    omegaverse_hs_late_job_effect = { JOB = eparch_court_position }
+    omegaverse_hs_late_job_effect = { JOB = second_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = quartermaster_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = armorer_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = chief_forager_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = master_thief_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = head_porter_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = head_groom_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = huntperson_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = kennelperson_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = chief_engineer_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = witness_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = person_haggler_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = camp_cook_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = master_bard_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = stooge_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = master_of_arms_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = light_cavalry_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = camelry_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = elephantry_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = heavy_cavalry_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = horse_archer_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = archer_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = heavy_infantry_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = light_infantry_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = pike_captain_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = master_of_spoils_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = laureate_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = camp_priest_camp_officer }
+    omegaverse_hs_late_job_effect = { JOB = grand_preceptor_court_position }
+    omegaverse_hs_late_job_effect = { JOB = grand_mentor_court_position }
+    omegaverse_hs_late_job_effect = { JOB = grand_guardian_court_position }
+    omegaverse_hs_late_job_effect = { JOB = fire_dragon_engineer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = keeper_of_the_harem_court_position }
+    omegaverse_hs_late_job_effect = { JOB = favored_minister_court_position }
+    omegaverse_hs_late_job_effect = { JOB = minister_bureaucrat_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_physician_court_position }
+    omegaverse_hs_late_job_effect = { JOB = travel_leader_court_position }
+    omegaverse_hs_late_job_effect = { JOB = antiquarian_court_position }
+    omegaverse_hs_late_job_effect = { JOB = seneschal_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_tutor_court_position }
+    omegaverse_hs_late_job_effect = { JOB = wet_nurse_court_position }
+    omegaverse_hs_late_job_effect = { JOB = charioteer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = bookmaker_court_position }
+    omegaverse_hs_late_job_effect = { JOB = akolouthos_court_position }
+    omegaverse_hs_late_job_effect = { JOB = chief_eunuch_court_position }
+    omegaverse_hs_late_job_effect = { JOB = master_of_horse_court_position }
+    omegaverse_hs_late_job_effect = { JOB = master_of_hunt_court_position }
+    omegaverse_hs_late_job_effect = { JOB = master_assassin_court_position }
+    omegaverse_hs_late_job_effect = { JOB = cultural_emissary_court_position }
+    omegaverse_hs_late_job_effect = { JOB = cave_hermit_court_position }
+    omegaverse_hs_late_job_effect = { JOB = chief_qadi_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_gardener_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_scholar_court_position }
+    omegaverse_hs_late_job_effect = { JOB = chronicler_court_position }
+    omegaverse_hs_late_job_effect = { JOB = champion_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_brewmaster_court_position }
+    omegaverse_hs_late_job_effect = { JOB = lady_in_waiting_court_position }
+    omegaverse_hs_late_job_effect = { JOB = royal_architect_court_position }
+    omegaverse_hs_late_job_effect = { JOB = high_almoner_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_poet_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_musician_court_position }
+    omegaverse_hs_late_job_effect = { JOB = cupbearer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = food_taster_court_position }
+    omegaverse_hs_late_job_effect = { JOB = keeper_of_swans_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_jester_court_position }
+    omegaverse_hs_late_job_effect = { JOB = executioner_court_position }
+    omegaverse_hs_late_job_effect = { JOB = bodyguard_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_artificer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = garuda_court_position }
+    omegaverse_hs_late_job_effect = { JOB = partner_court_position }
+    omegaverse_hs_late_job_effect = { JOB = fixer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = translator_court_position }
+    omegaverse_hs_late_job_effect = { JOB = market_agent_court_position }
+    omegaverse_hs_late_job_effect = { JOB = bailiff_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_guru_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_brahmin_court_position }
+    omegaverse_hs_late_job_effect = { JOB = khlon_glan_court_position }
+    omegaverse_hs_late_job_effect = { JOB = court_astrologer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = boyan_court_position }
+    omegaverse_hs_late_job_effect = { JOB = siege_engineer_court_position }
+    omegaverse_hs_late_job_effect = { JOB = yurtchi_court_position }
+    omegaverse_hs_late_job_effect = { JOB = cherbi_court_position }
+    omegaverse_hs_late_job_effect = { JOB = yeke_jarquchi_court_position }
+    omegaverse_hs_late_job_effect = { JOB = foreign_emissary_court_position }
+    omegaverse_hs_late_job_effect = { JOB = keeper_of_the_horses_court_position }
+    omegaverse_hs_late_job_effect = { JOB = roman_censor_court_position }
+}
+
+omegaverse_hs_late_job_effect = {
+    if = {
+        limit = { has_variable_list = omegaverse_hs_$JOB$ }
+        every_in_list = {
+            variable = omegaverse_hs_$JOB$
+            limit = {
+                is_alive = yes
+                NOT = { has_court_position = $JOB$ }
+            }
+            save_temporary_scope_as = omegaverse_hs_holder
+            if = {
+                limit = {
+                    exists = var:omegaverse_hs_old
+                    scope:omegaverse_hs_employer = {
+                        any_court_position_holder = {
+                            type = $JOB$
+                            this = scope:omegaverse_hs_holder.var:omegaverse_hs_old
+                        }
+                    }
+                }
+                scope:omegaverse_hs_employer = {
+                    replace_court_position = {
+                        recipient = scope:omegaverse_hs_holder
+                        holder = scope:omegaverse_hs_holder.var:omegaverse_hs_old
+                        court_position = $JOB$
+                    }
+                }
+            }
+            else = {
+                scope:omegaverse_hs_employer = {
+                    appoint_court_position = {
+                        recipient = scope:omegaverse_hs_holder
+                        court_position = $JOB$
+                    }
+                }
+            }
+        }
+        clear_variable_list = omegaverse_hs_$JOB$
+    }
+}

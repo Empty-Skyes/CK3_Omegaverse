@@ -9,7 +9,6 @@ omegaverse_debug.9000 = {
     title = omegaverse_debug_title
     theme = learning
 
-    # was at event top level, only works in immediate
     immediate = {
         if = {
             limit = {
@@ -133,7 +132,6 @@ omegaverse_debug.9000 = {
     option = {
         name = omegaverse_debug_chances
 
-        # hidden, else the tooltip runs the preview math in 9006
         hidden_effect = {
             trigger_event = {
                 id = omegaverse_debug.9006
@@ -141,16 +139,29 @@ omegaverse_debug.9000 = {
         }
     }
 
-    # cleaner: target or whole save (9012)
+    # reroll + cleaner are hidden, can break too much
+    # take the trigger out to show them again
+    option = {
+        name = omegaverse_debug_reroll
+        trigger = { always = no }
+
+        hidden_effect = {
+            trigger_event = {
+                id = omegaverse_debug.9013
+            }
+        }
+    }
+
     option = {
         name = omegaverse_debug_cleaner
+        trigger = { always = no }
 
         trigger_event = {
             id = omegaverse_debug.9012
         }
     }
 
-    # back to settings, debug has no own interaction anymore
+    # back to settings
     option = {
         name = omegaverse_debug_back
         trigger = { exists = scope:omegaverse_settings_target }
@@ -176,7 +187,7 @@ omegaverse_debug.9001 = {
 
     theme = learning
 
-    # was on the main page, back to unrevealed
+    # back to unrevealed
     option = {
         name = omegaverse_debug_reset_trait_and_destiny
 
@@ -570,7 +581,6 @@ omegaverse_debug.9003 = {
             }
         }
 
-        # ordered_memory clamps the position, so only if there are enough
         if = {
             limit = {
                 exists = var:debug_mem_count
@@ -620,7 +630,6 @@ omegaverse_debug.9003 = {
             desc = omegaverse_debug_nl
         }
         triggered_desc = {
-            # has_variable here so the game counts the var as used
             trigger = { exists = scope:debug_mem_partner_2 has_variable = debug_mem_age_2 }
             desc = omegaverse_debug_days_ago_2
         }
@@ -629,7 +638,6 @@ omegaverse_debug.9003 = {
             desc = omegaverse_debug_nl
         }
         triggered_desc = {
-            # has_variable here so the game counts the var as used
             trigger = { exists = scope:debug_mem_partner_3 has_variable = debug_mem_age_3 }
             desc = omegaverse_debug_days_ago_3
         }
@@ -713,7 +721,6 @@ omegaverse_debug.9003 = {
             }
         }
 
-        # old partner from the last click would stick
         clear_saved_scope = debug_random_sex_partner
 
         random_living_character = {
@@ -729,7 +736,6 @@ omegaverse_debug.9003 = {
             save_scope_as = debug_random_sex_partner
         }
 
-        # nobody fits, nothing happens
         if = {
             limit = { exists = scope:debug_random_sex_partner }
             scope:omegaverse_debug_target = {
@@ -929,7 +935,7 @@ omegaverse_debug.9005 = {
     type = character_event
 
     title = omegaverse_debug_bonds_and_family
-    desc = omegaverse_debug_nl # empty, game wants a desc
+    desc = omegaverse_debug_nl
     theme = learning
 
     right_portrait = {
@@ -937,7 +943,6 @@ omegaverse_debug.9005 = {
     }
 
     immediate = {
-        # mate + fated for desc n options
         clear_saved_scope = omegaverse_debug_mate
         clear_saved_scope = omegaverse_debug_fated
         scope:omegaverse_debug_target = {
@@ -989,6 +994,7 @@ omegaverse_debug.9005 = {
             scope:omegaverse_debug_target = { is_adult = yes }
             omegaverse_is_mate_pair_trigger = { ACTOR = scope:omegaverse_debug_actor RECIPIENT = scope:omegaverse_debug_target }
             NOT = { scope:omegaverse_debug_actor = scope:omegaverse_debug_target }
+            scope:omegaverse_debug_target = { NOT = { omegaverse_is_fated_blocked_family_trigger = { CHARACTER = scope:omegaverse_debug_actor } } }
             NOT = {
                 scope:omegaverse_debug_actor = {
                     has_relation_omegaverse_fated_mate = scope:omegaverse_debug_target
@@ -1079,6 +1085,7 @@ omegaverse_debug.9005 = {
             scope:omegaverse_debug_target = { is_adult = yes }
             omegaverse_is_mate_pair_trigger = { ACTOR = scope:omegaverse_debug_actor RECIPIENT = scope:omegaverse_debug_target }
             NOT = { scope:omegaverse_debug_actor = scope:omegaverse_debug_target }
+            scope:omegaverse_debug_target = { NOT = { omegaverse_is_mate_blocked_family_trigger = { CHARACTER = scope:omegaverse_debug_actor } } }
             NOT = {
                 scope:omegaverse_debug_actor = {
                     has_relation_omegaverse_mate = scope:omegaverse_debug_target
@@ -1150,7 +1157,7 @@ omegaverse_debug.9005 = {
 omegaverse_debug.9004 = {
     type = character_event
     title = omegaverse_debug_cycle_and_scent
-    desc = omegaverse_debug_nl # empty, game wants a desc
+    desc = omegaverse_debug_nl
     theme = learning
 
     right_portrait = {
@@ -1335,8 +1342,6 @@ omegaverse_debug.9006 = {
             }
             desc = omegaverse_debug_default_old
         }
-        desc = omegaverse_debug_nl
-        desc = omegaverse_debug_floor_fixed
         # game start rolls ignore the prefs, so only shown here
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_nl
@@ -1384,15 +1389,13 @@ omegaverse_debug.9006 = {
 # CHANCES - GENDERS
 #
 # preset (the world mix) n what every roll
-# ends up as (parents shift around the mix,
-# then the 10% floor)
+# ends up as (parents shift around the mix)
 # ==========================================
 omegaverse_debug.9010 = {
     type = character_event
     title = omegaverse_debug_gender_chances
     theme = learning
 
-    # hidden, the tooltip pass cant read local vars
     immediate = {
         hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
     }
@@ -1416,8 +1419,6 @@ omegaverse_debug.9010 = {
         }
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_mix_weights_a_b_o
-        desc = omegaverse_debug_nl
-        desc = omegaverse_debug_floor_fixed
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_end_alpha_beta_omega
@@ -1479,7 +1480,6 @@ omegaverse_debug.9007 = {
     title = omegaverse_debug_granular
     theme = learning
 
-    # hidden, the tooltip pass cant read local vars
     immediate = {
         hidden_effect = { omegaverse_debug_abo_preview_all_effect = yes }
     }
@@ -1503,8 +1503,6 @@ omegaverse_debug.9007 = {
         }
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_mix_weights_a_b_o
-        desc = omegaverse_debug_nl
-        desc = omegaverse_debug_floor_fixed
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_end_alpha_beta_omega
@@ -1573,7 +1571,6 @@ omegaverse_debug.9008 = {
     title = omegaverse_debug_subtype_chances
     theme = learning
 
-    # hidden, the tooltip pass cant read local vars
     immediate = {
         hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
     }
@@ -1597,8 +1594,6 @@ omegaverse_debug.9008 = {
         }
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_mix_weights_d_s_r
-        desc = omegaverse_debug_nl
-        desc = omegaverse_debug_floor_fixed
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_end_dominant_standard_recessive
@@ -1659,7 +1654,6 @@ omegaverse_debug.9009 = {
     title = omegaverse_debug_subtype_granular
     theme = learning
 
-    # hidden, the tooltip pass cant read local vars
     immediate = {
         hidden_effect = { omegaverse_debug_sub_preview_all_effect = yes }
     }
@@ -1683,8 +1677,6 @@ omegaverse_debug.9009 = {
         }
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_mix_weights_d_s_r
-        desc = omegaverse_debug_nl
-        desc = omegaverse_debug_floor_fixed
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_nl
         desc = omegaverse_debug_end_dominant_standard_recessive
@@ -1748,7 +1740,7 @@ omegaverse_debug.9009 = {
 # ==========================================
 # INFO
 #
-# full status of the target, was on the main page
+# full status of the target
 # ==========================================
 omegaverse_debug.9011 = {
     type = character_event
@@ -1777,7 +1769,6 @@ omegaverse_debug.9011 = {
             save_scope_as = omegaverse_debug_target
         }
 
-        # pregnancy for desc
         clear_saved_scope = debug_pregnancy_partner
         remove_variable = debug_conception_age_days
         if = {
@@ -1798,7 +1789,6 @@ omegaverse_debug.9011 = {
             }
         }
 
-        # mate + fated for desc n options
         clear_saved_scope = omegaverse_debug_mate
         clear_saved_scope = omegaverse_debug_fated
         scope:omegaverse_debug_target = {
@@ -1811,7 +1801,6 @@ omegaverse_debug.9011 = {
                 save_scope_as = omegaverse_debug_fated
             }
         }
-        # bastard secret about the target n who holds it
         clear_saved_scope = debug_heritage_secret_owner
         scope:omegaverse_debug_target = {
             random_targeting_secret = {
@@ -2036,7 +2025,7 @@ omegaverse_debug.9011 = {
                 desc = omegaverse_debug_not_married
             }
             triggered_desc = {
-                trigger = { scope:omegaverse_debug_target = { omegaverse_is_matrilineal_marriage_trigger = yes } }
+                trigger = { scope:omegaverse_debug_target = { omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = primary_spouse } } }
                 desc = omegaverse_debug_matrilineal_w
             }
             desc = omegaverse_debug_patrilineal_w
@@ -2110,7 +2099,6 @@ omegaverse_debug.9011 = {
 # CLEAN SAVE (confirm)
 #
 # whole save, not just the target
-# for testing a save w/o the mod
 # ==========================================
 omegaverse_debug.9012 = {
     type = character_event
@@ -2134,8 +2122,6 @@ omegaverse_debug.9012 = {
         desc = omegaverse_debug_dead_characters_keep_their_traits_and
     }
 
-    # everything omegaverse off, basically vanilla again
-    # yearly fallback gives a new gender later
     option = {
         name = omegaverse_debug_clear_all
 
@@ -2150,14 +2136,142 @@ omegaverse_debug.9012 = {
         }
     }
 
-    # whole save
     option = {
         name = omegaverse_debug_clean_everything
 
-        # hidden, else the tooltip builds the effect
-        # for every living char (huge lag on open)
         hidden_effect = {
-            omegaverse_debug_clean_save_effect = yes
+            set_local_variable = { name = omegaverse_not_tooltip value = yes }
+            if = {
+                limit = { has_local_variable = omegaverse_not_tooltip }
+                remove_local_variable = omegaverse_not_tooltip
+                omegaverse_debug_clean_save_effect = yes
+            }
+        }
+    }
+
+    option = {
+        name = omegaverse_debug_back
+
+        trigger_event = {
+            id = omegaverse_debug.9000
+        }
+    }
+}
+
+# ==========================================
+# REROLL EVERYONE (confirm)
+#
+# whole save, not just the target
+# uses the presets from the chances menu
+# ==========================================
+omegaverse_debug.9013 = {
+    type = character_event
+
+    title = omegaverse_debug_reroll
+    theme = learning
+
+    immediate = {
+        hidden_effect = {
+            omegaverse_debug_abo_preview_effect = { KEY = base PREF = yes ALPHA = omegaverse_chance_base_alpha BETA = omegaverse_chance_base_beta OMEGA = omegaverse_chance_base_omega }
+            omegaverse_debug_sub_preview_effect = { KEY = basesub PREF = yes DOMINANT = omegaverse_chance_basesub_dominant STANDARD = omegaverse_chance_basesub_standard RECESSIVE = omegaverse_chance_basesub_recessive }
+        }
+    }
+
+    desc = {
+        desc = omegaverse_debug_reroll_info
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_reroll_extreme_info
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_gender_preset
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 1 }
+                desc = omegaverse_debug_alpha_omega
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 2 }
+                desc = omegaverse_debug_even
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_preset global_var:omegaverse_setting_preset = 3 }
+                desc = omegaverse_debug_granular
+            }
+            desc = omegaverse_debug_default_old
+        }
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_reroll_genders
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_subtype_preset
+        first_valid = {
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 1 }
+                desc = omegaverse_debug_dominant_recessive
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 2 }
+                desc = omegaverse_debug_even
+            }
+            triggered_desc = {
+                trigger = { has_global_variable = omegaverse_setting_sub_preset global_var:omegaverse_setting_sub_preset = 3 }
+                desc = omegaverse_debug_granular
+            }
+            desc = omegaverse_debug_default_old
+        }
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_reroll_subtypes
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_nl
+        desc = omegaverse_debug_reroll_warning
+    }
+
+    option = {
+        name = omegaverse_debug_reroll_everyone
+
+        hidden_effect = {
+            set_local_variable = { name = omegaverse_not_tooltip value = yes }
+            if = {
+                limit = { has_local_variable = omegaverse_not_tooltip }
+                remove_local_variable = omegaverse_not_tooltip
+                omegaverse_debug_reroll_everyone_effect = { EXTREME = no }
+            }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = omegaverse_debug_reroll_done
+                left_icon = root
+            }
+        }
+    }
+
+    # no protections
+    option = {
+        name = omegaverse_debug_reroll_extreme
+
+        hidden_effect = {
+            set_local_variable = { name = omegaverse_not_tooltip value = yes }
+            if = {
+                limit = { has_local_variable = omegaverse_not_tooltip }
+                remove_local_variable = omegaverse_not_tooltip
+                omegaverse_debug_reroll_everyone_effect = { EXTREME = yes }
+            }
+            send_interface_toast = {
+                type = event_toast_effect_neutral
+                title = omegaverse_debug_reroll_done
+                left_icon = root
+            }
+        }
+    }
+
+    # change the presets first
+    option = {
+        name = omegaverse_debug_chances
+
+        hidden_effect = {
+            trigger_event = {
+                id = omegaverse_debug.9006
+            }
         }
     }
 

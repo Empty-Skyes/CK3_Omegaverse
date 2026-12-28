@@ -10,6 +10,7 @@ omegaverse_show_fated_row = {
     is_shown = {
         any_relation = {
             type = omegaverse_fated_mate
+            is_alive = yes
             NOT = { has_relation_omegaverse_mate = root }
         }
     }
@@ -31,6 +32,7 @@ omegaverse_match_abo_can_have_children = {
     is_shown = {
         exists = scope:target
         sex_same_as = scope:target
+        NOT = { omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:target } }
         can_have_children_with = { CHARACTER = scope:target }
     }
 }
@@ -42,7 +44,222 @@ omegaverse_match_abo_cannot_have_children = {
     is_shown = {
         exists = scope:target
         sex_opposite_of = scope:target
+        NOT = { omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:target } }
         # body only, so the tooltip reason is always right
         NOT = { omegaverse_could_have_children_with_trigger = { CHARACTER = scope:target } }
     }
 }
+
+# one of them is unrevealed -> unknown, any sex
+omegaverse_match_abo_unknown = {
+    scope = character
+
+    is_shown = {
+        exists = scope:target
+        omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:target }
+    }
+}
+
+# ==========================================
+# MARRIAGE HOUSE LINE
+#
+# vanilla only knows husband/wife n hides it for
+# same sex pairs, so swap it when the sire/bearer
+# says something else (or is still unrevealed)
+# male sire + female bearer -> vanilla line is right
+# ==========================================
+omegaverse_match_house = {
+    scope = character
+
+    is_shown = {
+        exists = scope:target
+        OR = {
+            # unrevealed -> unknown
+            omegaverse_pair_gender_hidden_trigger = { CHARACTER = scope:target }
+            # root sires
+            AND = {
+                NAND = {
+                    is_male = yes
+                    scope:target = { is_female = yes }
+                }
+                omegaverse_might_sire_with_trigger = { CHARACTER = scope:target }
+            }
+            # target sires
+            AND = {
+                NAND = {
+                    is_female = yes
+                    scope:target = { is_male = yes }
+                }
+                scope:target = { omegaverse_might_sire_with_trigger = { CHARACTER = root } }
+            }
+        }
+    }
+}
+
+# ==========================================
+# MATE MARKER
+#
+# marriage/concubine window, heart on chars w a living mate
+# ==========================================
+omegaverse_has_mate = {
+    scope = character
+
+    is_shown = {
+        omegaverse_has_mate_trigger = yes
+    }
+}
+
+# ==========================================
+# MATRILINEAL FOR TWO MEN
+#
+# marriage window, vanilla hides its option for
+# two men. root = secondary actor,
+# scope:target = secondary recipient
+# ==========================================
+
+# the tick box, click = on/off
+omegaverse_husbands_matrilineal_option = {
+    scope = character
+    saved_scopes = { target }
+
+    is_shown = {
+        is_male = yes
+        scope:target ?= { is_male = yes }
+    }
+    # agreed on during the betrothal, like vanilla
+    is_valid = {
+        NOT = { betrothed ?= scope:target }
+    }
+    # flips the default (bearer side ticked), saved on send
+    effect = {
+        if = {
+            limit = { is_target_in_variable_list = { name = omegaverse_husbands_toggled target = scope:target } }
+            remove_list_variable = { name = omegaverse_husbands_toggled target = scope:target }
+        }
+        else = {
+            add_to_variable_list = { name = omegaverse_husbands_toggled target = scope:target }
+        }
+    }
+}
+
+# ticked?
+omegaverse_husbands_matrilineal_chosen = {
+    scope = character
+    saved_scopes = { target }
+
+    is_shown = {
+        is_male = yes
+        scope:target ?= { is_male = yes }
+        trigger_if = {
+            limit = { betrothed ?= scope:target }
+            omegaverse_husbands_matrilineal_trigger = { CHARACTER = scope:target }
+        }
+        # default xor clicked
+        trigger_else_if = {
+            limit = { is_target_in_variable_list = { name = omegaverse_husbands_toggled target = scope:target } }
+            NOT = { omegaverse_bearers_house_default_trigger = { TARGET = scope:target } }
+        }
+        trigger_else = {
+            omegaverse_bearers_house_default_trigger = { TARGET = scope:target }
+        }
+    }
+}
+
+# send button, keeps vanillas own matrilineal toggle
+# (scope:matri) if that one was ticked in the list
+omegaverse_husbands_matrilineal_send = {
+    scope = character
+    saved_scopes = { target matri }
+
+    effect = {
+        if = {
+            limit = {
+                is_male = yes
+                scope:target ?= { is_male = yes }
+                NOT = { betrothed ?= scope:target }
+            }
+            if = {
+                limit = {
+                    OR = {
+                        scope:matri = yes
+                        AND = {
+                            is_target_in_variable_list = { name = omegaverse_husbands_toggled target = scope:target }
+                            NOT = { omegaverse_bearers_house_default_trigger = { TARGET = scope:target } }
+                        }
+                        AND = {
+                            NOT = { is_target_in_variable_list = { name = omegaverse_husbands_toggled target = scope:target } }
+                            omegaverse_bearers_house_default_trigger = { TARGET = scope:target }
+                        }
+                    }
+                }
+                omegaverse_set_husbands_matrilineal_effect = { CHARACTER = scope:target }
+            }
+            else = {
+                omegaverse_remove_husbands_matrilineal_effect = { CHARACTER = scope:target }
+            }
+        }
+        if = {
+            limit = { is_target_in_variable_list = { name = omegaverse_husbands_toggled target = scope:target } }
+            remove_list_variable = { name = omegaverse_husbands_toggled target = scope:target }
+        }
+        # two women: the game saves every such marriage as
+        # bearers house, so sires house goes in our list
+        if = {
+            limit = {
+                is_female = yes
+                scope:target ?= { is_female = yes }
+                NOT = { betrothed ?= scope:target }
+            }
+            save_temporary_scope_as = omegaverse_wives_1
+            if = {
+                limit = { scope:matri = no }
+                if = {
+                    limit = { NOT = { is_target_in_variable_list = { name = omegaverse_lineality_swapped target = scope:target } } }
+                    add_to_variable_list = { name = omegaverse_lineality_swapped target = scope:target }
+                }
+                scope:target = {
+                    if = {
+                        limit = { NOT = { is_target_in_variable_list = { name = omegaverse_lineality_swapped target = scope:omegaverse_wives_1 } } }
+                        add_to_variable_list = { name = omegaverse_lineality_swapped target = scope:omegaverse_wives_1 }
+                    }
+                }
+            }
+            else = {
+                remove_list_variable = { name = omegaverse_lineality_swapped target = scope:target }
+                scope:target = {
+                    remove_list_variable = { name = omegaverse_lineality_swapped target = scope:omegaverse_wives_1 }
+                }
+            }
+        }
+    }
+}
+
+# ==========================================
+# CHARACTER WINDOW MARRIAGE ICON
+#
+# root = the shown character, primary spouse
+# game saved bearers house, ours says sires (or
+# the other way) -> own icon instead of vanillas
+# ==========================================
+omegaverse_marriage_icon_sire = {
+    scope = character
+
+    is_shown = {
+        is_alive = yes # the dead have no lists
+        exists = primary_spouse
+        matrilinear_marriage = yes
+        NOT = { omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = primary_spouse } }
+    }
+}
+
+omegaverse_marriage_icon_bearer = {
+    scope = character
+
+    is_shown = {
+        is_alive = yes
+        exists = primary_spouse
+        matrilinear_marriage = no
+        omegaverse_is_matrilineal_marriage_trigger = { SPOUSE = primary_spouse }
+    }
+}
+

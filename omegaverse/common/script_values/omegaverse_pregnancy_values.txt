@@ -1,0 +1,154 @@
+﻿omegaverse_pregnancy_month = {
+    value = 0
+
+    if = {
+        limit = { exists = var:omegaverse_conception_date }
+        add = {
+            value = current_date
+            subtract = var:omegaverse_conception_date
+        }
+    }
+
+    divide = 30
+    floor = yes
+    min = 1
+}
+
+# ==========================================
+# MONTHLY CONCEPTION
+#
+# scope: bearer, needs scope:omegaverse_conception_sire
+# vanilla NChildbirth rules, from the defines
+# where script can read them (lists cant)
+# ==========================================
+omegaverse_monthly_conception_chance = {
+    value = fertility
+    if = {
+        limit = { has_variable_list = omegaverse_children }
+        every_in_list = {
+            variable = omegaverse_children
+            subtract = define:NChildbirth|MOTHER_FERTILITY_REDUCTION_PER_PREVIOUS_CHILD
+        }
+    }
+    min = 0
+    # wandering around in no court
+    if = {
+        limit = { is_pool_character = yes }
+        multiply = define:NChildbirth|FERTILITY_IN_POOL_MULTIPLIER
+    }
+    add = {
+        value = scope:omegaverse_conception_sire.fertility
+        if = {
+            limit = { scope:omegaverse_conception_sire = { is_pool_character = yes } }
+            multiply = define:NChildbirth|FERTILITY_IN_POOL_MULTIPLIER
+        }
+    }
+    divide = 2
+
+    # main spouses, else secondary spouse / concubine
+    if = {
+        limit = {
+            primary_spouse ?= scope:omegaverse_conception_sire
+            scope:omegaverse_conception_sire = { primary_spouse ?= scope:omegaverse_conception_bearer }
+        }
+        # first child of a ruler
+        if = {
+            limit = {
+                omegaverse_couple_living_children < 1
+                OR = {
+                    is_ruler = yes
+                    scope:omegaverse_conception_sire = { is_ruler = yes }
+                }
+            }
+            add = define:NChildbirth|EXTRA_FERTILITY_FOR_FIRST_RULER_CHILD
+        }
+    }
+    else_if = {
+        limit = { is_spouse_of = scope:omegaverse_conception_sire }
+        multiply = define:NChildbirth|SECONDARY_SPOUSE_FERTILITY_MULTIPLIER
+    }
+    else = {
+        multiply = define:NChildbirth|CONCUBINE_FERTILITY_MULTIPLIER
+    }
+
+    if = {
+        limit = {
+            is_ruler = no
+            scope:omegaverse_conception_sire = { is_ruler = no }
+        }
+        multiply = define:NChildbirth|NON_RULER_FERTILITY_MULTIPLIER
+    }
+
+    # same as the relation fertility
+    if = {
+        limit = { has_relation_omegaverse_fated_mate = scope:omegaverse_conception_sire }
+        multiply = 1.25
+    }
+    if = {
+        limit = { has_relation_omegaverse_mate = scope:omegaverse_conception_sire }
+        multiply = 1.15
+    }
+
+    multiply = define:NChildbirth|FERTILITY_CHANCE_MULTIPLIER
+    min = define:NChildbirth|MIN_FERTILITY_CHANCE
+    max = define:NChildbirth|MAX_FERTILITY_CHANCE
+}
+
+# living kids they have together
+omegaverse_couple_living_children = {
+    value = 0
+    if = {
+        limit = { has_variable_list = omegaverse_children }
+        every_in_list = {
+            variable = omegaverse_children
+            limit = {
+                is_alive = yes
+                is_target_in_variable_list = {
+                    name = omegaverse_parents
+                    target = scope:omegaverse_conception_sire
+                }
+            }
+            add = 1
+        }
+    }
+}
+
+# BASE_NR_OF_CHILDREN_PER_COUPLE, highest tier of
+# the couple or their parents
+omegaverse_couple_child_limit = {
+    value = 1
+    if = {
+        limit = { omegaverse_couple_has_tier_trigger = { TIER = tier_hegemony } }
+        value = 8
+    }
+    else_if = {
+        limit = { omegaverse_couple_has_tier_trigger = { TIER = tier_kingdom } }
+        value = 5
+    }
+    else_if = {
+        limit = { omegaverse_couple_has_tier_trigger = { TIER = tier_duchy } }
+        value = 3
+    }
+    else_if = {
+        limit = { omegaverse_couple_has_tier_trigger = { TIER = tier_county } }
+        value = 2
+    }
+    if = {
+        limit = {
+            OR = {
+                is_ruler = yes
+                scope:omegaverse_conception_sire = { is_ruler = yes }
+            }
+        }
+        add = define:NChildbirth|EXTRA_CHILDREN_FOR_RULERS
+    }
+    if = {
+        limit = {
+            OR = {
+                is_ai = no
+                scope:omegaverse_conception_sire = { is_ai = no }
+            }
+        }
+        add = define:NChildbirth|EXTRA_CHILDREN_FOR_PLAYERS
+    }
+}
