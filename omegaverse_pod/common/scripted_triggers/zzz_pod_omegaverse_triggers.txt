@@ -1,0 +1,288 @@
+﻿# ==========================================
+# POD x OMEGAVERSE OVERRIDES
+#
+# same name as omegaverse/POD, zzz file loads
+# after zz_omegaverse so these win
+# ==========================================
+
+# ==========================================
+# POD SPLATS ALLOW KIDS
+#
+# scope: char, $CHARACTER$ = other one
+# same rules POD uses for normal pregnancies:
+#   no splat that blocks kids (vampire, wraith...)
+#   both splats fit together
+# ==========================================
+pod_omegaverse_splats_allow_children_trigger = {
+    can_have_children = yes
+    $CHARACTER$ = { can_have_children = yes }
+    POD_race_pregnancy_compatibility_with_character_trigger = { CHARACTER = $CHARACTER$ }
+}
+
+# ==========================================
+# CONCEPTION
+#
+# from omegaverse_scripted_triggers.txt
+# + POD splat check
+# ==========================================
+omegaverse_needs_custom_pregnancy_trigger = {
+    exists = scope:omegaverse_conception_bearer
+    exists = scope:omegaverse_conception_sire
+
+    OR = {
+        # male bearer
+        scope:omegaverse_conception_bearer = {
+            is_male = yes
+        }
+
+        # female sire
+        scope:omegaverse_conception_sire = {
+            is_female = yes
+        }
+    }
+
+    # POD rules
+    scope:omegaverse_conception_bearer = {
+        pod_omegaverse_splats_allow_children_trigger = { CHARACTER = scope:omegaverse_conception_sire }
+    }
+}
+
+# ==========================================
+# CAN HAVE CHILDREN WITH
+#
+# omegaverse body check + POD splat check
+# + PODs fera check (00_marriage_triggers.txt)
+# ==========================================
+can_have_children_with = {
+    omegaverse_could_have_children_with_trigger = { CHARACTER = $CHARACTER$ }
+    pod_omegaverse_splats_allow_children_trigger = { CHARACTER = $CHARACTER$ }
+
+    # POD, fera types have to match
+    trigger_if = {
+        limit = {
+            POD_splat_has_any_fera_genetics = yes
+            $CHARACTER$ = { POD_splat_has_any_fera_genetics = yes }
+        }
+        custom_tooltip = {
+            text = WRONG_FERA
+            OR = {
+                AND = {
+                    POD_has_inheritable_fera_type = { TRAIT = trait:werewolf }
+                    $CHARACTER$ = { POD_has_inheritable_fera_type = { TRAIT = trait:werewolf } }
+                }
+                AND = {
+                    POD_has_inheritable_fera_type = { TRAIT = trait:bastet }
+                    $CHARACTER$ = { POD_has_inheritable_fera_type = { TRAIT = trait:bastet } }
+                }
+                AND = {
+                    POD_has_inheritable_fera_type = { TRAIT = trait:mokole }
+                    $CHARACTER$ = { POD_has_inheritable_fera_type = { TRAIT = trait:mokole } }
+                }
+            }
+        }
+    }
+}
+
+# ==========================================
+# CUSTOM IDLE POSES
+#
+# from POD_interface_triggers.txt
+# only change: pregnant men count too
+# ==========================================
+POD_has_generic_idle_animation = {
+	is_alive = yes
+	var:custom_idle ?= $FLAG$
+	NOT = { omegaverse_portrait_pregnant_trigger = yes }
+	POD_portrait_no_human_body_trigger = no
+}
+
+POD_has_default_idle_animation = {
+	is_alive = yes
+	var:custom_idle ?= $FLAG$
+	should_use_fat_animation = no
+	should_use_fat_dwarf_animation = no
+	NOT = { omegaverse_portrait_pregnant_trigger = yes }
+	POD_portrait_no_human_body_trigger = no
+}
+
+POD_has_fat_idle_animation = {
+	is_alive = yes
+	var:custom_idle ?= $FLAG$
+	should_use_fat_animation = yes
+	NOT = { omegaverse_portrait_pregnant_trigger = yes }
+	POD_portrait_no_human_body_trigger = no
+}
+
+POD_has_fat_dwarf_idle_animation = {
+	is_alive = yes
+	var:custom_idle ?= $FLAG$
+	should_use_fat_dwarf_animation = yes
+	NOT = { omegaverse_portrait_pregnant_trigger = yes }
+	POD_portrait_no_human_body_trigger = no
+}
+
+POD_has_fat_or_dwarf_idle_animation = {
+	is_alive = yes
+	var:custom_idle ?= $FLAG$
+	OR = {
+		should_use_fat_animation = yes
+		should_use_fat_dwarf_animation = yes
+	}
+	NOT = { omegaverse_portrait_pregnant_trigger = yes }
+	POD_portrait_no_human_body_trigger = no
+}
+
+# ==========================================
+# SAME SEX MARRIAGE
+#
+# from 00_marriage_triggers.txt
+# PODs version: only the game rule decides, not the
+# rite. Full Equality counts too
+# ==========================================
+allowed_to_marry_same_sex_trigger = {
+	######### Omegaverse
+	omegaverse_same_sex_marriage_rule_trigger = yes # was has_game_rule = accepted_same_sex_marriage
+}
+
+# ==========================================
+# WORLD TYPE - WHO CAN BE SWAPPED
+#
+# omegaverse replaces chars w a copy of the other sex
+# clan powers, blood, generation, domitors n so on
+# cant be copied -> only plain mortals, every splat
+# keeps their sex
+# no splat yet -> POD rolls it first, next sweep
+# ==========================================
+pod_omegaverse_can_be_swapped_trigger = {
+    has_trait = mortal
+    NOR = {
+        # PODs background chars
+        has_character_flag = POD_do_not_disturb_flag
+        has_variable = is_coa_dummy
+    }
+    # bonds to a vampire, demon... would be lost
+    NOR = {
+        any_relation = { type = ghoul_domitor }
+        any_relation = { type = ghoul_thrall }
+        any_relation = { type = demonic_master }
+        any_relation = { type = demonic_thrall }
+        any_relation = { type = herd_owner }
+        any_relation = { type = worshipped_reborn }
+        any_relation = { type = worshipped_demon }
+        any_relation = { type = dominate_owner }
+        any_relation = { type = fascinate_owner }
+        any_relation = { type = heart_of_darkness_owner }
+        any_relation = { type = heart_of_darkness_heartless }
+        any_relation = { type = possessesing_wraith }
+        any_relation = { type = life_warden }
+        any_relation = { type = umbra_employer }
+        any_relation = { type = coterie_member }
+        any_relation = { type = spirit_companion }
+        any_relation = { type = fetter_owner }
+        any_relation = { type = known_true_name }
+        any_relation = { type = true_name_knower }
+        any_relation = { type = innocent_tormentor }
+        any_relation = { type = mindless_clone_master }
+        any_relation = { type = effigy_creator }
+        any_relation = { type = animantis_creator }
+        any_relation = { type = manifestation_creator }
+        any_relation = { type = diabolist }
+        any_relation = { type = bound_demon }
+        any_relation = { type = necromancer }
+    }
+}
+
+# from omegaverse_swapped_triggers.txt
+# used for the start n the sweep
+omegaverse_history_swap_trigger = {
+    is_alive = yes
+    omegaverse_wrong_sex_trigger = yes
+    ######### POD
+    pod_omegaverse_can_be_swapped_trigger = yes
+    NOR = {
+        is_pregnant = yes
+        is_imprisoned = yes
+        is_travelling = yes
+        is_in_army = yes
+        is_at_war = yes
+        government_has_flag = government_is_holy_order
+    }
+    trigger_if = {
+        limit = {
+            OR = {
+                government_has_flag = government_is_theocracy
+                government_has_flag = government_is_ecclesiastical
+                has_council_position = councillor_court_chaplain
+            }
+        }
+        rite = { omegaverse_new_sex_can_be_clergy_trigger = yes }
+    }
+}
+
+# from omegaverse_new_character_triggers.txt
+# generated ones, start + new courtiers n wanderers
+omegaverse_generated_nobody_trigger = {
+    is_alive = yes
+    omegaverse_wrong_sex_trigger = yes
+    ######### POD
+    pod_omegaverse_can_be_swapped_trigger = yes
+    is_ai = yes
+    is_ruler = no
+    is_lowborn = yes
+    NOR = {
+        exists = father
+        exists = mother
+        has_variable = omegaverse_sire
+        has_variable = omegaverse_bearer
+        any_child = { always = yes }
+        is_betrothed = yes
+        is_concubine = yes
+        is_pregnant = yes
+        is_in_army = yes
+        is_travelling = yes
+        is_imprisoned = yes
+    }
+    # court physicians hand over their job, other positions stay
+    trigger_if = {
+        limit = { has_any_court_position = yes }
+        exists = employer
+        has_court_position = court_physician_court_position
+    }
+    # council seat goes to the new one, only if the faith allows it
+    trigger_if = {
+        limit = { is_councillor = yes }
+        exists = employer
+        OR = {
+            has_council_position = councillor_spymaster
+            # both faiths count, like can_be_court_chaplain_trigger
+            AND = {
+                has_council_position = councillor_court_chaplain
+                rite = { omegaverse_new_sex_can_be_clergy_trigger = yes }
+                employer.rite = { omegaverse_new_sex_can_be_clergy_trigger = yes }
+            }
+            AND = {
+                OR = {
+                    has_council_position = councillor_chancellor
+                    has_council_position = councillor_steward
+                    has_council_position = councillor_marshal
+                }
+                employer.rite = {
+                    trigger_if = {
+                        limit = { omegaverse_only_males_trigger = yes }
+                        NOT = { rite_has_doctrine = doctrine_gender_female_dominated }
+                    }
+                    trigger_else = {
+                        NOT = { rite_has_doctrine = doctrine_gender_male_dominated }
+                    }
+                }
+            }
+        }
+    }
+    # holy orders have their own gender laws
+    trigger_if = {
+        limit = { exists = employer }
+        employer = {
+            NOT = { government_has_flag = government_is_holy_order }
+        }
+    }
+}

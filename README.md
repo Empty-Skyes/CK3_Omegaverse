@@ -449,6 +449,11 @@ Special thanks to everyone who has tested the mod, reported issues, offered sugg
 
 ## Changelog
 
+### Version 3.0.1
+
+**Portraits**
+- the belly no longer comes through the Southeast Asian commoner clothes of pregnant male omegas
+
 ### Version 3.0.0
 
 **Portraits**

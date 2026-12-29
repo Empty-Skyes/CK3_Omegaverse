@@ -1,0 +1,513 @@
+﻿# ==========================================
+# MARRIAGE FERTILITY (ai accept)
+#
+# omegaverse n POD both change this one
+# PODs version (splats that dont care about kids,
+# long lived chars) + omegaverse blocks
+# zzz file loads after zz_omegaverse so it wins
+# ==========================================
+marriage_ai_accept_fertility_modifier = {
+	modifier = { # A debuff for no fertility to same-sex marriage
+		add = -200
+		desc = SAME_SEX_MARRIAGE_FERTILITY_REASON
+
+		scope:secondary_recipient = {
+			POD_race_fertility_care_trigger = yes
+			######### Omegaverse
+			# by body, not sex (alpha + omega same sex can, alpha + alpha cant)
+			NOT = { omegaverse_could_have_children_with_trigger = { CHARACTER = scope:secondary_actor } }
+			# same sex not allowed has its own -1000 (vanilla)
+			trigger_if = {
+				limit = { sex_same_as = scope:secondary_actor }
+				allowed_to_marry_same_sex_trigger = yes
+			}
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.primary_heir
+					scope:recipient.primary_heir = { this = scope:secondary_recipient }
+				}
+			}
+			NOT = {
+				any_child = {
+					count >= 2
+				}
+			}
+		}
+	}
+	######### Omegaverse
+	# same debuff for the other side, ai ruler / heir proposing
+	# (vanilla only checks the one who gets the proposal)
+	modifier = {
+		add = -200
+		desc = SAME_SEX_MARRIAGE_FERTILITY_REASON
+
+		scope:actor ?= { is_ai = yes }
+		scope:secondary_actor = {
+			# POD: splats that dont care about kids
+			POD_race_fertility_care_trigger = yes
+			NOT = { omegaverse_could_have_children_with_trigger = { CHARACTER = scope:secondary_recipient } }
+			trigger_if = {
+				limit = { sex_same_as = scope:secondary_recipient }
+				allowed_to_marry_same_sex_trigger = yes
+			}
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:actor.primary_heir
+					scope:actor.primary_heir = { this = scope:secondary_actor }
+				}
+			}
+			NOT = {
+				any_child = {
+					count >= 2
+				}
+			}
+		}
+	}
+	###############
+	# PROCREATION #
+	###############
+	compare_modifier = { # Recipient is reluctant to marry old women (procreation is a key factor)
+		trigger = {
+			scope:secondary_actor = {
+				effective_age > 29
+				######### Omegaverse
+				omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+				has_POD_longevity_trigger = no
+				is_immortal = no
+			}
+			scope:secondary_recipient = {
+				is_adult = yes
+				OR = {
+					is_ruler = yes
+					AND = {
+						exists = scope:recipient.player_heir
+						this = scope:recipient.player_heir
+					}
+					dynasty ?= { dynasty_prestige_level > 1 }
+					is_close_or_extended_family_of = scope:recipient
+					dynasty ?= {
+						any_dynasty_member = {
+							count >= 2
+						}
+					}
+				}
+			}
+		}
+		target = scope:secondary_actor
+		value = effective_age
+		multiplier = -5.0
+		step = 1
+		offset = -29
+		desc = MARRY_AGE
+	}
+
+	compare_modifier = { # Recipient is VERY reluctant to betrothe old women to boys
+		trigger = {
+			scope:secondary_actor = {
+				effective_age > 20
+				######### Omegaverse
+				omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+				has_POD_longevity_trigger = no
+				is_immortal = no
+			}
+			scope:secondary_recipient = {
+				is_adult = no
+				POD_race_fertility_care_trigger = yes
+			}
+		}
+		target = scope:secondary_actor
+		value = effective_age
+		multiplier = -5.0
+		step = 1
+		offset = -20
+		desc = MARRY_AGE
+	}
+
+	modifier = { # A Recipient is unlikely to agree to a marriage where the Secondary_recipient is fertile and the Secondary_actor isn't, and VERY unlikely if the Secondary_recipient doesn't have children
+		add = {
+			value = -100
+			if = {
+				limit = {
+					scope:secondary_recipient = {
+						NOT = { any_child = { } }
+						POD_race_fertility_care_trigger = yes
+					}
+				}
+				add = -100
+			}
+		}
+
+		scope:secondary_actor = {
+			is_adult = yes
+			OR = {
+				fertility < 0.1
+				AND = {
+					######### Omegaverse
+					omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+					has_POD_longevity_trigger = no
+					is_immortal = no
+					effective_age >= marriage_female_fertility_cutoff_age_value
+				}
+			}
+		}
+		scope:secondary_recipient = {
+			POD_race_fertility_care_trigger = yes
+			OR = {
+				fertility > 0.1
+				is_adult = no
+			}
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.player_heir
+					this = scope:recipient.player_heir
+				}
+				dynasty ?= { dynasty_prestige_level > 1 }
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 2
+					}
+				}
+			}
+			OR = {
+				######### Omegaverse
+				omegaverse_could_bear_trigger = no # was is_female = no
+				effective_age < 45
+			}
+		}
+		desc = MARRY_LOW_FERTILITY_REASON
+	}
+
+	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_recipient is a fertile woman and the Secondary_actor is an underage boy who won't become an adult before the woman is infertile
+		add = -200
+
+		scope:secondary_actor = {
+			is_adult = no
+		}
+		marriage_fertile_age_reverse_value >= 43
+		scope:secondary_recipient = {
+			######### Omegaverse
+			omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			is_adult = yes
+			effective_age < 45
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.player_heir
+					this = scope:recipient.player_heir
+				}
+				dynasty ?= { dynasty_prestige_level > 1 }
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 2
+					}
+				}
+			}
+		}
+
+		desc = MARRY_LOW_FERTILITY_REASON
+	}
+
+	modifier = { # A Recipient is VERY unlikely to agree to a marriage where the Secondary_actor is a woman and the Secondary_recipient is an underage boy who won't become an adult before the woman is infertile
+		add = -200
+
+		scope:secondary_actor = {
+			######### Omegaverse
+			omegaverse_could_bear_trigger = yes # was is_female, carrier by body
+			is_adult = yes
+		}
+		marriage_fertile_age_value >= 43
+		scope:secondary_recipient = {
+			is_adult = no
+			OR = {
+				is_ruler = yes
+				AND = {
+					exists = scope:recipient.player_heir
+					this = scope:recipient.player_heir
+				}
+				dynasty ?= { dynasty_prestige_level > 1 }
+				is_close_or_extended_family_of = scope:recipient
+				dynasty ?= {
+					any_dynasty_member = {
+						count >= 2
+					}
+				}
+			}
+		}
+
+		desc = MARRY_LOW_FERTILITY_REASON
+	}
+
+	modifier = {
+		add = -50
+
+		scope:secondary_actor = {
+			is_incapable = yes
+		}
+		desc = MARRY_INCAPABLE_REASON
+	}
+}
+
+# ==========================================
+# MARRIAGE SUCCESSION (ai accept)
+#
+# PODs version (vampires, criminal splats, age)
+# + omegaverse lineality by sire/bearer
+# ==========================================
+marriage_ai_accept_succession_modifier = {
+	##########################
+	# WHO IS GETTING MARRIED #
+	##########################
+
+	# CfV PoD: Vampires don't marry other splats
+	modifier = {
+		add = -1000
+		OR = {
+			AND = {
+				scope:secondary_actor = { 
+					has_trait = vampire
+					POD_is_thinblooded_trigger = no
+				}
+				scope:secondary_recipient = { 
+					is_vampire_trigger = no
+				}
+			}
+			AND = {
+				scope:secondary_recipient = { 
+					has_trait = vampire
+					POD_is_thinblooded_trigger = no
+				}
+				scope:secondary_actor = { 
+					is_vampire_trigger = no
+				}
+			}					
+		}
+		desc = FIFTHY_GHOULS
+	}
+
+	# CfV PoD: Don't marry criminal splats
+	modifier = {
+		add = -1000
+		has_criminal_splat_trigger = { ACTOR = scope:secondary_actor RECIPIENT = scope:secondary_recipient }
+		desc = SECONDARY_RECIPIENT_CRIMINAL_REASON
+	}
+	modifier = {
+		add = -1000
+		has_criminal_splat_trigger = { ACTOR = scope:secondary_recipient RECIPIENT = scope:secondary_actor }
+		desc = SECONDARY_ACTOR_CRIMINAL_REASON
+	}
+	
+	# CfV PoD: Old vampires don't marry unless it's with a soulmate
+	modifier = {
+		add = -1000 
+		scope:secondary_recipient = { 
+			age >= 500 
+			OR = {
+				POD_is_vampire_or_abomination_trigger = yes
+				is_kueijin_trigger = yes
+			}
+			NOT = { has_relation_soulmate = scope:actor }
+		}
+		desc = TOO_OLD_FOR_THIS
+	}	
+
+	# CfV PoD: Additional big penalty for incorrect lineality
+	modifier = {
+		scope:secondary_recipient = {
+			######### Omegaverse
+			omegaverse_incorrect_lineality_trigger = { CHARACTER = scope:secondary_actor } # was by sex
+		}
+		scope:recipient = {
+			OR = {
+				AND = {
+					scope:secondary_recipient = { is_female = yes }
+					OR = {
+						has_realm_law = female_only_law
+						has_realm_law = female_preference_law
+					}
+				}
+				AND = {
+					scope:secondary_recipient = { is_male = yes }
+					OR = {
+						has_realm_law = male_only_law
+						has_realm_law = male_preference_law
+					}
+				}
+			}
+		}
+
+		add = -1000
+		desc = OMEGAVERSE_MATRILINEAL_PATRILINEAL_REASON
+	}
+
+	modifier = {
+		add = -15 # Less likely if it's the recipient him/herself
+		scope:recipient = scope:secondary_recipient
+		desc = MY_OWN_MARRIAGE_REASON
+	}
+	modifier = {
+		add = {
+			value = 10
+			if = { #Twice as much for the player heir themselves
+				limit = {
+					scope:puppet_or_actor = {
+						player_heir_position = {
+							value = 0 #player heir
+							target = scope:secondary_actor
+						}
+					}
+				}
+				add = 10
+			}
+		}
+		scope:puppet_or_actor = {
+			tier_difference = { #Cheapest check, gating the heir list lookups below
+				target = scope:recipient
+				value > 0
+			}
+			player_heir_position = {
+				value >= 0 # player_heir_position is -1 for anyone not in the list
+				target = scope:secondary_actor
+			}
+			player_heir_position = {
+				value <= 4 # 0, 1, 2, 3, 4
+				target = scope:secondary_actor
+			}
+		}
+		desc = MARRYING_HEIR_REASON
+	}
+	#####################################
+	# PENALTIES FOR INCORRECT LINEALITY # (matrilineal for men, patrilineal for women. Ignored entirely for same-sex marriage)
+	#####################################
+	modifier = {
+		scope:secondary_recipient = {
+			exists = dynasty
+			exists = scope:recipient.dynasty
+			dynasty = scope:recipient.dynasty
+			NAND = {
+				dynasty = scope:puppet_or_actor.dynasty
+				dynasty = scope:secondary_actor.dynasty
+				scope:secondary_actor = { NOT = { has_trait = bastard } }
+			}
+
+			scope:recipient = { is_ruler = yes }
+			scope:recipient = {	POD_race_fertility_care_trigger = yes }
+			######### Omegaverse
+			omegaverse_incorrect_lineality_trigger = { CHARACTER = scope:secondary_actor } # was by sex
+		}
+		#Only cares about the ruler, first 3 heirs, and the dominant gender dynasty members
+		scope:recipient = {
+			OR = {
+				this = scope:secondary_recipient
+				has_realm_law = equal_law
+				AND = {
+					scope:secondary_recipient = { is_female = yes }
+					OR = {
+						has_realm_law = female_only_law
+						has_realm_law = female_preference_law
+					}
+				}
+				AND = {
+					scope:secondary_recipient = { is_male = yes }
+					OR = {
+						has_realm_law = male_only_law
+						has_realm_law = male_preference_law
+					}
+				}
+				AND = {
+					exists = player_heir
+					player_heir_position = {
+						value <= 2
+						target = scope:secondary_recipient
+					}
+				}
+			}
+		}
+
+		add = {
+			#For the ruler themselves and their first player heir
+			if = {
+				limit = {
+					scope:recipient = {
+						OR = {
+							this = scope:secondary_recipient
+							AND = {
+								exists = player_heir
+								player_heir_position = {
+									value = 0 #First player heir
+									target = scope:secondary_recipient
+								}
+							}
+						}
+					}
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = {
+								scope:recipient.rite = {
+									rite_has_doctrine = doctrine_gender_male_dominated
+								}
+								scope:secondary_recipient = {
+									is_male = yes
+								}
+							}
+							AND = {
+								scope:recipient.rite = {
+									rite_has_doctrine = doctrine_gender_female_dominated
+								}
+								scope:secondary_recipient = {
+									is_female = yes
+								}
+							}
+						}
+					}
+					subtract = 1000
+				}
+				else = {
+					subtract = 100
+				}
+			}
+			#For the second heir
+			else_if = {
+				limit = {
+					scope:recipient = {
+						exists = player_heir
+						player_heir_position = {
+							value = 1 #Second player heir
+							target = scope:secondary_recipient
+						}
+					}
+				}
+				subtract = 60 #A bit more than a strong hook
+			}
+			#For the third heir
+			else_if = {
+				limit = {
+					scope:recipient = {
+						exists = player_heir
+						player_heir_position = {
+							value = 2 #Third player heir
+							target = scope:secondary_recipient
+						}
+					}
+				}
+				subtract = 30 #A bit more than a weak hook
+			}
+			else_if = {
+				limit = {
+					scope:recipient = { has_realm_law = equal_law }
+				}
+				subtract = 10 #If The realm law is equal, and the secondary_recipient is NOT ruler or their 1st/2nd/3rd heir, slash the penalty in half
+			}
+			else = {
+				subtract = 20 #Base penalty for dynasty members who are NOT ruler or their 1st/2nd/3rd heir
+			}
+		}
+		desc = OMEGAVERSE_MATRILINEAL_PATRILINEAL_REASON
+	}
+}

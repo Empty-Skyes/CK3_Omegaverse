@@ -1,0 +1,29 @@
+﻿# ==========================================
+# WORLD TYPE - NEW CHAR TAKES THE PLACE
+#
+# from omegaverse_new_character_effects.txt
+# only mortals get swapped (pod_omegaverse_can_be_swapped_trigger)
+# joining a court rolls a random POD splat
+# -> made without a court, gets PODs mortal setup
+#    n joins after that
+# ==========================================
+omegaverse_create_swapped_effect = {
+    create_character = {
+        location = scope:omegaverse_old.location
+        gender = $SEX$
+        age = scope:omegaverse_old.age
+        culture = scope:omegaverse_old.culture
+        faith = scope:omegaverse_old.faith
+        rite = scope:omegaverse_old.rite
+        random_traits = yes
+        dynasty = none
+        save_temporary_scope_as = omegaverse_new
+    }
+    scope:omegaverse_new = {
+        POD_character_initialization_for_mortal_commoners_effect = yes
+    }
+    if = {
+        limit = { exists = employer }
+        employer = { add_courtier = scope:omegaverse_new }
+    }
+}

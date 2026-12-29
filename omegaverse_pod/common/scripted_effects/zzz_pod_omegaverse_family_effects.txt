@@ -1,0 +1,379 @@
+﻿# ==========================================
+# POD FAMILY CHANGES
+#
+# POD swaps the vanilla mother/father slot when
+# someone gets embraced, cloned, adopted...
+# omegaverse shows its own lists first, so they
+# have to follow the new vanilla parents
+#
+# POD effects below are copies from POD 1.21.2
+# w one omegaverse block at the end
+# after a POD update: diff vs POD
+# ==========================================
+
+# ==========================================
+# SYNC PARENTS
+#
+# scope: char w new vanilla parents
+# lists = vanilla mother/father, like POD
+# ==========================================
+pod_omegaverse_sync_parents_effect = {
+    if = {
+        # dead (weak) chars cant hold vars
+        limit = { is_alive = yes }
+        save_temporary_scope_as = pod_omegaverse_kid
+
+        # out of the old parents kids
+        every_in_list = {
+            variable = omegaverse_parents
+            limit = {
+                is_alive = yes
+                is_target_in_variable_list = { name = omegaverse_children target = scope:pod_omegaverse_kid }
+            }
+            remove_list_variable = { name = omegaverse_children target = scope:pod_omegaverse_kid }
+        }
+
+        # old siblings arent siblings anymore
+        every_in_list = {
+            variable = omegaverse_siblings
+            limit = {
+                is_alive = yes
+                is_target_in_variable_list = { name = omegaverse_siblings target = scope:pod_omegaverse_kid }
+            }
+            remove_list_variable = { name = omegaverse_siblings target = scope:pod_omegaverse_kid }
+        }
+
+        clear_variable_list = omegaverse_parents
+        clear_variable_list = omegaverse_siblings
+        clear_variable_list = omegaverse_grandparents
+
+        # new ones from the vanilla slots
+        if = {
+            limit = { exists = mother }
+            add_to_variable_list = { name = omegaverse_parents target = mother }
+        }
+        if = {
+            limit = { exists = father }
+            add_to_variable_list = { name = omegaverse_parents target = father }
+        }
+        # only set in the drop children effect
+        if = {
+            limit = {
+                exists = scope:pod_omegaverse_kept_parent
+                NOT = { is_target_in_variable_list = { name = omegaverse_parents target = scope:pod_omegaverse_kept_parent } }
+            }
+            add_to_variable_list = { name = omegaverse_parents target = scope:pod_omegaverse_kept_parent }
+        }
+        every_in_list = {
+            variable = omegaverse_parents
+            limit = { is_alive = yes }
+            omegaverse_sync_children_list_effect = yes
+            omegaverse_add_child_to_list_effect = { CHILD = scope:pod_omegaverse_kid }
+        }
+        omegaverse_set_grandparents_list_effect = yes
+        omegaverse_set_siblings_list_effect = yes
+
+        # real_father is still the mortal one, w/o this the
+        # parentage pulse makes them a secret bastard
+        add_character_flag = omegaverse_heritage_revealed
+        remove_character_flag = omegaverse_secret_bastard
+        remove_variable = omegaverse_hidden_sire
+        remove_variable = omegaverse_presumed_parent
+
+        # old parents dont count anymore, else they still
+        # give claims on their titles as slotless parents
+        # own pregnancy uses the same vars -> leave them then
+        if = {
+            limit = {
+                NOR = {
+                    has_trait = omegaverse_carrying_child
+                    has_character_flag = omegaverse_pregnancy_pending
+                }
+            }
+            if = {
+                limit = {
+                    exists = var:omegaverse_sire
+                    NOT = { is_target_in_variable_list = { name = omegaverse_parents target = var:omegaverse_sire } }
+                }
+                remove_variable = omegaverse_sire
+            }
+            if = {
+                limit = {
+                    exists = var:omegaverse_bearer
+                    NOT = { is_target_in_variable_list = { name = omegaverse_parents target = var:omegaverse_bearer } }
+                }
+                remove_variable = omegaverse_bearer
+            }
+        }
+    }
+}
+
+# ==========================================
+# NEW PARENT, OLD CLAIMS
+#
+# scope: char who got new parents (embraced...)
+# claims from a slotless parent go w them, like the
+# vanilla ones from the slots do
+# dropped kids: omegaverse cleans theirs yearly
+# ==========================================
+pod_omegaverse_new_parents_effect = {
+    pod_omegaverse_sync_parents_effect = yes
+    if = {
+        limit = { is_alive = yes }
+        omegaverse_clean_slotless_claims_effect = yes
+    }
+}
+
+# ==========================================
+# DROP CHILDREN
+#
+# scope: char, POD just took all their kids
+# extra list bc the sync edits omegaverse_children
+# the other parent can be w/o a vanilla slot (same sex),
+# they didnt get embraced -> stays a parent
+# ==========================================
+pod_omegaverse_drop_children_effect = {
+    if = {
+        limit = {
+            is_alive = yes
+            has_variable_list = omegaverse_children
+        }
+        every_in_list = {
+            variable = omegaverse_children
+            limit = { is_alive = yes }
+            add_to_temporary_list = pod_omegaverse_dropped_kids
+        }
+        save_temporary_scope_as = pod_omegaverse_lost_parent
+        every_in_list = {
+            list = pod_omegaverse_dropped_kids
+            random_in_list = {
+                variable = omegaverse_parents
+                limit = {
+                    is_alive = yes
+                    NOT = { this = scope:pod_omegaverse_lost_parent }
+                }
+                save_scope_as = pod_omegaverse_kept_parent
+            }
+            pod_omegaverse_sync_parents_effect = yes
+            clear_saved_scope = pod_omegaverse_kept_parent
+        }
+        clear_variable_list = omegaverse_children
+    }
+}
+
+# ==========================================
+# POD: SET PARENT
+# ==========================================
+POD_set_parent_effect = {
+	hidden_effect = {
+		if = {
+			limit = { age >= $PARENT$.age }
+			set_local_variable = {
+				name = saved_age
+				value = this.age
+			}
+			set_age = {
+				value = {
+					value =$PARENT$.age
+					add = -1
+				}
+			}
+		}
+	}
+	
+	if = {
+		limit = {
+			$PARENT$ = {
+				is_female = no
+			}
+		}
+		set_father = $PARENT$
+	}
+	else = {
+		set_mother = $PARENT$
+	}
+	hidden_effect = { 
+		if = {
+			limit = { exists = local_var:saved_age }
+			set_age = local_var:saved_age
+		}
+	}
+	if = {
+		limit = { exists = $PARENT$.house }
+		set_house = $PARENT$.house
+	}
+
+	######### Omegaverse
+	hidden_effect = { pod_omegaverse_new_parents_effect = yes }
+}
+
+# ==========================================
+# POD: REMOVE PARENTS
+# ==========================================
+POD_remove_parent_relation_effect = {
+	save_scope_as = this_character
+	if = {
+		limit = { exists = mother }
+		create_character = {
+			save_temporary_scope_as = new_mother
+			location = scope:this_character.capital_province
+			age = 1200
+			culture = scope:this_character.culture
+			faith = scope:this_character.faith
+			dynasty_house = scope:this_character.house
+			gender = female
+			random_traits = no
+		}
+		hidden_effect_new_object = {
+			set_mother = scope:new_mother
+			scope:new_mother = { 
+				death = {
+					death_reason = death_mysterious
+				}
+			}
+		}
+	}
+	if = {
+		limit = { exists = father }
+		create_character = {
+			save_temporary_scope_as = new_father
+			location = scope:this_character.capital_province
+			age = 1200
+			culture = scope:this_character.culture
+			faith = scope:this_character.faith
+			dynasty_house = scope:this_character.house
+			gender = male
+			random_traits = no
+		}
+		hidden_effect_new_object = {
+			set_father = scope:new_father
+			scope:new_father = { 
+				death = {
+					death_reason = death_mysterious
+				}
+			}
+		}
+	}
+	house = {
+		every_house_member = { 
+			limit = {
+				has_hook_of_type = {
+					target = scope:this_character
+					type = house_head_hook
+				}
+			}
+			remove_hook = {
+				target = scope:this_character
+				type = house_head_hook
+			}
+		}
+	}
+
+	######### Omegaverse
+	hidden_effect = { pod_omegaverse_new_parents_effect = yes }
+}
+
+# ==========================================
+# POD: REMOVE CHILDREN
+# ==========================================
+POD_remove_child_relation_effect = {
+	if = {
+		limit = {
+			any_child = {
+				even_if_dead = yes
+				count >= 1
+			}
+		}
+		create_character = {
+			location = this.capital_province
+			age = 1200
+			culture = this.culture
+			faith = this.faith
+			dynasty = none
+			gender = this
+			random_traits = no
+			save_temporary_scope_as = created_badparent
+		}
+								
+		if = {
+			limit = { exists = father }
+			scope:created_badparent = { set_father = prev.father }
+		}				
+		if = {
+			limit = { exists = mother }
+			scope:created_badparent = { set_mother = prev.mother }
+		}			
+		if = {
+			limit = { exists = house }
+			scope:created_badparent = { set_house = prev.house }
+		}
+		
+		if = {
+			limit = { is_female = yes }
+			every_child = {
+				even_if_dead = yes
+				set_mother = scope:created_badparent
+			}
+		}
+		else = {
+			every_child = {
+				even_if_dead = yes
+				set_father = scope:created_badparent
+			}
+		}
+		
+		scope:created_badparent = {
+			death = { death_reason = death_disappearance }
+		}
+	}
+	if = {
+		limit = {
+			is_female = no
+			any_consort = { is_pregnant = yes }
+		}
+		create_character = {
+			location = this.capital_province
+			age = 40
+			culture = this.culture
+			faith = this.faith
+			dynasty = none
+			gender = male
+			trait = mortal
+			random_traits = no
+			save_temporary_scope_as = assumed_father
+		}
+		every_consort = {
+			limit = { is_pregnant = yes }
+			set_pregnancy_assumed_father = scope:assumed_father
+		}
+		scope:assumed_father = {
+			death = { death_reason = death_disappearance }
+		}
+	}
+
+	######### Omegaverse
+	hidden_effect = { pod_omegaverse_drop_children_effect = yes }
+}
+
+# ==========================================
+# POD: END PREGNANCY
+# ==========================================
+POD_end_pregnancy = {
+	if = {
+		limit = { is_pregnant = yes } 
+		end_pregnancy = yes
+		pregnancy_cleanup_effect = yes
+	}
+
+	######### Omegaverse
+	# same for an omegaverse pregnancy
+	if = {
+		limit = {
+			OR = {
+				has_trait = omegaverse_carrying_child
+				has_character_flag = omegaverse_pregnancy_pending
+			}
+		}
+		hidden_effect = { omegaverse_clear_pregnancy = yes }
+	}
+}

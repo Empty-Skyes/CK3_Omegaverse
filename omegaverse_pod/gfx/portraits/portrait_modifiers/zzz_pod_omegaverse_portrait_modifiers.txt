@@ -1,0 +1,34 @@
+﻿# ==========================================
+# PREGNANT IMMORTALS
+#
+# clothes pull the body in under the fabric
+# (special_shrink_body, 99_special.txt)
+# POD turns that off for immortals (fae...), so
+# the pregnant belly came thru the clothes
+# -> back on for pregnant men
+# ==========================================
+pod_omegaverse_shrink_body = {
+    usage = game
+    pregnant_shrink_body = {
+        ignore_outfit_tags = yes
+        dna_modifiers = {
+            morph = {
+                mode = add
+                gene = gene_shrink_body
+                template = shrink_all
+                value = 1
+            }
+        }
+        weight = {
+            base = 0
+            modifier = {
+                add = 100
+                exists = this
+                is_male = yes
+                has_trait = omegaverse_carrying_child
+                # everyone else still has PODs own one
+                POD_is_portrait_affected_by_weight = no
+            }
+        }
+    }
+}

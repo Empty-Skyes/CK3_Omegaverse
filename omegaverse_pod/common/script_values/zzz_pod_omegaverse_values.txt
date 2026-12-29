@@ -1,0 +1,41 @@
+﻿# ==========================================
+# CHILD LIMIT PER COUPLE
+#
+# omegaverse has vanillas numbers in script,
+# bc script cant read a list from the defines
+# PODs list is lower: { 1 1 2 2 2 2 3 }
+# (common/defines/00_defines.txt,
+#  BASE_NR_OF_CHILDREN_PER_COUPLE)
+#
+# rest is the same as omegaverse_pregnancy_values.txt
+# zzz file loads after it so this one wins
+# ==========================================
+omegaverse_couple_child_limit = {
+    value = 1
+    if = {
+        limit = { omegaverse_couple_has_tier_trigger = { TIER = tier_hegemony } }
+        value = 3
+    }
+    else_if = {
+        limit = { omegaverse_couple_has_tier_trigger = { TIER = tier_county } }
+        value = 2
+    }
+    if = {
+        limit = {
+            OR = {
+                is_ruler = yes
+                scope:omegaverse_conception_sire = { is_ruler = yes }
+            }
+        }
+        add = define:NChildbirth|EXTRA_CHILDREN_FOR_RULERS
+    }
+    if = {
+        limit = {
+            OR = {
+                is_ai = no
+                scope:omegaverse_conception_sire = { is_ai = no }
+            }
+        }
+        add = define:NChildbirth|EXTRA_CHILDREN_FOR_PLAYERS
+    }
+}
